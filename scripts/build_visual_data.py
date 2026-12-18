@@ -182,6 +182,9 @@ def main() -> int:
     )
 
     idx = {r: i for i, r in enumerate(rounds)}
+    names = {c["code"]: c["name"] for c in geo}
+    county_codes = sorted(names)
+    cidx = {code: i for i, code in enumerate(county_codes)}
     rows_json = {
         "meta": {
             "rows": int(len(pred)),
@@ -193,10 +196,12 @@ def main() -> int:
         },
         "rounds": rounds,
         "series": SERIES,
-        "columns": ["round", "y", "h", "c", "s", "fewsnet_flag"],
+        "counties": [names[c] for c in county_codes],
+        "columns": ["round", "county", "y", "h", "c", "s", "fewsnet_flag"],
         "rows": [
             [
                 idx[row.label_round],
+                cidx[row.county_code],
                 int(row.y),
                 round(float(getattr(row, FINAL)), 6),
                 round(float(getattr(row, SECOND)), 6),

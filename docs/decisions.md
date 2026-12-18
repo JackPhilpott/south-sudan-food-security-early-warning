@@ -483,3 +483,21 @@ follows the lake's level), and the hybrid model.
   saw the economy only through sorghum prices to the end of January 2024, the data cut-off (D3); and
   it had no seasonal forecast, which was tried and rejected by its keep rule (B15).
 - **The case-study page waits for a storyboard.**
+
+**B18. The calibration strip, and the visuals as modules.** Logged 18 December 2026, under the
+overnight brief, after D22 and before the case-study page.
+- **The calibration strip** (`docs/visuals/calibration.html`): the 303 at-risk county-rounds of the
+  test, sorted by the final model's forecast and cut into fifths (61, 60, 61, 60, 61 rows, highest
+  first). Each fifth is a row of dots, one per county-round, filled where the county entered phase
+  4+, with the fifth's mean forecast on the left and the share that entered on the right; a bar
+  marks where the filled dots would end if the forecasts were exactly right. From the test
+  predictions, mean forecast against share that entered: 45% and 43% (26 of 61); 30% and 30% (18 of
+  60); 18% and 16% (10 of 61); 13% and 10% (6 of 60); 7% and 3% (2 of 61). The headline is the top
+  fifth's pair. It is the calibration of [test_results.md](test_results.md) shown row by row;
+  nothing is refit.
+- **The three visuals are modules** (`map.js`, `pr.js`, `strips.js`, `calibration.js`, sharing
+  `common.js`): each exports a mount function that builds the visual inside any element, so the
+  standalone pages and the case-study page run one copy of the code. `rows.json` now carries each
+  row's county, so the strip's dots can name their county on hover; nothing else in the data changed
+  and `map.json` is unchanged. Every map keeps the "historical backtest" badge inside its figure, so
+  an embedded map stays labelled (D5, D21).

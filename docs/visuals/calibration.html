@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the model said a number, how often did it happen? Calibration on the six test rounds (historical backtest)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/jp-viz.css">
+<link rel="stylesheet" href="style/pages.css">
+</head>
+<body>
+<script src="style/theme.js"></script>
+<div class="page">
+  <div class="tagrow">
+    <span class="tag backtest">Historical backtest</span>
+    <span class="tag">Six test rounds, Feb 2023 to Oct 2024</span>
+    <span class="tag">303 at-risk county-rounds in fifths</span>
+  </div>
+  <h1 id="headline">When the model said a number, how often did it happen?</h1>
+  <p class="sub">The at-risk county-rounds sorted by the final model's forecast and split into fifths. Each dot is one county-round, filled if the county entered Emergency (phase 4+) at the next round. The bar is where the filled dots would end if the forecasts were exactly right.</p>
+  <div id="viz"></div>
+</div>
+<script type="module">
+  import { mountCalibration } from "./calibration.js";
+  mountCalibration(document.getElementById("viz"), { base: "./", headline: document.getElementById("headline") });
+</script>
+</body>
+</html>

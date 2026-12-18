@@ -14,30 +14,18 @@
 <script src="style/theme.js"></script>
 <div class="page">
   <div class="tagrow">
-    <span class="tag backtest">Historical backtest</span>
     <span class="tag">South Sudan, 79 counties</span>
     <span class="tag">Test rounds Feb 2023 to Oct 2024</span>
   </div>
   <h1>Which counties entered Emergency at the next round? The model's forecast against FEWS NET's projection</h1>
   <p class="sub">Fill: the model's chance that an at-risk county is in phase 4 or worse at the next round. Hatching: FEWS NET projected phase 4+. Dot: it happened. Grey: already in phase 4+, so not at risk.</p>
 
-  <div class="controls">
-    <button id="play" aria-pressed="false">Play</button>
-    <label>Round <input id="scrub" type="range" min="0" max="5" step="1" value="0"></label>
-    <div class="rounds" id="rounds" role="group" aria-label="Test rounds"></div>
-    <button id="tablebtn" aria-pressed="false" aria-controls="table">Table</button>
-  </div>
-  <p class="stat" id="stat"></p>
-
-  <div class="figwrap" id="figwrap">
-    <svg class="map" id="map" role="img" aria-labelledby="maptitle"><title id="maptitle">County map</title></svg>
-    <div class="caveat" id="caveat" hidden></div>
-  </div>
-  <div id="legend"></div>
-  <div id="table" class="tablewrap" hidden></div>
-
-  <p class="source" id="source"></p>
+  <div id="viz"></div>
 </div>
-<script type="module" src="map.js"></script>
+<script type="module">
+  import { mountMap } from "./map.js";
+  import { params } from "./common.js";
+  mountMap(document.getElementById("viz"), { base: "./", round: params.get("round") });
+</script>
 </body>
 </html>

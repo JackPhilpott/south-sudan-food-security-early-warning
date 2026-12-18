@@ -172,10 +172,12 @@ December 2026; `run_test.py` reproduces the committed test tables as long as eve
 hashes the same, and stops otherwise.
 `docker build -t ssd-early-warning .` builds an image that runs the tests.
 
-Two prototype pages for the case study sit in [docs/visuals/](docs/visuals/): a county map that
-plays through the six test rounds (`map.html`) and precision against recall with a draggable alert
-budget and a "redraw the six rounds" bootstrap (`pr.html`). Serve the folder (`python -m http.server`
-from inside it) and open the pages; both show the historical backtest and nothing else.
+Three pages for the case study sit in [docs/visuals/](docs/visuals/): a county map that plays
+through the six test rounds (`map.html`), precision against recall with a draggable alert budget
+and a "redraw the six rounds" bootstrap (`pr.html`), and a calibration strip (`calibration.html`).
+Each is a small JavaScript module (`map.js`, `pr.js`, `strips.js`, `calibration.js`) that the case
+study mounts as well. Serve the folder (`python -m http.server` from inside it) and open the pages;
+all three show the historical backtest and nothing else.
 
 ## Data sources, licences and limitations
 

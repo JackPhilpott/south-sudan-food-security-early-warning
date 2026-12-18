@@ -21,32 +21,18 @@
   <h1>Flag as many counties as you like: how many of the entries would each forecast have caught?</h1>
   <p class="sub">Drag the alert budget: the entries fill in as they are caught, and the dots slide along each forecast's curve. Redraw the six rounds to see how much six rounds can settle.</p>
 
-  <div class="controls">
-    <label>Counties flagged <input id="k" type="range" min="1" step="1" value="1"></label>
-    <output id="kout" for="k"></output>
-    <button id="kfews" type="button">FEWS NET's number</button>
-  </div>
-  <div class="strips" id="strips"></div>
-  <div class="legendrow" id="legend"></div>
-
-  <div class="figwrap" id="figwrap">
-    <svg class="chart" id="chart" role="img" aria-labelledby="charttitle"><title id="charttitle">Precision against recall</title></svg>
-  </div>
-
-  <div class="tablewrap" id="atk"></div>
-
-  <div class="controls">
-    <button id="redraw" type="button">Redraw the six rounds</button>
-    <button id="redraw25" type="button">Redraw 25 times</button>
-    <button id="clear" type="button">Clear</button>
-    <button id="tablebtn" type="button" aria-pressed="false" aria-controls="table">Table</button>
-  </div>
-  <div class="chips" id="chips"></div>
-  <p class="readout" id="boot"></p>
-  <div class="tablewrap" id="table" hidden></div>
-
-  <p class="source" id="source"></p>
+  <div id="strips"></div>
+  <div id="chart"></div>
 </div>
-<script type="module" src="pr.js"></script>
+<script type="module">
+  import { mountStrips } from "./strips.js";
+  import { mountPR } from "./pr.js";
+  import { params } from "./common.js";
+  const base = "./";
+  const S = await mountStrips(document.getElementById("strips"), { base });
+  const C = await mountPR(document.getElementById("chart"), { base, slider: false, redraws: +params.get("redraws") || 0, seed: params.get("seed") });
+  S.onChange((k) => C.setK(k, { silent: true }));
+  document.getElementById("rowstag").textContent = `${S.T.N} at-risk county-rounds, ${S.T.EVENTS} entries`;
+</script>
 </body>
 </html>

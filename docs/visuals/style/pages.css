@@ -74,6 +74,7 @@ input[type="range"] { accent-color: var(--viz-cat-1); width: min(100%, 20rem); }
 .readout { font-size: 0.95rem; margin: 0.2rem 0 0.4rem; }
 
 .figwrap { position: relative; }
+.figwrap .badge { position: absolute; right: 0.5rem; top: 0.5rem; background: var(--viz-surface); z-index: 1; }
 svg.map, svg.chart { width: 100%; height: auto; display: block; font-family: var(--viz-font); }
 
 .county { stroke: var(--viz-surface); stroke-width: 1.4; fill: var(--viz-faded); cursor: default; }
@@ -141,6 +142,24 @@ td.n, th.n { text-align: right; }
   transition: background-color 0.3s ease;
 }
 .dots i.on { background: var(--c); }
+
+/* The calibration strip: five rows of dots, one per county-round, beside the fifth's mean forecast. */
+.cal-rows { position: relative; display: grid; gap: 0.8rem; margin: 0.8rem 0 0.4rem; }
+.cal-row { display: grid; grid-template-columns: 10rem 1fr 11rem; gap: 0.2rem 1rem; align-items: center; }
+.cal-said b, .cal-happened b { display: block; font-size: 1.05rem; font-weight: 650; color: var(--viz-ink); line-height: 1.2; }
+.cal-said small, .cal-happened small { display: block; color: var(--viz-ink-2); font-size: 0.8rem; line-height: 1.25; }
+.cal-dots { position: relative; display: flex; flex-wrap: wrap; gap: 2px; padding: 4px 0; }
+.cal-dots i, .cal-key { display: block; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--viz-ink-2); background: transparent; }
+.cal-dots i.on, .cal-key.on { background: var(--viz-cat-1); border-color: var(--viz-cat-1); }
+.cal-dots .mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--viz-ink); border-radius: 1px; }
+.cal-key { display: inline-block; }
+.cal-key.mark { width: 2px; height: 12px; border: 0; border-radius: 1px; background: var(--viz-ink); }
+@media (max-width: 640px) {
+  .cal-row { grid-template-columns: 1fr 1fr; }
+  .cal-said { order: 1; }
+  .cal-happened { order: 2; text-align: right; }
+  .cal-dots { order: 3; grid-column: 1 / -1; }
+}
 
 .source { margin-top: 1rem; font-size: 0.84rem; color: var(--viz-ink-2); text-wrap: pretty; }
 .source a { color: inherit; }
