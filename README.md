@@ -162,6 +162,7 @@ python scripts/build_features.py                     # data/interim/features.csv
 python scripts/run_development.py                    # development scores, figures, results page
 python scripts/run_test.py                           # test rounds: checks outputs/test_freeze.csv, then scores
 python scripts/report_test.py                        # docs/test_results.md and the test figure
+python scripts/build_visual_data.py                  # docs/visuals/data/*.json for the prototype pages
 pytest
 ```
 
@@ -170,6 +171,11 @@ development chain and 59 s for the test score in the last full runs. The test wa
 December 2026; `run_test.py` reproduces the committed test tables as long as every frozen file still
 hashes the same, and stops otherwise.
 `docker build -t ssd-early-warning .` builds an image that runs the tests.
+
+Two prototype pages for the case study sit in [docs/visuals/](docs/visuals/): a county map that
+plays through the six test rounds (`map.html`) and precision against recall with a draggable alert
+budget and a "redraw the six rounds" bootstrap (`pr.html`). Serve the folder (`python -m http.server`
+from inside it) and open the pages; both show the historical backtest and nothing else.
 
 ## Data sources, licences and limitations
 
@@ -202,6 +208,16 @@ works) and Copernicus C3S seasonal forecasts (they need an account). See the [da
   with IPC's 20% rule, which matches 94.3% of official current-period phases for 2017-2022.
 - The boundaries and names shown and the designations used do not imply official endorsement or
   acceptance by the United Nations. Final status of the Abyei area is not yet determined.
+
+## Future work
+
+Modelling is closed: the test was scored once and stands ([decisions D13 and D20](docs/decisions.md)).
+Two ideas are noted, unplanned:
+
+- Upstream water levels as an input, for example Lake Victoria altimetry: the White Nile that floods
+  the Sudd is the lake's outflow.
+- The hybrid model: FEWS NET's projection as an input beside the open data, which the main model
+  keeps out by design.
 
 ## Related repos
 

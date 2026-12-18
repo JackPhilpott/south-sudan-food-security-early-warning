@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flag as many counties as you like: precision against recall on the six test rounds (historical backtest)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/jp-viz.css">
+<link rel="stylesheet" href="style/pages.css">
+</head>
+<body>
+<script src="style/theme.js"></script>
+<div class="page">
+  <div class="tagrow">
+    <span class="tag backtest">Historical backtest</span>
+    <span class="tag">Six test rounds, Feb 2023 to Oct 2024</span>
+    <span class="tag" id="rowstag"></span>
+  </div>
+  <h1>Flag as many counties as you like: how many of the entries would each forecast have caught?</h1>
+  <p class="sub">Drag the alert budget and the dots slide along each forecast's curve. Redraw the six rounds to see how much six rounds can settle.</p>
+
+  <div class="controls">
+    <label>Counties flagged <input id="k" type="range" min="1" step="1" value="1"></label>
+    <output id="kout" for="k"></output>
+    <button id="kfews" type="button">FEWS NET's number</button>
+  </div>
+  <div class="legendrow" id="legend"></div>
+
+  <div class="figwrap" id="figwrap">
+    <svg class="chart" id="chart" role="img" aria-labelledby="charttitle"><title id="charttitle">Precision against recall</title></svg>
+  </div>
+
+  <div class="tablewrap" id="atk"></div>
+
+  <div class="controls">
+    <button id="redraw" type="button">Redraw the six rounds</button>
+    <button id="redraw25" type="button">Redraw 25 times</button>
+    <button id="clear" type="button">Clear</button>
+    <button id="tablebtn" type="button" aria-pressed="false" aria-controls="table">Table</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="readout" id="boot"></p>
+  <div class="tablewrap" id="table" hidden></div>
+
+  <p class="source" id="source"></p>
+</div>
+<script type="module" src="pr.js"></script>
+</body>
+</html>

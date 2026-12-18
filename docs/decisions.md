@@ -400,3 +400,61 @@ chance: the headline is D17's model, fixed here before the freeze.
   October 2025 row; which IPC analyses fall within two months of the test rounds, their periods and
   phase source; and the publication status of the six test forecast rounds. No test label beyond the
   totals already in validation_design.md, and no forecast.
+
+## 18 December 2026: decisions on the test results
+
+This file was frozen at 21:24:34 (B16) and pinned by commit `9be92d7`, which holds the test results.
+The entries below postdate the test score and change nothing that was scored.
+
+**D19. The test results stand as reported.** The headline is the one B16 fixed, with the timing
+check beside it. The README's test section stays as written for now; in the case-study phase the
+README is restructured around the case study: a lead visual and a three-line result at the top,
+with the detail in [test_results.md](test_results.md).
+
+**D20. Modelling is closed.** The hybrid model that D10 left for later is not run, and no other
+model or input is tried.
+*Why:* the test has been scored once and stands (D13). Any further model would need a test period
+that has not been used, and there is none. Two ideas go to future work, unplanned: upstream water
+levels as an input (for example Lake Victoria altimetry, since the Nile's flood in South Sudan
+follows the lake's level), and the hybrid model.
+
+**D21. The case study.** Approved on 18 December 2026.
+- Maps of historical backtests may name real counties (D5 allows backtests); every map is labelled
+  "historical backtest".
+- Two prototypes first, as standalone pages in the repo with no prose beyond labels: (1) a county
+  map that plays through the six test rounds, with the model's forecast as the fill, FEWS NET's
+  projection as hatching, a dot where the county entered phase 4+, and the February 2023 timing
+  caveat on that round's frame; (2) precision against recall with a draggable alert budget and a
+  "redraw the six rounds" button that resamples rounds, the bootstrap made visible.
+- The pages use the shared dataviz house style built for the author's website, in the site's light
+  and dark modes, read from the website repository and never edited here.
+- A story beat on what FEWS NET's February 2024 Outlook said drove its June 2024 projection: three
+  bullets with links, and nothing beyond what the Outlook says.
+
+**B17. The data behind the prototype pages.** Logged 18 December 2026, before the pages were shown.
+- `scripts/build_visual_data.py` writes `docs/visuals/data/map.json` and `rows.json`. It reads the
+  test run's outputs only (`outputs/test_by_round.csv`, `test_timing.csv`, `test_vs_fewsnet.csv`,
+  the row-level test predictions in `data/interim/`, the FEWS NET target panel, the publication-lag
+  table) and the flood monitor's simplified COD-AB county boundaries. It fits and scores nothing, so
+  the pages can show only the historical backtest (D5).
+- **The map** (`docs/visuals/map.html`): one frame per test round, Feb 2023 to Oct 2024. Fill is the
+  final model's (D17) probability that an at-risk county is in phase 4+ at the next round, in five
+  classes of the house water ramp with breaks at 10%, 20%, the flag cut and 45%. The flag cut is the
+  59th highest of the 303 test scores (36.0%): FEWS NET's 19.4% alert rate pooled over the test, the
+  primary rule (D11, B14), so "flagged" reads straight off the fill. Hatching: FEWS NET's projection
+  was phase 4+. Dot: the county entered phase 4+. Faded: already in phase 4+ at the forecast round, so
+  not at risk. The Feb 2023 frame carries the timing caveat (its Outlook came out on 20 Dec 2022,
+  after the issue date). The strip above the map gives each round's counts; the source line gives
+  both budgets, since FEWS NET flagged 71 test rows (23.4%) against the model's 59: the model caught
+  25 of 62 at 59 flags, 28 at 71, FEWS NET 35 at 71.
+- **The precision-recall page** (`docs/visuals/pr.html`): the three test series (final model, the
+  open-data model of D18, the seasonal transition rate) as curves over the 303 rows, FEWS NET's
+  projection as one point, and a slider for the alert budget, which starts at FEWS NET's 71 flags.
+  The browser recomputes recall and precision at every k with the pro-rata tie rule of
+  `ssd_ews.metrics`. "Redraw the six rounds" resamples rounds with replacement, the bootstrap of B9
+  done one draw at a time, and shows the committed interval (2,000 resamples) beside the live draws.
+- Projection: plate carrée about the country's middle latitude, 1,000 units wide; boundaries
+  simplified at 0.008° (about 900 m). Both pages name real counties and carry the tag "historical
+  backtest" (D21). The house style is a verbatim copy of the website repository's `styles/viz/`
+  files in `docs/visuals/style/` (provenance in `SOURCE.md` there); `pages.css` and `theme.js` are
+  this repo's own layout and light/dark switch.

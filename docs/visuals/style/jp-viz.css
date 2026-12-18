@@ -1,0 +1,149 @@
+/* jp-viz: the house style for charts and maps on jackphilpott.github.io.
+   Colours as CSS custom properties, switched with Quarto's light/dark toggle
+   (body.quarto-light / body.quarto-dark). Marks use the variables directly
+   (fill: var(--viz-water-4)), so a theme switch needs no redraw.
+   Values are checked with the dataviz validator (see styles/viz/README.md). */
+
+body {
+  /* chrome */
+  --viz-surface: #F6F8F8;        /* the page background charts sit on */
+  --viz-ink: #16252B;            /* values, labels */
+  --viz-ink-2: #50636A;          /* axis text, legends, notes */
+  --viz-grid: #DCE5E7;           /* hairline grid */
+  --viz-axis: #A3B3B8;           /* baseline */
+  --viz-border: #D6E1E3;
+  --viz-faded: #DDE3E4;          /* context / "switched off" fill */
+  --viz-nodata: #EDF1F2;
+  /* categorical, fixed order (adjacent pairs validated; maps: first two only) */
+  --viz-cat-1: #007a9f;          /* teal */
+  --viz-cat-2: #dd6f23;          /* orange: also the highlight */
+  --viz-cat-3: #c65491;          /* magenta */
+  --viz-cat-4: #d8a020;          /* ochre: under 3:1, needs labels */
+  --viz-cat-5: #7d5abc;          /* violet */
+  --viz-cat-6: #3f9c53;          /* green */
+  --viz-highlight: var(--viz-cat-2);
+  /* sequential: water (light to dark = less to more) */
+  --viz-water-1: #daeef3;
+  --viz-water-2: #b3dae6;
+  --viz-water-3: #86c4d9;
+  --viz-water-4: #59a9c7;
+  --viz-water-5: #278ab0;
+  --viz-water-6: #046990;
+  --viz-water-7: #01496b;
+  /* diverging: rainfall (dry 1 ... 4 normal ... 7 wet) */
+  --viz-rain-1: #895522;
+  --viz-rain-2: #bc8237;
+  --viz-rain-3: #d9b887;
+  --viz-rain-4: #e0e3e5;
+  --viz-rain-5: #93c7d9;
+  --viz-rain-6: #3f9bbe;
+  --viz-rain-7: #076c92;
+  /* diverging: vegetation (browner 1 ... 4 as expected ... 7 greener) */
+  --viz-veg-1: #8c5329;
+  --viz-veg-2: #c17e3e;
+  --viz-veg-3: #ddb689;
+  --viz-veg-4: #e1e3e1;
+  --viz-veg-5: #a8ca96;
+  --viz-veg-6: #66a159;
+  --viz-veg-7: #357339;
+  --viz-font: "Source Sans 3", "Source Sans Pro", "Segoe UI", Roboto, Arial, sans-serif;
+  --viz-font-head: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --viz-font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+body.quarto-dark {
+  --viz-surface: #0E181C;
+  --viz-ink: #DCE6E8;
+  --viz-ink-2: #93A8AE;
+  --viz-grid: #1F3238;
+  --viz-axis: #3E555C;
+  --viz-border: #24393F;
+  --viz-faded: #26353A;
+  --viz-nodata: #172328;
+  --viz-cat-1: #45a5cb;
+  --viz-cat-2: #e57a35;
+  --viz-cat-3: #d76aa2;
+  --viz-cat-4: #c6931f;
+  --viz-cat-5: #9c7fd7;
+  --viz-cat-6: #50ac62;
+  /* sequential steps run dark to light in dark mode: "less" recedes into the background */
+  --viz-water-1: #1c303d;
+  --viz-water-2: #23485d;
+  --viz-water-3: #28647f;
+  --viz-water-4: #2d80a0;
+  --viz-water-5: #41a1c0;
+  --viz-water-6: #6bc1da;
+  --viz-water-7: #a5e1f1;
+  --viz-rain-1: #e1b671;
+  --viz-rain-2: #bd853f;
+  --viz-rain-3: #8a5e36;
+  --viz-rain-4: #3a3e3f;
+  --viz-rain-5: #3b708a;
+  --viz-rain-6: #429fc1;
+  --viz-rain-7: #77cce6;
+  --viz-veg-1: #e7b375;
+  --viz-veg-2: #c28246;
+  --viz-veg-3: #8c5c3a;
+  --viz-veg-4: #3b3e3b;
+  --viz-veg-5: #467748;
+  --viz-veg-6: #69a45c;
+  --viz-veg-7: #9fce85;
+}
+
+/* ---- shared pieces ---- */
+.viz-tag {
+  font-family: var(--viz-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--viz-ink-2);
+}
+.viz-tag a { color: inherit; }
+
+.viz-legend { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.3rem 1rem; font-family: var(--viz-font); font-size: 0.82rem; color: var(--viz-ink-2); }
+.viz-legend .viz-legend-title { flex-basis: 100%; color: var(--viz-ink); font-weight: 600; font-size: 0.85rem; }
+.viz-legend .viz-scale { width: min(100%, calc(var(--n) * 2.7rem)); }
+.viz-legend .viz-steps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; }
+.viz-legend .viz-swatch { height: 10px; border-radius: 2px; }
+.viz-legend .viz-ticks { position: relative; height: 1.15rem; margin-top: 0.15rem; }
+.viz-legend .viz-ticks span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.viz-legend .viz-ticks span.end { transform: none; }
+.viz-legend .viz-ticks span.start { left: 0; }
+.viz-legend .viz-ticks span.stop { right: 0; }
+.viz-legend .viz-key { display: inline-flex; align-items: center; gap: 0.35rem; }
+.viz-legend .viz-key i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.viz-legend .viz-key i.dot { border-radius: 50%; box-shadow: 0 0 0 2px var(--viz-surface); }
+.viz-legend .viz-key i.ring { background: transparent; box-shadow: inset 0 0 0 2px var(--viz-ink); }
+
+.viz-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  min-width: 9rem;
+  max-width: 15rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 4px;
+  background: var(--jp-surface, #fff);
+  border: 1px solid var(--viz-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  font-family: var(--viz-font);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--viz-ink-2);
+}
+.viz-tooltip strong { display: block; color: var(--viz-ink); font-size: 1rem; font-weight: 650; }
+.viz-tooltip .name { color: var(--viz-ink); font-weight: 600; }
+
+/* Observable Plot charts take the house type and colours. Plot paints its tips with
+   --plot-background (white by default), so set it from the theme for dark mode. */
+svg[class^="plot-"], svg[class*=" plot-"] { --plot-background: var(--viz-surface); }
+figure.viz-plot svg, .viz-plot svg { overflow: visible; font-family: var(--viz-font); }
+.viz-plot [aria-label="tip"] { color: var(--viz-ink); }

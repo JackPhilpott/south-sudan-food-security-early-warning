@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which counties entered Emergency? The model against FEWS NET, six test rounds (historical backtest)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/jp-viz.css">
+<link rel="stylesheet" href="style/pages.css">
+</head>
+<body>
+<script src="style/theme.js"></script>
+<div class="page">
+  <div class="tagrow">
+    <span class="tag backtest">Historical backtest</span>
+    <span class="tag">South Sudan, 79 counties</span>
+    <span class="tag">Test rounds Feb 2023 to Oct 2024</span>
+  </div>
+  <h1>Which counties entered Emergency at the next round? The model's forecast against FEWS NET's projection</h1>
+  <p class="sub">Fill: the model's chance that an at-risk county is in phase 4 or worse at the next round. Hatching: FEWS NET projected phase 4+. Dot: it happened. Grey: already in phase 4+, so not at risk.</p>
+
+  <div class="controls">
+    <button id="play" aria-pressed="false">Play</button>
+    <label>Round <input id="scrub" type="range" min="0" max="5" step="1" value="0"></label>
+    <div class="rounds" id="rounds" role="group" aria-label="Test rounds"></div>
+    <button id="tablebtn" aria-pressed="false" aria-controls="table">Table</button>
+  </div>
+  <p class="stat" id="stat"></p>
+
+  <div class="figwrap" id="figwrap">
+    <svg class="map" id="map" role="img" aria-labelledby="maptitle"><title id="maptitle">County map</title></svg>
+    <div class="caveat" id="caveat" hidden></div>
+  </div>
+  <div id="legend"></div>
+  <div id="table" class="tablewrap" hidden></div>
+
+  <p class="source" id="source"></p>
+</div>
+<script type="module" src="map.js"></script>
+</body>
+</html>
