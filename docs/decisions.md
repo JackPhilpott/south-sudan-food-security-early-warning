@@ -458,3 +458,28 @@ follows the lake's level), and the hybrid model.
   backtest" (D21). The house style is a verbatim copy of the website repository's `styles/viz/`
   files in `docs/visuals/style/` (provenance in `SOURCE.md` there); `pages.css` and `theme.js` are
   this repo's own layout and light/dark switch.
+- *Superseded in part by D22:* the map's cut moved from the pooled 19.4% to FEWS NET's 71 flags.
+
+**D22. Changes to the prototypes after the first screenshots.** Decided 18 December 2026.
+- **One alert budget on the pages.** The map flags the model's 71 highest test scores, FEWS NET's
+  number, so its totals match the headline table (the model caught 28 of the 62 entries, FEWS NET
+  35). The pooled 19.4% rate (D12, B16) stays in the documents and tables.
+- **The map opens on February 2023.** Counties already in phase 4+ get a neutral fill with a fine
+  dot pattern, lighter than the lowest class in dark mode, so they cannot be read as a low forecast.
+- **The chart's redraws** ghost only the final model's curve and FEWS NET's point; the other curves
+  stay solid. Above the chart, a strip of 62 dots per forecast (final model, FEWS NET) fills as the
+  budget moves, with a false-alarm count. FEWS NET's strip stays at its own 71 flags, since its
+  projection has one operating point.
+- **What the analysts said in February 2024**, checked against the South Sudan section of FEWS NET's
+  East Africa Food Security Outlook, February to September 2024
+  (<https://fews.net/east-africa/food-security-outlook/february-2024-0>):
+  (1) Emergency (IPC Phase 4) areas expected to nearly double, from 17 to 34 counties, in the lean
+  season; (2) nearly 600,000 South Sudanese returnees and refugees from Sudan and 100,000 from
+  Ethiopia by the end of February, with arrivals expected to continue; (3) severe flooding expected
+  under projected La Niña conditions, rising conflict ahead of the December 2024 elections, and poor
+  economic conditions. The oil-pipeline rupture appears in the April 2024 update
+  (<https://fews.net/east-africa/south-sudan/food-security-outlook-update/april-2024>), after the
+  issue date. Of these drivers the model had no input for displacement (none, by licence: D6); it
+  saw the economy only through sorghum prices to the end of January 2024, the data cut-off (D3); and
+  it had no seasonal forecast, which was tried and rejected by its keep rule (B15).
+- **The case-study page waits for a storyboard.**

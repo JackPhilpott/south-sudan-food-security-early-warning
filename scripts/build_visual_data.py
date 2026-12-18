@@ -31,7 +31,6 @@ OUT = ROOT / "outputs"
 DEST = ROOT / "docs" / "visuals" / "data"
 PRED = ROOT / "data" / "interim" / "test_predictions_entered_p4.csv"
 GEO = ROOT / "data" / "raw" / "flood_monitor" / "ssd_admin2_simplified.geojson"
-ALERT_RATE = 0.194
 FINAL, SECOND, BASE = "lr_history", "lr_core", "seasonal"
 SERIES = {
     "h": "Logistic regression, open data + FEWS NET history (final model)",
@@ -89,14 +88,6 @@ def num(x: float, digits: int) -> float | int:
     return int(v) if v == int(v) else v
 
 
-def hits_at(scores: pd.Series, y: pd.Series, k: int) -> float:
-    """Entries caught when the k highest scores are flagged, a tie at the cut split pro rata (the
-    rule in ssd_ews.metrics, restated here on the test predictions)."""
-    cut = float(scores.sort_values(ascending=False).iloc[k - 1])
-    above, tie = scores > cut, scores == cut
-    return float(y[above].sum()) + (k - int(above.sum())) * float(y[tie].sum()) / int(tie.sum())
-
-
 def committed() -> dict:
     """The committed test comparison with FEWS NET (outputs/test_vs_fewsnet.csv), for the page to
     show beside its live redraws: estimate, low and high of the 90% interval, 2,000 resamples."""
@@ -126,9 +117,11 @@ def main() -> int:
     codes = {c["code"] for c in geo}
 
     rounds = sorted(pred["label_round"].unique())
-    k = int(round(ALERT_RATE * len(pred)))
+    # One budget on the pages (D22): the model flags as many rows as FEWS NET's projection did.
+    k = int(pred["ml2_flag"].sum())
     cut = float(pred[FINAL].sort_values(ascending=False).iloc[k - 1])
-    if pred[f"flag_{FINAL}"].between(0.01, 0.99).any():
+    pred["flag_k"] = (pred[FINAL] >= cut).astype(int)
+    if int(pred["flag_k"].sum()) != k:
         sys.exit("a tie at the model's cut: the map would need fractional flags")
 
     out_rounds = []
@@ -149,15 +142,15 @@ def main() -> int:
                 "outlook_published": lags.loc[f, "published"] if f in lags.index else None,
                 "at_risk": int(s["rows"]),
                 "entries": int(s["events"]),
-                "model_flags": num(s[f"{FINAL}_alerts"], 2),
-                "model_hits": num(s[f"{FINAL}_hits"], 2),
+                "model_flags": int(g["flag_k"].sum()),
+                "model_hits": int((g["flag_k"] * g["y"]).sum()),
                 "fewsnet_flags": int(s["ml2_alerts"]),
                 "fewsnet_hits": int(s["ml2_hits"]),
                 "phase4_already": p4,
                 "counties": {
                     row.county_code: {
                         "p": num(getattr(row, FINAL), 3),
-                        "flag": int(getattr(row, f"flag_{FINAL}")),
+                        "flag": int(row.flag_k),
                         "ml2": int(row.ml2_phase),
                         "y": int(row.y),
                     }
@@ -169,17 +162,14 @@ def main() -> int:
     map_json = {
         "meta": {
             "title": "Entry into Emergency (phase 4+) at the next FEWS NET round: historical backtest",
-            "alert_rate": ALERT_RATE,
+            "budget": "FEWS NET's number of flags over the six test rounds (D22)",
             "flags": k,
             "cut": round(cut, 4),
             "rows": int(len(pred)),
             "entries": int(pred["y"].sum()),
             "fewsnet_flags": int(pred["ml2_flag"].sum()),
             "fewsnet_hits": int((pred["ml2_flag"] * pred["y"]).sum()),
-            "model_hits": num((pred[f"flag_{FINAL}"] * pred["y"]).sum(), 2),
-            "model_hits_at_fewsnet_flags": num(
-                hits_at(pred[FINAL], pred["y"], int(pred["ml2_flag"].sum())), 2
-            ),
+            "model_hits": int((pred["flag_k"] * pred["y"]).sum()),
             "viewbox": [0, 0, WIDTH, HEIGHT],
             "source": "scripts/build_visual_data.py, from outputs/test_*.csv and the test run's predictions",
         },
@@ -198,7 +188,6 @@ def main() -> int:
             "entries": int(pred["y"].sum()),
             "fewsnet_flags": int(pred["ml2_flag"].sum()),
             "fewsnet_hits": int((pred["ml2_flag"] * pred["y"]).sum()),
-            "alert_rate": ALERT_RATE,
             "note": "the page resamples the six rounds live; `committed` is from 2,000 resamples in Python",
             "committed": committed(),
         },

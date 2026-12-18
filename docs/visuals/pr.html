@@ -19,13 +19,14 @@
     <span class="tag" id="rowstag"></span>
   </div>
   <h1>Flag as many counties as you like: how many of the entries would each forecast have caught?</h1>
-  <p class="sub">Drag the alert budget and the dots slide along each forecast's curve. Redraw the six rounds to see how much six rounds can settle.</p>
+  <p class="sub">Drag the alert budget: the entries fill in as they are caught, and the dots slide along each forecast's curve. Redraw the six rounds to see how much six rounds can settle.</p>
 
   <div class="controls">
     <label>Counties flagged <input id="k" type="range" min="1" step="1" value="1"></label>
     <output id="kout" for="k"></output>
     <button id="kfews" type="button">FEWS NET's number</button>
   </div>
+  <div class="strips" id="strips"></div>
   <div class="legendrow" id="legend"></div>
 
   <div class="figwrap" id="figwrap">

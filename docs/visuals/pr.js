@@ -164,21 +164,20 @@ function placeDots() {
   }
 }
 
+// A redraw leaves two ghosts: the final model's curve and FEWS NET's point (D22).
 function drawGhost(d, animate) {
   const g = G.gGhost;
-  for (const s of SERIES) {
-    const p = svgEl("path", { d: G.pathD(d.curves[s.key]), fill: "none", stroke: s.color, "stroke-width": 1.2, "stroke-linejoin": "round" });
-    p.style.opacity = animate ? "0" : "0.16";
-    g.append(p);
-    if (animate) {
-      requestAnimationFrame(() => {
-        p.style.transition = reduced ? "none" : "opacity 0.5s ease";
-        p.style.opacity = "0.16";
-      });
-    }
+  const p = svgEl("path", { d: G.pathD(d.curves.h), fill: "none", stroke: SERIES[0].color, "stroke-width": 1.2, "stroke-linejoin": "round" });
+  p.style.opacity = animate ? "0" : "0.18";
+  g.append(p);
+  if (animate) {
+    requestAnimationFrame(() => {
+      p.style.transition = reduced ? "none" : "opacity 0.5s ease";
+      p.style.opacity = "0.18";
+    });
   }
   g.append(svgEl("path", { d: diamond(G.x(d.fews.recall), G.y(d.fews.precision), 5), fill: "var(--viz-ink)", opacity: 0.25 }));
-  while (g.children.length > 4 * 40) g.firstChild.remove(); // the last 40 redraws stay visible
+  while (g.children.length > 2 * 40) g.firstChild.remove(); // the last 40 redraws stay visible
 }
 
 draw();
@@ -189,9 +188,49 @@ const slider = $("k");
 slider.max = String(N);
 slider.value = String(FEWS.flags);
 
+// --- the entry strips: one dot per entry, filled when the forecast caught it at this budget -------
+// FEWS NET's projection has one operating point, so its strip stays at its own 71 flags.
+const STRIPS = [
+  { key: "h", name: "Final model", color: SERIES[0].color, fixed: null },
+  { key: "fews", name: "FEWS NET's own projection", color: V.ink, fixed: FEWS },
+];
+const stripEls = {};
+for (const s of STRIPS) {
+  const box = document.createElement("div");
+  box.className = "strip";
+  const head = document.createElement("div");
+  head.className = "strip-head";
+  const name = document.createElement("span");
+  name.className = "strip-name";
+  name.textContent = s.name;
+  const cnt = document.createElement("span");
+  cnt.className = "strip-count";
+  head.append(name, cnt);
+  const dots = document.createElement("div");
+  dots.className = "dots";
+  dots.style.setProperty("--c", s.color);
+  dots.setAttribute("role", "img");
+  for (let i = 0; i < EVENTS; i++) dots.append(document.createElement("i"));
+  box.append(head, dots);
+  $("strips").append(box);
+  stripEls[s.key] = { cnt, dots };
+}
+function renderStrips() {
+  for (const s of STRIPS) {
+    const flags = s.fixed ? s.fixed.flags : k;
+    const hits = s.fixed ? s.fixed.hits : CURVES.h[k - 1].hits;
+    const { cnt, dots } = stripEls[s.key];
+    [...dots.children].forEach((d, i) => d.classList.toggle("on", i < Math.round(hits)));
+    const fa = flags - hits;
+    cnt.textContent = `${flags} flags${s.fixed ? " (its own number)" : ""}: ${count(hits)} of ${EVENTS} entries caught, ${count(fa)} false alarm${fa === 1 ? "" : "s"}`;
+    dots.setAttribute("aria-label", `${count(hits)} of ${EVENTS} entries caught`);
+  }
+}
+
 function renderK() {
   $("kout").textContent = `${k} of ${N} (${pct1(k / N)})${k === FEWS.flags ? ": as many as FEWS NET flagged" : ""}`;
   placeDots();
+  renderStrips();
   const box = $("atk");
   box.replaceChildren();
   const table = document.createElement("table");
@@ -304,7 +343,7 @@ const random = () => {
 function redraw() {
   const picks = Array.from({ length: rounds.length }, () => Math.floor(random() * rounds.length));
   const rows = picks.flatMap((i) => byRound[i]);
-  const curves = Object.fromEntries(SERIES.map((s) => [s.key, curve(rows, s.key)]));
+  const curves = { h: curve(rows, "h") };
   const fews = fewsnetPoint(rows);
   const model = curves.h[fews.flags - 1];
   const d = { picks, curves, fews, model, diff: model.recall - fews.recall };
@@ -365,7 +404,7 @@ $("clear").addEventListener("click", () => {
 function renderTable() {
   const box = $("table");
   box.replaceChildren();
-  const ks = new Set([...Array.from({ length: Math.floor(N / 15) }, (_, i) => (i + 1) * 15), Math.round(meta.alert_rate * N), FEWS.flags, N]);
+  const ks = new Set([...Array.from({ length: Math.floor(N / 15) }, (_, i) => (i + 1) * 15), FEWS.flags, N]);
   const table = document.createElement("table");
   const head = document.createElement("tr");
   const headers = ["Flags", "Alert rate", ...SERIES.flatMap((s) => [`${s.label}: recall`, "precision"])];
@@ -390,7 +429,7 @@ function renderTable() {
   const cap = document.createElement("caption");
   cap.style.captionSide = "top";
   cap.style.textAlign = "left";
-  cap.textContent = `Every 15 flags, plus ${Math.round(meta.alert_rate * N)} (${pct1(meta.alert_rate)}, the pooled alert rate) and ${FEWS.flags} (FEWS NET's number). FEWS NET's own projection: ${FEWS.flags} flags, recall ${pct1(FEWS.recall)}, precision ${pct1(FEWS.precision)}.`;
+  cap.textContent = `Every 15 flags, plus ${FEWS.flags} (FEWS NET's number). FEWS NET's own projection: ${FEWS.flags} flags, recall ${pct1(FEWS.recall)}, precision ${pct1(FEWS.precision)}.`;
   table.prepend(cap);
   box.append(table);
 }
@@ -403,7 +442,7 @@ $("tablebtn").addEventListener("click", () => {
 
 $("source").textContent =
   `Each curve: one forecast's precision and recall at every number of flags over the ${N} at-risk county-rounds of the six test rounds, a tie at the cut split pro rata. ` +
-  `FEWS NET's own projection flagged ${FEWS.flags} and is one point. "Redraw the six rounds" draws six rounds with replacement and recomputes everything, which is what the committed 90% intervals do 2,000 times. ` +
+  `FEWS NET's own projection flagged ${FEWS.flags} and is one point. "Redraw the six rounds" draws six rounds with replacement and recomputes everything, which is what the committed 90% intervals do 2,000 times; each redraw leaves the final model's curve and FEWS NET's point as ghosts. ` +
   `Models fixed before the test and scored once. Labels and projections: FEWS NET. Historical backtest, not a current forecast.`;
 
 renderK();

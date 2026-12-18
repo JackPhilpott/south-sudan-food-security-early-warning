@@ -11,7 +11,6 @@ const svgEl = (tag, attrs = {}) => {
   return n;
 };
 const pct = (p) => `${Math.round(p * 100)}%`;
-const pct1 = (p) => `${(p * 100).toFixed(1)}%`;
 const count = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
 const longDate = (iso) => {
   if (!iso) return "";
@@ -44,7 +43,14 @@ const pattern = svgEl("pattern", {
 // Two-tone hatch: an ink line beside a surface line, so it reads on the lightest and the darkest fill.
 pattern.append(svgEl("line", { x1: 1, y1: 0, x2: 1, y2: 9, stroke: "var(--viz-ink)", "stroke-width": 1.6, opacity: 0.7 }));
 pattern.append(svgEl("line", { x1: 2.8, y1: 0, x2: 2.8, y2: 9, stroke: "var(--viz-surface)", "stroke-width": 1.4, opacity: 0.8 }));
-defs.append(pattern);
+// Counties already in phase 4+ are not at risk: a neutral fill with a fine dot pattern, so they
+// cannot be read as a low forecast (D22).
+const off = svgEl("pattern", { id: "off", patternUnits: "userSpaceOnUse", width: 7, height: 7 });
+off.append(svgEl("rect", { width: 7, height: 7, fill: "var(--map-off)" }));
+const offDot = svgEl("circle", { cx: 3.5, cy: 3.5, r: 1.1, fill: "var(--map-off-dot)" });
+offDot.style.opacity = "var(--map-off-dot-opacity)";
+off.append(offDot);
+defs.append(pattern, off);
 svg.append(defs);
 const gFill = svgEl("g", { id: "fills" });
 const gHatch = svgEl("g", { id: "hatches" });
@@ -107,7 +113,7 @@ function show(i) {
   [...roundsBox.children].forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
   for (const c of byCode.values()) {
     const row = R.counties[c.code];
-    c.path.style.fill = row ? fillFor(row.p) : "var(--viz-faded)";
+    c.path.style.fill = row ? fillFor(row.p) : "url(#off)";
     c.hatch.style.opacity = row && row.ml2 >= 4 ? 1 : 0;
     c.dot.setAttribute("display", row && row.y ? "inline" : "none");
     const lines = describe(c, row);
@@ -178,11 +184,16 @@ const legend = V.legend({
   title: "The model's forecast: chance of entering phase 4+ at the next round",
   colors,
   ticks: breaks.map((b) => pct(b)),
-  keys: [
-    { color: "var(--viz-faded)", label: "already in phase 4+, not at risk" },
-    { shape: "dot", color: "var(--viz-ink)", label: "entered phase 4+ at the next round" },
-  ],
+  keys: [{ shape: "dot", color: "var(--viz-ink)", label: "entered phase 4+ at the next round" }],
 });
+const offKey = document.createElement("span");
+offKey.className = "viz-key";
+const osw = svgEl("svg", { width: 14, height: 14, "aria-hidden": "true" });
+osw.append(svgEl("rect", { width: 14, height: 14, rx: 2, fill: "url(#off)", stroke: "var(--viz-border)" }));
+const offLabel = document.createElement("span");
+offLabel.textContent = "already in phase 4+ at the forecast round, not at risk";
+offKey.append(osw, offLabel);
+legend.insertBefore(offKey, legend.querySelector(".viz-key"));
 const hatchKey = document.createElement("span");
 hatchKey.className = "viz-key";
 const sw = svgEl("svg", { width: 14, height: 14, "aria-hidden": "true" });
@@ -193,7 +204,7 @@ hatchLabel.textContent = "FEWS NET projected phase 4+";
 hatchKey.append(sw, hatchLabel);
 legend.append(hatchKey);
 const flagNote = document.createElement("span");
-flagNote.textContent = `The model flags ${pct(cut)} and above: its top ${pct1(meta.alert_rate)} of all ${meta.rows} test rows, ${meta.flags} flags.`;
+flagNote.textContent = `The model flags ${pct(cut)} and above: the ${meta.flags} highest of its ${meta.rows} test scores, as many as FEWS NET flagged.`;
 legend.append(flagNote);
 $("legend").append(legend);
 
@@ -246,8 +257,7 @@ $("tablebtn").addEventListener("click", () => {
 // --- source line ----------------------------------------------------------------------------
 $("source").textContent =
   `Model: logistic regression on open data (rainfall, vegetation, conflict, prices) plus FEWS NET's own history of the county, fixed before the test and scored once. ` +
-  `Its flags here are its top ${pct1(meta.alert_rate)} of the ${meta.rows} test rows: ${meta.flags} flags, ${count(meta.model_hits)} of the ${meta.entries} entries caught. ` +
-  `FEWS NET's projection flagged ${meta.fewsnet_flags} and caught ${meta.fewsnet_hits}; given the same ${meta.fewsnet_flags} flags, the model would have caught ${count(meta.model_hits_at_fewsnet_flags)}. ` +
+  `Both flag ${meta.flags} of the ${meta.rows} test rows, FEWS NET's number: the model caught ${count(meta.model_hits)} of the ${meta.entries} entries, FEWS NET's projection ${meta.fewsnet_hits}. ` +
   `Classifications and projections: FEWS NET. Boundaries: COD-AB (OCHA); names and boundaries do not imply official endorsement by the United Nations, and Abyei's final status is not determined. ` +
   `Historical backtest of forecasts for February 2023 to October 2024, not a current forecast.`;
 

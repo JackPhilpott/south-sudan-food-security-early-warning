@@ -10,8 +10,17 @@ body {
   line-height: 1.5;
   --on-accent: #fff;
   --jp-surface: var(--viz-surface); /* the shared tooltip's background */
+  /* the map's "not at risk" fill: a neutral with a fine dot pattern, apart from the lowest class */
+  --map-off: var(--viz-faded);
+  --map-off-dot: var(--viz-axis);
+  --map-off-dot-opacity: 1;
 }
-body.quarto-dark { --on-accent: #0e181c; }
+body.quarto-dark {
+  --on-accent: #0e181c;
+  --map-off: var(--viz-axis); /* lighter than the lowest class, which is near-black in dark mode */
+  --map-off-dot: var(--viz-ink-2);
+  --map-off-dot-opacity: 0.45; /* a quiet texture: the data should still be the loudest thing */
+}
 
 .page { max-width: 1120px; margin: 0 auto; padding: 1.1rem 1.2rem 2rem; }
 h1 {
@@ -114,6 +123,24 @@ td.n, th.n { text-align: right; }
 .legendrow .viz-key { display: inline-flex; align-items: center; gap: 0.4rem; }
 .key-line { display: inline-block; width: 16px; height: 2px; border-radius: 1px; vertical-align: middle; }
 .key-diamond { display: inline-block; width: 9px; height: 9px; transform: rotate(45deg); background: var(--viz-ink); vertical-align: middle; margin: 0 3px; }
+
+/* The entry strips: one dot per entry, filled when that forecast caught it at the current budget. */
+.strips { display: grid; gap: 0.6rem; margin: 0.5rem 0 0.9rem; }
+.strip-head { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; align-items: baseline; font-size: 0.88rem; }
+.strip-name { font-weight: 600; color: var(--viz-ink); }
+.strip-count { color: var(--viz-ink-2); font-variant-numeric: tabular-nums; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.25rem; }
+.dots i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 1.5px solid var(--c);
+  background: transparent;
+  transition: background-color 0.3s ease;
+}
+.dots i.on { background: var(--c); }
 
 .source { margin-top: 1rem; font-size: 0.84rem; color: var(--viz-ink-2); text-wrap: pretty; }
 .source a { color: inherit; }
