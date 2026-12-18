@@ -31,3 +31,13 @@ HDX's "last modified" date.
 
 `scripts/download_all.py` runs all six. See [docs/data_inventory.md](../docs/data_inventory.md)
 for what each source covers and its gaps.
+
+## FEWS NET publication dates
+
+[`fewsnet_outlook_publication_dates.csv`](fewsnet_outlook_publication_dates.csv) is the one input
+that no script fetches. It has one row for each FEWS NET South Sudan Food Security Outlook found on
+ReliefWeb: the round, the "Originally published" date on its ReliefWeb page, and the page's URL
+(21 rows, February 2016 to February 2026). It was collected on 18 December 2026 from ReliefWeb's
+public listing pages; ReliefWeb's API needs a registered application name, so it was not used.
+Each date can be checked at its link. `scripts/check_publication_dates.py` combines these dates
+with the FEWS NET Data Warehouse's own.

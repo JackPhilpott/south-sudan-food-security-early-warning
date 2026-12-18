@@ -1,0 +1,203 @@
+# Decision log
+
+Every decision that shapes the model or how it is judged, with its date and reason, oldest
+first. There are two kinds:
+
+- **Scope (D):** decided by the project's author after the data scoping in
+  [targets.md](targets.md), [features_and_leakage.md](features_and_leakage.md) and
+  [validation_design.md](validation_design.md).
+- **Build (B):** choices made while implementing those decisions. They stay open to review. A
+  change is logged as a new entry that names the one it replaces; old entries are not rewritten.
+
+B1 to B8 were fixed before the first model was scored on any round. Later entries say what
+they followed. The test rounds have not been scored.
+
+## 18 December 2026: scope
+
+**D1. Target.** Primary: `entered_p4`, meaning a county in phase 1-3 at a FEWS NET round is in
+phase 4 or worse (Emergency) at the next round. Secondary: `p4plus`, phase 4+ at the next round,
+for every county.
+*Why:* since February 2016, phase 3+ covers 85% of county-rounds, so it is the normal state
+rather than an event. Phase 4+ as a level is mostly persistence: 55.2% of counties in phase 4+ are
+still there a round later. Entering phase 4+ happened in 275 of 1,792 at-risk county-rounds
+(15.3%), in 75 of the 79 counties. Persistence can never predict it, so any skill shows.
+*Not chosen:* phase 3+; deterioration by one phase or more, which mixes different moves and is
+strongly seasonal.
+
+**D2. Labels.** FEWS NET's current-situation classification for training and testing. Official
+IPC is used only as an outside check, with phases derived by IPC's 20% rule marked as derived.
+*Why:* the open IPC data have 13 county-level rounds, 4 to 26 months apart, and no official area
+phase after October 2022. FEWS NET has a round every four months since 2016, through an open API.
+The two agree on phase 4+ status in 81.9% of matched county-rounds.
+*Consequence:* the model learns to anticipate an analyst's classification, and results are
+described that way.
+
+**D3. Horizon and data cut-off.** One round ahead, four months since 2016. Monthly data are used
+up to the end of the month before the forecast round. FEWS NET's publication dates were checked
+before modelling (B1).
+*Why:* one round is the step of the label series and the horizon of FEWS NET's own medium-term
+projection, the benchmark. Stopping a month before the round leaves room for publication lags.
+*Later, perhaps:* two rounds ahead.
+
+**D4. Unit and window.** County x FEWS NET round, label rounds from February 2016.
+- Development: February 2016 to October 2022.
+- Test: February 2023 to October 2024, scored once at the end, with bootstrap confidence
+  intervals.
+- October 2025: reported separately.
+- Flood extent: used only in a sensitivity check on 2019 onwards.
+
+*Why:* no county was in phase 4 in 2011-2013, so earlier rounds belong to a different regime.
+Rounds come every four months from 2016, and the test is the latest stretch of regular rounds.
+October 2025 follows a 12-month gap, so it is a different horizon. Open-water data start in 2019.
+
+**D5. Historical backtests only.** The February and June 2026 rounds are left out. Publishing
+rule: the project publishes historical backtests only, and never a live or current forecast that
+names real counties.
+*Why:* the 2026 rounds would need 2026 rainfall and NDVI, which the flood monitor's tables don't
+have. A published forecast for named counties could be read as an early-warning product or a
+rival to the official classification, which this case study is not.
+
+**D6. No IOM DTM displacement data.**
+*Why:* its terms on HDX forbid derivative works and redistribution.
+
+**D7. No IPC API key for now.**
+*Why:* official 2023-2025 phases would replace derived ones only in the outside check, not in
+any training label.
+
+**D8. Validation inside development:** expanding window by round, plus a leave-one-state-out check.
+*Why:* each round is scored by a model trained only on labels that existed before it, as in real
+use. Entries cluster by round, so the round is the natural unit. Leaving a state out asks whether
+the model carries to an area it has not seen.
+*Replaces* the four yearly folds in the first draft of validation_design.md.
+
+**D9. Benchmark at the same alert rate, and on PR-AUC.** Every model is compared with FEWS NET's
+own medium-term projection (ML2) at the same alert rate, 19.4% of at-risk counties (ML2's rate
+since February 2016), as well as on PR-AUC.
+*Why:* two warning systems can only be compared when they raise the same number of alerts. ML2 is
+the expert forecast made at the same time for the same round.
+
+**D10. FEWS NET's projection stays out of the main model.** A hybrid model that uses it is a
+separate, later experiment.
+*Why:* with ML2 as an input, the model becomes a correction of FEWS NET, and its skill can no
+longer be compared with FEWS NET's.
+
+**D11. This decision log.**
+
+## 18 December 2026: build
+
+**B1. The forecast is issued at the end of the month after the round.** This applies the rule
+set in advance in [features_and_leakage.md](features_and_leakage.md) (risk 4) after checking D3.
+- *Finding:* 25 FEWS NET Outlooks for 2016-2026 have a known publication date: 21 from
+  ReliefWeb and 4 from the FEWS NET Data Warehouse. Where both sources exist, the warehouse date
+  is within a day of ReliefWeb's in 7 of 8 rounds.
+  - 22 of the 25 came out after their round's month had ended, a median of 14 days after.
+  - 20 were out by the end of the following month.
+  - 5 came out later still: June 2016, October 2020, February 2022, June 2022 and October 2022.
+  - Data: `outputs/fewsnet_publication_lags.csv`, from `scripts/check_publication_dates.py`.
+- *Decision:* the issue date moves from the end of the round's month to the end of the next
+  month. The data cut-off stays at the end of the month before the round (D3).
+- *Consequence:* a forecast is issued about three months before the month it forecasts, not four.
+  Nothing leaks, since the cut-off falls two months before issue. A sensitivity check drops the
+  development rounds whose Outlook came out after the issue date.
+- *Considered, not changed:* a cut-off one month later, which the publication dates would allow.
+  D3 fixed the cut-off.
+
+**B2. Normals that never use a later year** (risk 5).
+- **Rainfall:** a fixed normal for 1991-2014, ending before the first forecast round (October
+  2015).
+- **NDVI:** the same calendar month over the previous ten years.
+
+*Why:* against a fixed 2001-2014 normal, the mean 3-month NDVI anomaly of the development forecast
+rounds is +0.30 SD in 2015-2019 and +1.44 SD in 2020-2022. Against the previous ten years it is
++0.04 and +0.91 (`outputs/check_ndvi_drift.csv`). Part of the rise is the wet years, and part is a
+slow trend that a fixed normal lets build up until every later round looks green.
+*Disclosure:* the drift was first noticed in a feature table that also covered the test years
+(features only, no labels). The decision rests on the development years shown here.
+*Not chosen:* the flood monitor's own normals (1991-2020 rainfall, 2001-2020 NDVI trend), which
+use later years.
+
+**B3. Conflict events placed by location.**
+- UCDP GED events go into counties by their coordinates. Events coded to South Sudan count in
+  any county. Events coded to Sudan count only inside Abyei, which UCDP codes to either country;
+  the other Sudan-coded points inside South Sudan are border geocoding.
+- County totals use events located to county level or better (`where_prec` 1-3: 973 of the
+  1,119 events since 2011). State totals also use events located only to a state (1,076).
+- An event counts in the month it ended.
+
+**B4. Prices.**
+- *Definition:* the log change in the retail price of sorghum (white, imported, per 3.5 kg) over
+  3 and 12 months to the cut-off month. Each county takes the median over the markets of its
+  state, or the national median when its state has none.
+- *Why:* this is the longest staple series. Changes and medians are not driven by how many markets
+  report (risk 10).
+- *Gap:* WFP has no prices at all for February, May and June 2019, and almost none for early 2019.
+  The 3-month change is therefore missing for all three 2019 forecast rounds and for some of 2018.
+  Models impute it inside each training window.
+
+**B5. Logistic regression, fixed before the first run.**
+- **Core:** the six inputs listed in validation_design.md: the current phase; the label month (two
+  dummies); the latest main-season rainfall as % of normal; the NDVI anomaly over 3 months;
+  log(1 + conflict deaths over 6 months); and the 3-month sorghum price change.
+- **Core + FEWS NET history:** the core plus three facts FEWS NET's classification already gives
+  at the forecast round: the "!" assistance mark, the number of the last six rounds in phase 4+,
+  and the share of neighbouring counties in phase 4+.
+- **Settings:** L2 penalty at scikit-learn's default strength (alpha = 1, the old C = 1), not
+  tuned. Median imputation and standardisation are fitted inside each training window. No class
+  weights, so the probabilities stay on the scale of the base rate.
+- *Why:* development has few independent events (183 entries, arriving in waves), so the models
+  stay small and untuned, keeping choices few before the test.
+
+**B6. Baselines.**
+- **Seasonal transition rate:** the training share of entries by current phase (3, or 1-2) and
+  label month, shrunk towards the overall rate with the weight of one row.
+- **Base rate by label month:** the reference for the Brier skill score.
+- **Persistence:** used for the secondary target only, since for `entered_p4` it never flags
+  anyone.
+
+**B7. Scoring.**
+- **Rounds scored:** the 12 development label rounds from February 2019 to October 2022. Each is
+  scored by a model trained on the label rounds from February 2016 up to its forecast round, so
+  the first window has 9 rounds.
+- **Alert rate:** one ranking over all scored rows, flagging the top 19.4%. Ties at the cut are
+  split pro rata, the expected result of breaking them at random.
+- **Against FEWS NET:** on the rows where FEWS NET's projection for the next round exists, each
+  model flags as many rows as FEWS NET did, and the recalls are compared. Recall at 19.4% is also
+  given.
+- **Intervals:** 90% percentile bootstrap over rounds, 2,000 resamples, fixed seed. Rounds are
+  resampled because entries cluster in time (0 to 22 in a round).
+
+**B8. Flood sensitivity check.** Two versions of logistic regression are compared: the core, and
+the core plus the largest new flooding of the last six months (% of the county). Both are trained
+only on label rounds from February 2020, the first whose forecast has six months of open-water
+data, and scored on February 2021 to October 2022.
+
+## 18 December 2026: after the first development run
+
+These entries came after the development results in
+[development_results.md](development_results.md) were first produced. None changes a model or a
+feature.
+
+**B9. A second timing check: only the Outlooks known to be on time.**
+- *Finding:* of the 12 scored forecast rounds, 5 Outlooks are known to have been out by the issue
+  date (B1), 3 were late (October 2020, February 2022 and June 2022) and 4 have no publication
+  date (June 2019, February 2021, June 2021 and October 2021): no ReliefWeb copy was found, and
+  the warehouse dates before 2022 are batch loads.
+- *Decision:* besides dropping the 3 late rounds (B1), a second check scores only the 5 rounds
+  known to be on time.
+- *Why:* dropping the late rounds alone would leave 4 rounds whose timing is unknown, so it does
+  not show that every forecast kept could have been issued on time.
+
+**B10. Features stop at the October 2024 forecast round.** The feature table also covered the
+forecast rounds of October 2025, February 2026 and June 2026. Those only forecast 2026 label
+rounds, which D5 leaves out, so they are no longer built.
+*Check:* every development output stayed byte-identical, as it should when no feature reads a
+later round.
+
+**B11. FEWS NET's PR-AUC.** FEWS NET's projection is a phase, not a probability, so for PR-AUC its
+projected phase is the score: counties projected in phase 4+ come first, then phase 3, then the
+rest, and a tie counts as one step (scikit-learn's average precision). Each model's PR-AUC minus
+FEWS NET's gets a bootstrap interval, like the other differences.
+*Why:* D9 asks for a comparison on PR-AUC as well. The first development run compared the models
+with FEWS NET at the same number of flags only.
+*Caveat:* a score with a few levels is credited only for the order between phases, so the
+comparison at the same number of flags stays the main one.

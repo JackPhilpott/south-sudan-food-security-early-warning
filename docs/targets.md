@@ -1,6 +1,7 @@
-# Target options, base rates and a recommendation
+# Target options and base rates
 
-**Status: proposal.** Nothing here is fixed until Jack decides target, horizon, unit and sources.
+**Status: decided on 18 December 2026.** The recommendation below was adopted as it stands; the
+decisions and their reasons are D1-D4 in [decisions.md](decisions.md).
 All figures come from `scripts/build_targets.py`; the full tables are in
 [base_rates.md](base_rates.md).
 
@@ -76,7 +77,7 @@ status in 91.5% and on phase 4+ status in 81.9%. Agreement is high since 2023 (9
 and lowest in September 2017, September 2018 and October 2022 (42-49%); in the first two IPC's
 September analysis (lean season) is compared with FEWS NET's October round (after the harvest).
 
-## Recommendation (for Jack to decide)
+## Recommendation (adopted)
 
 - **Target:** `entered_p4`: a county in phase 1-3 now is classified phase 4+ at the next round.
   Report `p4plus` at the next round as a secondary target, because it is what a map of the

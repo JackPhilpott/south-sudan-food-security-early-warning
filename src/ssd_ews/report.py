@@ -26,6 +26,14 @@ RATE_COLS = [
 ]
 
 
+# How each IPC row's phases were obtained (phase_source in outputs/).
+PHASE_SOURCES = {
+    "official": "official",
+    "derived_20pct": "derived (20% rule)",
+    "derived_20pct+official": "official and derived",
+}
+
+
 def md_table(df: pd.DataFrame, columns: list[tuple[str, str]]) -> str:
     """A markdown table; rates as percentages with one decimal, counts with thousands separators."""
 
@@ -46,11 +54,13 @@ def md_table(df: pd.DataFrame, columns: list[tuple[str, str]]) -> str:
 
 def write_base_rates_page(outputs: Path, dest: Path) -> None:
     ipc_y = pd.read_csv(outputs / "base_rates_ipc_by_year.csv", dtype={"year": str})
+    ipc_y["phase_source"] = ipc_y["phase_source"].map(PHASE_SOURCES)
     fw_y = pd.read_csv(outputs / "base_rates_fewsnet_by_year.csv", dtype={"year": str})
     fw_m = pd.read_csv(outputs / "base_rates_fewsnet_by_month.csv", dtype={"month": str})
     fw_m16 = pd.read_csv(outputs / "base_rates_fewsnet_by_month_since_2016.csv", dtype={"month": str})
     rule = pd.read_csv(outputs / "check_ipc_20pct_rule.csv")
     vs = pd.read_csv(outputs / "check_fewsnet_vs_ipc.csv")
+    vs["ipc_phase_source"] = vs["ipc_phase_source"].map(PHASE_SOURCES)
     ml2 = pd.read_csv(outputs / "benchmark_fewsnet_ml2.csv")
     month_cols = [("month", "Round month"), *RATE_COLS[1:]]
     rule_cur = rule[rule["period"].isin(["current", "all"])]
@@ -63,9 +73,13 @@ def write_base_rates_page(outputs: Path, dest: Path) -> None:
         "denominators are smaller. *Entered 4+ rate* is over county-rounds that were in phase 1-3 in",
         "the round before (the only ones that can enter).",
         "",
-        "## IPC (official), by year of the analysis",
+        "## IPC, by year of the analysis",
         "",
-        md_table(ipc_y, RATE_COLS),
+        "IPC's open files have no official area phase after October 2022, so the phases from September",
+        "2023 are derived with IPC's 20% rule (*Phases* column). The first check below compares the",
+        "rule with official phases for 2017-2022.",
+        "",
+        md_table(ipc_y, [RATE_COLS[0], ("phase_source", "Phases"), *RATE_COLS[1:]]),
         "",
         "## FEWS NET, by year of the round",
         "",
@@ -105,6 +119,7 @@ def write_base_rates_page(outputs: Path, dest: Path) -> None:
             vs,
             [
                 ("ipc_analysis", "IPC analysis"),
+                ("ipc_phase_source", "IPC phases"),
                 ("fewsnet_round", "FEWS NET round"),
                 ("months_apart", "Months apart"),
                 ("counties", "Counties"),

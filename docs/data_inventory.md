@@ -13,7 +13,7 @@ not from catalogue pages.
 | FEWS NET acute food insecurity | FEWS NET's IPC-compatible area phase: current situation (CS) and near- and medium-term projections (ML1, ML2) | County (79) | Outlook rounds: 4 a year 2011-2015, 3 a year (Feb, Jun, Oct) since 2016 | 49 rounds, Jan 2011 to Jun 2026; projections to May 2027 | FEWS NET Data Warehouse API, no key | [FEWS NET attribution policy](https://help.fews.net/fdp/data-and-information-use-and-attribution-policy); HDX lists CC BY 4.0 | Downloaded |
 | WFP market prices | Monthly retail (some wholesale) prices by market: cereals, pulses, oil, fuel, goats, wages, exchange rate | Market (point), with county | Month | Jan 2006 to Nov 2026 | HDX direct download | [CC BY-IGO](https://data.humdata.org/dataset/wfp-food-prices-for-south-sudan) | Downloaded |
 | UCDP Georeferenced Event Dataset (GED) | Lethal events of organised violence, geocoded, with deaths | Point (village to country precision) | Day | GED 26.1: 1989-2025 (South Sudan from Aug 2011); Candidate events: Jan-Oct 2026 | Direct download, no key. The UCDP API now needs a token | [CC BY 4.0](https://ucdp.uu.se/downloads/) | Downloaded |
-| ACLED | Conflict and protest events | Point | Day | 2011-2026 | Account and ACLED terms | ACLED Terms of Use (HDX: "Other") | **Excluded** by the brief; noted only |
+| ACLED | Conflict and protest events | Point | Day | 2011-2026 | Account and ACLED terms | ACLED Terms of Use (HDX: "Other") | **Excluded**: not an open licence; noted only |
 | IOM DTM mobility tracking | IDPs and returnees by location (baseline rounds); IDP totals by county (DTM API) | Location, payam, county | Rounds (about 2 a year) | Baseline rounds 2018-2025; API figures 2014-2025 | HDX download; the DTM API needs a key | IOM terms on HDX: non-commercial use only, **no redistribution or derivative works** | **Not downloaded**: licence, see below |
 | Flood monitor tables (this portfolio) | County-month rainfall (CHIRPS), NDVI (MODIS), open water and new water (Sentinel-1/2), with anomalies and flags | County (79, COD-AB) | Month | Rainfall 1991-2025, NDVI 2001-2025, open water 2019-2025 | GitHub, fixed commit of v1.0 (`fe32d5f`); no Earth Engine | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the outputs; CHIRPS public domain, MODIS unrestricted | Downloaded |
 | CHIRPS and MODIS directly | Rainfall and vegetation rasters | Grid | Pentad, 16 days | Any | Direct download or Earth Engine | Public domain / unrestricted | Not needed: the flood monitor's tables cover 1991/2001-2025 |
@@ -52,7 +52,7 @@ not from catalogue pages.
   - "Returnees", a population group, not an area, so it is dropped.
 - **Gaps.** The humanitarian-assistance mark ("!") is not in these files. Analyses before 2017 are
   not in the open files. The IPC API (`api.ipcinfo.org`, free key on request) would give official
-  phases for 2023-2025 too; not needed for the recommendation below.
+  phases for 2023-2025 too; not used for now (decision D7).
 
 ### FEWS NET
 
@@ -106,7 +106,7 @@ not from catalogue pages.
 
 ### ACLED (excluded)
 
-Noted only, as the brief asks. ACLED's data are available under ACLED's own Terms of Use and
+Noted only. ACLED's data are available under ACLED's own Terms of Use and
 Attribution Policy, not an open licence (HDX lists the licence as "Other"); HDX carries only
 monthly aggregates for South Sudan. UCDP covers the same ground under CC BY 4.0.
 
@@ -116,7 +116,7 @@ The HDX copies of DTM South Sudan data (baseline assessments, rounds 2-16, 2018-
 API extract, 2014-2025) carry IOM's terms: the materials "may be viewed, downloaded, and printed
 for non-commercial use only, without ... any right to sell, resell, redistribute or create
 derivative works therefrom". County features built from them and published in a public repo would
-be derivative works, so this needs Jack's decision (see the status report). Open alternatives for a
+be derivative works, so DTM is not used (decision D6 in [decisions.md](decisions.md)). Open alternatives for a
 displacement signal: OCHA's humanitarian needs figures by county (CC BY 4.0, yearly) and UNHCR
 refugee and returnee data (CC BY-IGO), both on HDX; neither is downloaded.
 

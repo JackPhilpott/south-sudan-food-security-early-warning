@@ -1,0 +1,5 @@
+model,validation,average_precision,recall,precision
+"Logistic regression, core",time split,0.209115,0.223077,0.218045
+"Logistic regression, core",leave one state out,0.192196,0.146154,0.142857
+"Logistic regression, core + FEWS NET history",time split,0.258944,0.292308,0.285714
+"Logistic regression, core + FEWS NET history",leave one state out,0.249012,0.307692,0.300752

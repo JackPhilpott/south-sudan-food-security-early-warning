@@ -6,19 +6,23 @@ Definitions are in [targets.md](targets.md). A county-round is one county in one
 denominators are smaller. *Entered 4+ rate* is over county-rounds that were in phase 1-3 in
 the round before (the only ones that can enter).
 
-## IPC (official), by year of the analysis
+## IPC, by year of the analysis
 
-| Year | Rounds | County-rounds | Phase 3+ | Phase 3+ rate | Phase 4+ | Phase 4+ rate | With previous round | Deteriorated | Deteriorated rate | At risk (phase 1-3 before) | Entered 4+ | Entered 4+ rate (of at risk) |
-| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: |
-| 2017 | 3 | 232 | 178 | 76.7% | 65 | 28.0% | 154 | 82 | 53.2% | 129 | 45 | 34.9% |
-| 2018 | 2 | 151 | 134 | 88.7% | 37 | 24.5% | 149 | 40 | 26.8% | 102 | 29 | 28.4% |
-| 2019 | 2 | 156 | 151 | 96.8% | 43 | 27.6% | 151 | 23 | 15.2% | 105 | 19 | 18.1% |
-| 2020 | 1 | 78 | 66 | 84.6% | 15 | 19.2% | 78 | 4 | 5.1% | 51 | 4 | 7.8% |
-| 2022 | 2 | 155 | 151 | 97.4% | 69 | 44.5% | 155 | 40 | 25.8% | 105 | 30 | 28.6% |
-| 2023 | 1 | 79 | 71 | 89.9% | 9 | 11.4% | 77 | 2 | 2.6% | 44 | 1 | 2.3% |
-| 2024 | 1 | 78 | 72 | 92.3% | 10 | 12.8% | 78 | 6 | 7.7% | 69 | 4 | 5.8% |
-| 2025 | 1 | 78 | 65 | 83.3% | 7 | 9.0% | 78 | 3 | 3.8% | 68 | 3 | 4.4% |
-| all | 13 | 1,007 | 888 | 88.2% | 255 | 25.3% | 920 | 200 | 21.7% | 673 | 135 | 20.1% |
+IPC's open files have no official area phase after October 2022, so the phases from September
+2023 are derived with IPC's 20% rule (*Phases* column). The first check below compares the
+rule with official phases for 2017-2022.
+
+| Year | Phases | Rounds | County-rounds | Phase 3+ | Phase 3+ rate | Phase 4+ | Phase 4+ rate | With previous round | Deteriorated | Deteriorated rate | At risk (phase 1-3 before) | Entered 4+ | Entered 4+ rate (of at risk) |
+| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: |
+| 2017 | official | 3 | 232 | 178 | 76.7% | 65 | 28.0% | 154 | 82 | 53.2% | 129 | 45 | 34.9% |
+| 2018 | official | 2 | 151 | 134 | 88.7% | 37 | 24.5% | 149 | 40 | 26.8% | 102 | 29 | 28.4% |
+| 2019 | official | 2 | 156 | 151 | 96.8% | 43 | 27.6% | 151 | 23 | 15.2% | 105 | 19 | 18.1% |
+| 2020 | official | 1 | 78 | 66 | 84.6% | 15 | 19.2% | 78 | 4 | 5.1% | 51 | 4 | 7.8% |
+| 2022 | official | 2 | 155 | 151 | 97.4% | 69 | 44.5% | 155 | 40 | 25.8% | 105 | 30 | 28.6% |
+| 2023 | derived (20% rule) | 1 | 79 | 71 | 89.9% | 9 | 11.4% | 77 | 2 | 2.6% | 44 | 1 | 2.3% |
+| 2024 | derived (20% rule) | 1 | 78 | 72 | 92.3% | 10 | 12.8% | 78 | 6 | 7.7% | 69 | 4 | 5.8% |
+| 2025 | derived (20% rule) | 1 | 78 | 65 | 83.3% | 7 | 9.0% | 78 | 3 | 3.8% | 68 | 3 | 4.4% |
+| all | official and derived | 13 | 1,007 | 888 | 88.2% | 255 | 25.3% | 920 | 200 | 21.7% | 673 | 135 | 20.1% |
 
 ## FEWS NET, by year of the round
 
@@ -86,22 +90,22 @@ The *all* row covers every period, projections included.
 
 ## Check: FEWS NET current situation against IPC current period
 
-| IPC analysis | FEWS NET round | Months apart | Counties | Same phase | FEWS NET higher | FEWS NET lower | Same phase rate | Same 3+ status | Same 4+ status |
-| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: |
-| 2017-01 | 2017-02 | 1 | 78 | 47 | 27 | 4 | 60.3% | 74.4% | 94.9% |
-| 2017-05 | 2017-06 | 1 | 78 | 60 | 8 | 10 | 76.9% | 88.5% | 88.5% |
-| 2017-09 | 2017-10 | 1 | 76 | 33 | 0 | 43 | 43.4% | 77.6% | 61.8% |
-| 2018-01 | 2018-02 | 1 | 78 | 60 | 17 | 1 | 76.9% | 92.3% | 84.6% |
-| 2018-09 | 2018-10 | 1 | 73 | 36 | 0 | 37 | 49.3% | 75.3% | 69.9% |
-| 2019-01 | 2019-02 | 1 | 78 | 78 | 0 | 0 | 100.0% | 100.0% | 100.0% |
-| 2019-08 | 2019-06 | 2 | 78 | 56 | 9 | 13 | 71.8% | 94.9% | 76.9% |
-| 2020-01 | 2020-02 | 1 | 78 | 58 | 14 | 6 | 74.4% | 92.3% | 82.1% |
-| 2022-03 | 2022-02 | 0 | 78 | 60 | 8 | 10 | 76.9% | 98.7% | 78.2% |
-| 2022-10 | 2022-10 | 0 | 77 | 32 | 22 | 23 | 41.6% | 94.8% | 44.2% |
-| 2023-09 | 2023-10 | 0 | 79 | 73 | 4 | 2 | 92.4% | 100.0% | 92.4% |
-| 2024-09 | 2024-10 | 0 | 78 | 73 | 3 | 2 | 93.6% | 100.0% | 93.6% |
-| 2025-09 | 2025-10 | 0 | 78 | 74 | 3 | 1 | 94.9% | 98.7% | 96.2% |
-| all |  |  | 1,007 | 740 | 115 | 152 | 73.5% | 91.5% | 81.9% |
+| IPC analysis | IPC phases | FEWS NET round | Months apart | Counties | Same phase | FEWS NET higher | FEWS NET lower | Same phase rate | Same 3+ status | Same 4+ status |
+| :- | -: | -: | -: | -: | -: | -: | -: | -: | -: | -: |
+| 2017-01 | official | 2017-02 | 1 | 78 | 47 | 27 | 4 | 60.3% | 74.4% | 94.9% |
+| 2017-05 | official | 2017-06 | 1 | 78 | 60 | 8 | 10 | 76.9% | 88.5% | 88.5% |
+| 2017-09 | official | 2017-10 | 1 | 76 | 33 | 0 | 43 | 43.4% | 77.6% | 61.8% |
+| 2018-01 | official | 2018-02 | 1 | 78 | 60 | 17 | 1 | 76.9% | 92.3% | 84.6% |
+| 2018-09 | official | 2018-10 | 1 | 73 | 36 | 0 | 37 | 49.3% | 75.3% | 69.9% |
+| 2019-01 | official | 2019-02 | 1 | 78 | 78 | 0 | 0 | 100.0% | 100.0% | 100.0% |
+| 2019-08 | official | 2019-06 | 2 | 78 | 56 | 9 | 13 | 71.8% | 94.9% | 76.9% |
+| 2020-01 | official | 2020-02 | 1 | 78 | 58 | 14 | 6 | 74.4% | 92.3% | 82.1% |
+| 2022-03 | official | 2022-02 | 0 | 78 | 60 | 8 | 10 | 76.9% | 98.7% | 78.2% |
+| 2022-10 | official | 2022-10 | 0 | 77 | 32 | 22 | 23 | 41.6% | 94.8% | 44.2% |
+| 2023-09 | derived (20% rule) | 2023-10 | 0 | 79 | 73 | 4 | 2 | 92.4% | 100.0% | 92.4% |
+| 2024-09 | derived (20% rule) | 2024-10 | 0 | 78 | 73 | 3 | 2 | 93.6% | 100.0% | 93.6% |
+| 2025-09 | derived (20% rule) | 2025-10 | 0 | 78 | 74 | 3 | 1 | 94.9% | 98.7% | 96.2% |
+| all | official and derived |  |  | 1,007 | 740 | 115 | 152 | 73.5% | 91.5% | 81.9% |
 
 ## Benchmark: FEWS NET's own projection (ML2) of new phase 4+ entries
 

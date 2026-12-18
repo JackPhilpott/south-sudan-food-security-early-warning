@@ -95,6 +95,19 @@ def fewsnet_panel(counties: dict[str, str]) -> tuple[pd.DataFrame, pd.DataFrame]
     return fw, panel
 
 
+def _sources(values) -> str:
+    """'official', 'derived_20pct', or 'derived_20pct+official' when both occur."""
+    return "+".join(sorted(set(values)))
+
+
+def phase_sources(ipc_targets: pd.DataFrame, by: str) -> pd.Series:
+    """Where the IPC phases behind each value of `by` (and 'all') come from: official, or derived
+    with IPC's 20% rule."""
+    s = ipc_targets.groupby(ipc_targets[by].astype(str))["phase_source"].agg(_sources)
+    s["all"] = _sources(ipc_targets["phase_source"])
+    return s
+
+
 def fewsnet_vs_ipc(ipc_targets: pd.DataFrame, fw_targets: pd.DataFrame) -> pd.DataFrame:
     """Match each IPC analysis to the FEWS NET round whose month is nearest its current period."""
     fw_rounds = sorted(fw_targets["round"].unique())
@@ -114,6 +127,7 @@ def fewsnet_vs_ipc(ipc_targets: pd.DataFrame, fw_targets: pd.DataFrame) -> pd.Da
         rows.append(
             {
                 "ipc_analysis": rnd,
+                "ipc_phase_source": _sources(g["phase_source"]),
                 "ipc_current_period": f"{start} to {end}",
                 "fewsnet_round": best,
                 "months_apart": dist[best],
@@ -129,7 +143,8 @@ def fewsnet_vs_ipc(ipc_targets: pd.DataFrame, fw_targets: pd.DataFrame) -> pd.Da
     total = out[
         ["counties", "same_phase", "fewsnet_higher", "fewsnet_lower", "same_p3plus", "same_p4plus"]
     ].sum()
-    out.loc[len(out)] = {"ipc_analysis": "all", **total.to_dict()}
+    every = _sources("+".join(out["ipc_phase_source"]).split("+"))
+    out.loc[len(out)] = {"ipc_analysis": "all", "ipc_phase_source": every, **total.to_dict()}
     for c in ["same_phase", "same_p3plus", "same_p4plus"]:
         out[f"{c}_rate"] = out[c] / out["counties"]
     return out
@@ -143,11 +158,10 @@ def fewsnet_ml2_benchmark(fw: pd.DataFrame, fw_targets: pd.DataFrame) -> pd.Data
     current one. This is a benchmark for later models, not a model: a county counts as flagged for
     `entered_p4` when it is in phase 3 or better now and ML2 puts it in phase 4 or worse.
     """
-    ml2 = fw[(fw["scenario"] == "ML2") & (fw["source_document"] == "Food Security Outlook, South Sudan")]
-    ml2 = ml2.assign(round=ml2["period_start"].str[:7])[["county_code", "round", "reporting_date", "phase"]]
-    m = fw_targets.merge(ml2.rename(columns={"phase": "ml2_phase"}), on=["county_code", "round"])
+    ml2 = fewsnet.ml2_projections(fw)[["county_code", "round", "forecast_round", "ml2_phase"]]
+    m = fw_targets.merge(ml2, on=["county_code", "round"])
     # Keep projections made at the previous round only (not, say, an Outlook two rounds back).
-    m = m[m["reporting_date"].str[:7] == m["prev_round"]]
+    m = m[m["forecast_round"] == m["prev_round"]]
     risk = m[m["at_risk_p4"].fillna(False).astype(bool)]
     risk = risk.assign(flag=risk["ml2_phase"] >= 4, event=risk["entered_p4"].astype(bool))
     risk = risk.assign(hit=risk["flag"] & risk["event"])
@@ -191,10 +205,9 @@ def main() -> int:
     print("IPC:", flush=True)
     _, ipc_t = ipc_panel(counties)
     write(ipc_t, OUT / "targets_ipc.csv")
-    write(
-        targets.with_total(targets.base_rates(ipc_t, "year"), ipc_t, "year"),
-        OUT / "base_rates_ipc_by_year.csv",
-    )
+    ipc_rates = targets.with_total(targets.base_rates(ipc_t, "year"), ipc_t, "year")
+    ipc_rates.insert(1, "phase_source", ipc_rates["year"].map(phase_sources(ipc_t, "year")))
+    write(ipc_rates, OUT / "base_rates_ipc_by_year.csv")
 
     print("FEWS NET:", flush=True)
     fw, fw_t = fewsnet_panel(counties)

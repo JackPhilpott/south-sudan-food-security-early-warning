@@ -1,0 +1,115 @@
+model,metric,estimate,low,high,resamples,check
+,rows,546.000000,508.000000,585.050000,2000,late Outlooks excluded
+,events,98.000000,69.000000,125.000000,2000,late Outlooks excluded
+,event_rate,0.179487,0.131097,0.226149,2000,late Outlooks excluded
+month_rate,average_precision,0.189195,0.126048,0.268393,2000,late Outlooks excluded
+month_rate,recall,0.183015,0.039305,0.303823,2000,late Outlooks excluded
+month_rate,precision,0.169203,0.037037,0.306452,2000,late Outlooks excluded
+month_rate,brier,0.153712,0.115762,0.188939,2000,late Outlooks excluded
+month_rate,brier_skill,0.000000,0.000000,0.000000,2000,late Outlooks excluded
+seasonal,average_precision,0.227735,0.152546,0.316277,2000,late Outlooks excluded
+seasonal,recall,0.231707,0.062850,0.360561,2000,late Outlooks excluded
+seasonal,precision,0.214220,0.044444,0.340279,2000,late Outlooks excluded
+seasonal,brier,0.144515,0.110912,0.176708,2000,late Outlooks excluded
+seasonal,brier_skill,0.059836,0.025060,0.084092,2000,late Outlooks excluded
+lr_core,average_precision,0.221498,0.159316,0.305465,2000,late Outlooks excluded
+lr_core,recall,0.255102,0.118155,0.345266,2000,late Outlooks excluded
+lr_core,precision,0.235849,0.095238,0.336364,2000,late Outlooks excluded
+lr_core,brier,0.146933,0.113891,0.178294,2000,late Outlooks excluded
+lr_core,brier_skill,0.044104,0.006987,0.065844,2000,late Outlooks excluded
+lr_history,average_precision,0.275472,0.182420,0.398752,2000,late Outlooks excluded
+lr_history,recall,0.346939,0.240365,0.426667,2000,late Outlooks excluded
+lr_history,precision,0.320755,0.186275,0.432445,2000,late Outlooks excluded
+lr_history,brier,0.146044,0.117398,0.174350,2000,late Outlooks excluded
+lr_history,brier_skill,0.049887,-0.066393,0.118335,2000,late Outlooks excluded
+,rows,546.000000,508.000000,585.050000,2000,"late Outlooks excluded, vs FEWS NET"
+,events,98.000000,69.000000,125.000000,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,alerts,104.000000,71.000000,138.000000,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,alert_rate,0.190476,0.131058,0.256896,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,recall,0.377551,0.232307,0.505882,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,precision,0.355769,0.203645,0.500000,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,average_precision,0.266963,0.176265,0.363336,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,average_precision,0.227735,0.152546,0.316277,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,ap_minus_ml2,-0.039227,-0.080600,0.013912,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,recall,0.224739,0.076601,0.324796,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,precision,0.211773,0.044444,0.340256,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,recall_minus_ml2,-0.152812,-0.312777,-0.040380,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,recall_at_fixed_rate,0.231707,0.062850,0.360561,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,average_precision,0.221498,0.159316,0.305465,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,ap_minus_ml2,-0.045465,-0.095448,0.022889,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,recall,0.255102,0.134821,0.313277,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,precision,0.240385,0.092238,0.339321,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,recall_minus_ml2,-0.122449,-0.255828,-0.035072,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,recall_at_fixed_rate,0.255102,0.118155,0.345266,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,average_precision,0.275472,0.182420,0.398752,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,ap_minus_ml2,0.008510,-0.035874,0.090111,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,recall,0.346939,0.227842,0.426087,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,precision,0.326923,0.182504,0.444444,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,recall_minus_ml2,-0.030612,-0.125000,0.053355,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,recall_at_fixed_rate,0.346939,0.240365,0.426667,2000,"late Outlooks excluded, vs FEWS NET"
+,rows,319.000000,283.000000,351.000000,2000,only Outlooks known to be on time
+,events,73.000000,65.000000,83.000000,2000,only Outlooks known to be on time
+,event_rate,0.228840,0.195335,0.268852,2000,only Outlooks known to be on time
+month_rate,average_precision,0.256854,0.198922,0.293434,2000,only Outlooks known to be on time
+month_rate,recall,0.260274,0.184615,0.273865,2000,only Outlooks known to be on time
+month_rate,precision,0.306452,0.200000,0.306452,2000,only Outlooks known to be on time
+month_rate,brier,0.192402,0.167596,0.223789,2000,only Outlooks known to be on time
+month_rate,brier_skill,0.000000,0.000000,0.000000,2000,only Outlooks known to be on time
+seasonal,average_precision,0.292877,0.242194,0.328054,2000,only Outlooks known to be on time
+seasonal,recall,0.280461,0.208400,0.298002,2000,only Outlooks known to be on time
+seasonal,precision,0.330221,0.237288,0.339286,2000,only Outlooks known to be on time
+seasonal,brier,0.179280,0.153626,0.211231,2000,only Outlooks known to be on time
+seasonal,brier_skill,0.068199,0.044846,0.090182,2000,only Outlooks known to be on time
+lr_core,average_precision,0.277474,0.251367,0.311122,2000,only Outlooks known to be on time
+lr_core,recall,0.287671,0.195271,0.315068,2000,only Outlooks known to be on time
+lr_core,precision,0.338710,0.240741,0.345455,2000,only Outlooks known to be on time
+lr_core,brier,0.180480,0.158462,0.208265,2000,only Outlooks known to be on time
+lr_core,brier_skill,0.061961,0.046981,0.076999,2000,only Outlooks known to be on time
+lr_history,average_precision,0.359116,0.293809,0.454430,2000,only Outlooks known to be on time
+lr_history,recall,0.356164,0.253968,0.435897,2000,only Outlooks known to be on time
+lr_history,precision,0.419355,0.287879,0.507692,2000,only Outlooks known to be on time
+lr_history,brier,0.173880,0.149980,0.204932,2000,only Outlooks known to be on time
+lr_history,brier_skill,0.096267,0.042145,0.150832,2000,only Outlooks known to be on time
+,rows,319.000000,283.000000,351.000000,2000,"only Outlooks known to be on time, vs FEWS NET"
+,events,73.000000,65.000000,83.000000,2000,"only Outlooks known to be on time, vs FEWS NET"
+ml2,alerts,55.000000,35.000000,78.000000,2000,"only Outlooks known to be on time, vs FEWS NET"
+ml2,alert_rate,0.172414,0.108025,0.243750,2000,"only Outlooks known to be on time, vs FEWS NET"
+ml2,recall,0.356164,0.164179,0.527027,2000,"only Outlooks known to be on time, vs FEWS NET"
+ml2,precision,0.472727,0.314286,0.549296,2000,"only Outlooks known to be on time, vs FEWS NET"
+ml2,average_precision,0.339901,0.255855,0.428461,2000,"only Outlooks known to be on time, vs FEWS NET"
+seasonal,average_precision,0.292877,0.242194,0.328054,2000,"only Outlooks known to be on time, vs FEWS NET"
+seasonal,ap_minus_ml2,-0.047024,-0.121538,0.000935,2000,"only Outlooks known to be on time, vs FEWS NET"
+seasonal,recall,0.255626,0.126419,0.318847,2000,"only Outlooks known to be on time, vs FEWS NET"
+seasonal,precision,0.339286,0.237288,0.339286,2000,"only Outlooks known to be on time, vs FEWS NET"
+seasonal,recall_minus_ml2,-0.100538,-0.230964,-0.032207,2000,"only Outlooks known to be on time, vs FEWS NET"
+seasonal,recall_at_fixed_rate,0.280461,0.208400,0.298002,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_core,average_precision,0.277474,0.251367,0.311122,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_core,ap_minus_ml2,-0.062428,-0.139098,0.025873,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_core,recall,0.232877,0.140625,0.305556,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_core,precision,0.309091,0.245614,0.344828,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_core,recall_minus_ml2,-0.123288,-0.223881,-0.014493,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_core,recall_at_fixed_rate,0.287671,0.195271,0.315068,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history,average_precision,0.359116,0.293809,0.454430,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history,ap_minus_ml2,0.019215,-0.045944,0.134425,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history,recall,0.315068,0.173913,0.438356,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history,precision,0.418182,0.324324,0.500000,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history,recall_minus_ml2,-0.041096,-0.120482,0.071429,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history,recall_at_fixed_rate,0.356164,0.253968,0.435897,2000,"only Outlooks known to be on time, vs FEWS NET"
+,rows,312.000000,287.000000,338.000000,2000,"flooding, label rounds 2021-02 to 2022-10"
+,events,56.000000,30.000000,86.000000,2000,"flooding, label rounds 2021-02 to 2022-10"
+,event_rate,0.179487,0.098653,0.278047,2000,"flooding, label rounds 2021-02 to 2022-10"
+month_rate,average_precision,0.160032,0.088756,0.299538,2000,"flooding, label rounds 2021-02 to 2022-10"
+month_rate,recall,0.052108,0.034858,0.189477,2000,"flooding, label rounds 2021-02 to 2022-10"
+month_rate,precision,0.047837,0.037037,0.152174,2000,"flooding, label rounds 2021-02 to 2022-10"
+month_rate,brier,0.158621,0.112471,0.216232,2000,"flooding, label rounds 2021-02 to 2022-10"
+month_rate,brier_skill,0.000000,0.000000,0.000000,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_core,average_precision,0.168604,0.111578,0.307901,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_core,recall,0.125000,0.059524,0.267606,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_core,precision,0.114754,0.046154,0.327586,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_core,brier,0.173766,0.113148,0.239536,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_core,brier_skill,-0.095484,-0.304867,0.087277,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_flood,average_precision,0.170494,0.112501,0.319050,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_flood,recall,0.125000,0.063492,0.264151,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_flood,precision,0.114754,0.048387,0.267857,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_flood,brier,0.173736,0.113366,0.241214,2000,"flooding, label rounds 2021-02 to 2022-10"
+lr_flood,brier_skill,-0.095293,-0.305510,0.092740,2000,"flooding, label rounds 2021-02 to 2022-10"
