@@ -77,3 +77,28 @@ def test_persistence_and_make():
     assert isinstance(models.make("lr_history"), models.Logistic)
     assert models.make("lr_history").features == models.HISTORY
     assert set(models.CORE) < set(models.HISTORY) and set(models.CORE) < set(models.FLOOD)
+
+
+def test_gradient_boosting_settings_are_the_ones_logged_in_b13():
+    # docs/decisions.md, B13: fixed before the first run. Changing them needs a new B entry.
+    assert models.GB_SETTINGS == {
+        "max_depth": 2,
+        "min_samples_leaf": 40,
+        "learning_rate": 0.05,
+        "max_iter": 100,
+        "l2_regularization": 5.0,
+        "early_stopping": False,
+    }
+
+
+def test_gradient_boosting_fills_gaps_and_repeats_exactly():
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame({f: rng.normal(size=400) for f in models.CORE})
+    y = (X["phase_t"] + rng.normal(scale=0.5, size=400) > 1).astype(int)
+    X.loc[::7, "sorghum_logchg_3m"] = np.nan  # gaps are filled with the training median
+    p1 = models.make("gb_core").fit(X, y).predict_proba(X)
+    p2 = models.make("gb_core").fit(X, y).predict_proba(X)
+    assert p1.shape == (400,) and ((p1 > 0) & (p1 < 1)).all()
+    np.testing.assert_array_equal(p1, p2)
+    # It learns the signal in the current phase: higher phase, higher risk on average.
+    assert p1[X["phase_t"] > 1].mean() > p1[X["phase_t"] < 0].mean()

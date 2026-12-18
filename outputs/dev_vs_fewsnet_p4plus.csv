@@ -30,3 +30,15 @@ lr_history,recall,0.589655,0.496255,0.686339,2000
 lr_history,precision,0.549839,0.469592,0.631326,2000
 lr_history,recall_minus_ml2,0.024138,-0.022835,0.078652,2000
 lr_history,recall_at_fixed_rate,0.424138,0.342007,0.500000,2000
+gb_core,average_precision,0.575835,0.472666,0.683109,2000
+gb_core,ap_minus_ml2,0.129090,0.053283,0.215541,2000
+gb_core,recall,0.579310,0.480238,0.684398,2000
+gb_core,precision,0.540193,0.451700,0.636487,2000
+gb_core,recall_minus_ml2,0.013793,-0.049218,0.087922,2000
+gb_core,recall_at_fixed_rate,0.410345,0.337549,0.497979,2000
+gb_history,average_precision,0.585148,0.474639,0.704242,2000
+gb_history,ap_minus_ml2,0.138404,0.059455,0.234163,2000
+gb_history,recall,0.574138,0.475873,0.683491,2000
+gb_history,precision,0.535370,0.453073,0.628320,2000
+gb_history,recall_minus_ml2,0.008621,-0.050007,0.082513,2000
+gb_history,recall_at_fixed_rate,0.410345,0.322976,0.484142,2000

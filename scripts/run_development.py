@@ -35,9 +35,10 @@ FIG = OUT / "figures"
 ALERT_RATE = 0.194  # FEWS NET's ML2 alert rate since February 2016 (outputs/benchmark_fewsnet_ml2.csv)
 N_BOOT = 2000
 LATE_OUT, ON_TIME_ONLY = "late Outlooks excluded", "only Outlooks known to be on time"
-ENTERED = ["month_rate", "seasonal", "lr_core", "lr_history"]
-P4PLUS = ["month_rate", "persistence", "seasonal", "lr_core", "lr_history"]
-LOSO = ["lr_core", "lr_history"]
+ENTERED = ["month_rate", "seasonal", "lr_core", "lr_history", "gb_core", "gb_history"]
+P4PLUS = ["month_rate", "persistence", "seasonal", "lr_core", "lr_history", "gb_core", "gb_history"]
+LOSO = ["lr_core", "lr_history", "gb_core", "gb_history"]
+FOCUS = ["lr_history", "gb_history"]  # the models in the tables by month, round and state
 FLOOD_FIRST_LABEL, FLOOD_FIRST_SCORED = "2020-02", "2021-02"  # open water starts in 2019
 KEEP = [
     "label_round",
@@ -56,8 +57,11 @@ NAMES = {
     "lr_core": "Logistic regression, core",
     "lr_history": "Logistic regression, core + FEWS NET history",
     "lr_flood": "Logistic regression, core + flooding",
+    "gb_core": "Gradient boosting, core",
+    "gb_history": "Gradient boosting, core + FEWS NET history",
     "ml2": "FEWS NET projection (ML2)",
 }
+SHORT = {"lr_history": "LR + history", "gb_history": "GB + history"}
 MONTHS = {2: "February", 6: "June", 10: "October"}
 STATE_NAMES = {
     "SS01": "Central Equatoria",
@@ -278,7 +282,19 @@ def coefficients(dev: pd.DataFrame, coefs: list[pd.Series]) -> pd.DataFrame:
 # --- figures ---------------------------------------------------------------------------------------
 
 INK, INK2, GRID, SURFACE = "#191919", "#666666", "#e6e6e6", "#ffffff"
-SERIES = {"lr_history": "#257de0", "lr_core": "#f47230", "seasonal": "#00b894"}  # categorical slots 1-3
+# Colour follows the inputs (categorical slots 1-3); each panel is one model form.
+SERIES = {"seasonal": "#00b894", "core": "#f47230", "history": "#257de0"}
+SERIES_LABELS = {
+    "seasonal": "Seasonal transition rate (phase and month only)",
+    "core": "Core inputs",
+    "history": "Core + FEWS NET history",
+}
+FORMS = [("lr", "Logistic regression"), ("gb", "Gradient boosting")]
+
+
+def _panel_models(prefix: str) -> list[tuple[str, str]]:
+    """(series, model) in one panel: the seasonal baseline and one model form's two input sets."""
+    return [("seasonal", "seasonal"), ("core", f"{prefix}_core"), ("history", f"{prefix}_history")]
 
 
 def _style(ax) -> None:
@@ -293,118 +309,154 @@ def _style(ax) -> None:
     ax.set_axisbelow(True)
 
 
+def _legend(fig, extra: list | None = None, y: float = 0.915) -> None:
+    from matplotlib.lines import Line2D
+
+    handles = [Line2D([], [], color=SERIES[k], linewidth=2.0) for k in SERIES]
+    labels = [SERIES_LABELS[k] for k in SERIES]
+    for handle, label in extra or []:
+        handles.append(handle)
+        labels.append(label)
+    fig.legend(
+        handles,
+        labels,
+        loc="upper left",
+        bbox_to_anchor=(0.01, y),
+        ncol=len(handles),
+        frameon=False,
+        fontsize=8,
+        labelcolor=INK,
+        handlelength=1.8,
+        columnspacing=1.6,
+    )
+
+
 def figures(pred: pd.DataFrame, rel: pd.DataFrame) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     FIG.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 9, "svg.hashsalt": "ssd-ews", "path.simplify": False})
+    pct = matplotlib.ticker.PercentFormatter(1, decimals=0)
 
     # Precision-recall on the rows where FEWS NET made a projection, with FEWS NET's point.
     d = pred[pred["ml2_flag"].notna()]
-    fig, ax = plt.subplots(figsize=(7.2, 4.6), dpi=150)
-    fig.patch.set_facecolor(SURFACE)
-    _style(ax)
     rate = d["y"].mean()
-    ax.axhline(rate, color="#9e9e9e", linewidth=0.8)
-    ax.text(0.99, rate - 0.03, f"no skill: the event rate, {rate:.0%}", color=INK2, fontsize=8, ha="right")
     k = int(d["ml2_flag"].sum())
-    for n in ["seasonal", "lr_core", "lr_history"]:
-        # Recall and precision for every number of flags, ties split as in the metrics, so the
-        # curve passes through the dot.
-        pts = [metrics.at_k(d["y"], d[n], j) for j in range(1, len(d) + 1)]
-        r = [q["recall"] for q in pts]
-        p = [q["precision"] for q in pts]
-        ax.plot(r, p, color=SERIES[n], linewidth=1.6, label=NAMES[n], solid_joinstyle="round")
-        a = metrics.at_k(d["y"], d[n], k)
-        ax.plot(
-            a["recall"],
-            a["precision"],
-            "o",
-            color=SERIES[n],
-            markersize=6.5,
-            markeredgecolor=SURFACE,
-            markeredgewidth=1.2,
-            zorder=4,
+    hits = float(d["y"] @ d["ml2_flag"])
+    mr, mp = hits / d["y"].sum(), hits / k
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 5.1), dpi=150, sharey=True)
+    fig.patch.set_facecolor(SURFACE)
+    for ax, (prefix, form) in zip(axes, FORMS, strict=True):
+        _style(ax)
+        ax.axhline(rate, color="#9e9e9e", linewidth=0.8)
+        ax.text(
+            0.99, rate - 0.03, f"no skill: the event rate, {rate:.0%}", color=INK2, fontsize=8, ha="right"
         )
+        for key, n in _panel_models(prefix):
+            # Recall and precision for every number of flags, ties split as in the metrics, so the
+            # curve passes through the dot.
+            pts = [metrics.at_k(d["y"], d[n], j) for j in range(1, len(d) + 1)]
+            ax.plot(
+                [q["recall"] for q in pts],
+                [q["precision"] for q in pts],
+                color=SERIES[key],
+                linewidth=1.6,
+                solid_joinstyle="round",
+            )
+            a = metrics.at_k(d["y"], d[n], k)
+            ax.plot(
+                a["recall"],
+                a["precision"],
+                "o",
+                color=SERIES[key],
+                markersize=6.5,
+                markeredgecolor=SURFACE,
+                markeredgewidth=1.2,
+                zorder=4,
+            )
+            ax.annotate(
+                f"{a['recall']:.0%}",
+                (a["recall"], a["precision"]),
+                xytext=(0, 7),
+                textcoords="offset points",
+                fontsize=8,
+                color=INK,
+                ha="center",
+            )
+        ax.plot(mr, mp, "D", color=INK, markersize=7, markeredgecolor=SURFACE, markeredgewidth=1.2, zorder=5)
         ax.annotate(
-            f"{a['recall']:.0%}",
-            (a["recall"], a["precision"]),
-            xytext=(0, 7),
+            f"FEWS NET: {mr:.0%}",
+            (mr, mp),
+            xytext=(14, 16),
             textcoords="offset points",
             fontsize=8,
             color=INK,
-            ha="center",
+            arrowprops={"arrowstyle": "-", "color": INK2, "linewidth": 0.7, "shrinkB": 4},
         )
-    hits = float(d["y"] @ d["ml2_flag"])
-    mr, mp = hits / d["y"].sum(), hits / k
-    ax.plot(mr, mp, "D", color=INK, markersize=7, markeredgecolor=SURFACE, markeredgewidth=1.2, zorder=5)
-    ax.annotate(
-        f"FEWS NET's own projection: {mr:.0%}",
-        (mr, mp),
-        xytext=(14, 16),
-        textcoords="offset points",
-        fontsize=8,
-        color=INK,
-        arrowprops={"arrowstyle": "-", "color": INK2, "linewidth": 0.7, "shrinkB": 4},
-    )
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 0.6)
-    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
-    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
-    ax.set_xlabel("Recall: share of entries into phase 4+ that were flagged", color=INK, fontsize=9)
-    ax.set_ylabel("Precision: share of flags that were right", color=INK, fontsize=9)
-    ax.set_title(
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 0.6)
+        ax.xaxis.set_major_formatter(pct)
+        ax.yaxis.set_major_formatter(pct)
+        ax.set_xlabel("Recall: share of entries into phase 4+ that were flagged", color=INK, fontsize=9)
+        ax.set_title(form, loc="left", fontsize=9.5, color=INK, fontweight="bold")
+    axes[0].set_ylabel("Precision: share of flags that were right", color=INK, fontsize=9)
+    fig.suptitle(
         "Entry into Emergency (phase 4+) at the next FEWS NET round\n"
-        f"Development rounds Feb 2019 to Oct 2022, {len(d):,} at-risk county-rounds. Dots: flagging as many\n"
-        f"counties as FEWS NET did ({k / len(d):.0%}); labels give recall",
-        loc="left",
-        fontsize=9,
+        f"Development rounds Feb 2019 to Oct 2022, {len(d):,} at-risk county-rounds. Dots: flagging as "
+        f"many counties as FEWS NET did ({k / len(d):.0%}); labels give recall",
+        x=0.01,
+        y=0.985,
+        ha="left",
+        fontsize=9.5,
         color=INK,
     )
-    leg = ax.legend(frameon=False, fontsize=8, loc="upper right", labelcolor=INK)
-    for line in leg.get_lines():
-        line.set_linewidth(2.0)
-    fig.tight_layout()
+    diamond = Line2D([], [], marker="D", color=INK, linestyle="none", markersize=6)
+    _legend(fig, [(diamond, "FEWS NET's own projection")])
+    fig.subplots_adjust(left=0.07, right=0.985, bottom=0.115, top=0.8, wspace=0.09)
     fig.savefig(FIG / "dev_precision_recall.png", facecolor=SURFACE, metadata={"Software": None})
     plt.close(fig)
 
     # Reliability: mean forecast against observed share, five equal-size bins.
-    fig, ax = plt.subplots(figsize=(5.2, 4.6), dpi=150)
-    fig.patch.set_facecolor(SURFACE)
-    _style(ax)
     top = float(max(rel["mean_predicted"].max(), rel["observed"].max())) * 1.1
-    ax.plot([0, top], [0, top], color="#9e9e9e", linewidth=0.8)
-    ax.text(top * 0.97, top * 0.91, "perfect calibration", color=INK2, fontsize=8, ha="right", rotation=0)
-    for n in ["seasonal", "lr_core", "lr_history"]:
-        b = rel[rel["model"] == n]
-        ax.plot(
-            b["mean_predicted"],
-            b["observed"],
-            "-o",
-            color=SERIES[n],
-            linewidth=1.6,
-            markersize=5.5,
-            markeredgecolor=SURFACE,
-            markeredgewidth=1.0,
-            label=NAMES[n],
-        )
-    ax.set_xlim(0, top)
-    ax.set_ylim(0, top)
-    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
-    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
-    ax.set_xlabel("Mean forecast probability in the bin", color=INK, fontsize=9)
-    ax.set_ylabel("Share that entered phase 4+", color=INK, fontsize=9)
-    ax.set_title(
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 5.0), dpi=150, sharey=True)
+    fig.patch.set_facecolor(SURFACE)
+    for ax, (prefix, form) in zip(axes, FORMS, strict=True):
+        _style(ax)
+        ax.plot([0, top], [0, top], color="#9e9e9e", linewidth=0.8)
+        ax.text(top * 0.97, top * 0.91, "perfect calibration", color=INK2, fontsize=8, ha="right")
+        for key, n in _panel_models(prefix):
+            b = rel[rel["model"] == n]
+            ax.plot(
+                b["mean_predicted"],
+                b["observed"],
+                "-o",
+                color=SERIES[key],
+                linewidth=1.6,
+                markersize=5.5,
+                markeredgecolor=SURFACE,
+                markeredgewidth=1.0,
+            )
+        ax.set_xlim(0, top)
+        ax.set_ylim(0, top)
+        ax.xaxis.set_major_formatter(pct)
+        ax.yaxis.set_major_formatter(pct)
+        ax.set_xlabel("Mean forecast probability in the bin", color=INK, fontsize=9)
+        ax.set_title(form, loc="left", fontsize=9.5, color=INK, fontweight="bold")
+    axes[0].set_ylabel("Share that entered phase 4+", color=INK, fontsize=9)
+    fig.suptitle(
         "Calibration, development rounds Feb 2019 to Oct 2022\nfive bins of equal size",
-        loc="left",
+        x=0.01,
+        y=0.985,
+        ha="left",
         fontsize=9.5,
         color=INK,
     )
-    ax.legend(frameon=False, fontsize=8, loc="upper left", labelcolor=INK)
-    fig.tight_layout()
+    _legend(fig)
+    fig.subplots_adjust(left=0.07, right=0.985, bottom=0.115, top=0.8, wspace=0.09)
     fig.savefig(FIG / "dev_reliability.png", facecolor=SURFACE, metadata={"Software": None})
     plt.close(fig)
 
@@ -539,13 +591,13 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         + [[NAMES["ml2"], _ci(v, "ml2", "recall", _pct), "", _pct(_val(v, "ml2", "precision")), ""]],
     )
     month = _table(
-        ["Label month", "Rows", "Entries", *[NAMES[n] for n in names], "FEWS NET", "FEWS NET flags"],
+        ["Label month", "Rows", "Entries", *[NAMES[n] for n in FOCUS], "FEWS NET", "FEWS NET flags"],
         [
             [
                 r["month"],
                 str(int(r["rows"])),
                 f"{int(r['events'])} ({_pct(r['events'] / r['rows'])})",
-                *[f"{_pct(r[f'{n}_recall'])} ({r[f'{n}_alerts']:.0f} flags)" for n in names],
+                *[f"{_pct(r[f'{n}_recall'])} ({r[f'{n}_alerts']:.0f} flags)" for n in FOCUS],
                 _pct(r["ml2_recall"]),
                 f"{r['ml2_alerts']:.0f} ({_pct(r['ml2_alert_rate'])})",
             ]
@@ -553,14 +605,20 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         ],
     )
     by_round = _table(
-        ["Label round", "Rows", "Entries", "LR + history: flags", "hits", "FEWS NET: flags", "hits"],
+        [
+            "Label round",
+            "Rows",
+            "Entries",
+            *[h for n in FOCUS for h in (f"{SHORT[n]}: flags", "hits")],
+            "FEWS NET: flags",
+            "hits",
+        ],
         [
             [
                 r["label_round"],
                 str(int(r["rows"])),
                 str(int(r["events"])),
-                f"{r['lr_history_alerts']:.0f}",
-                f"{r['lr_history_hits']:.0f}",
+                *[f"{r[f'{n}_{c}']:.0f}" for n in FOCUS for c in ("alerts", "hits")],
                 f"{r['ml2_alerts']:.0f}",
                 f"{r['ml2_hits']:.0f}",
             ]
@@ -585,20 +643,14 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
             "State",
             "Rows",
             "Entries",
-            "LR core: time split",
-            "left out",
-            "LR + history: time split",
-            "left out",
+            *[h for n in FOCUS for h in (f"{SHORT[n]}: time split", "left out")],
         ],
         [
             [
                 r["state"],
                 str(int(r["rows"])),
                 str(int(r["events"])),
-                _pct(r["lr_core_recall_time"]),
-                _pct(r["lr_core_recall_loso"]),
-                _pct(r["lr_history_recall_time"]),
-                _pct(r["lr_history_recall_loso"]),
+                *[_pct(r[f"{n}_recall_{c}"]) for n in FOCUS for c in ("time", "loso")],
             ]
             for _, r in ls.iterrows()
         ],
@@ -718,6 +770,8 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         "",
         "**What was scored.** The 12 development label rounds from February 2019 to October 2022, each by",
         "models trained on the label rounds from February 2016 up to its forecast round (expanding window).",
+        "The models are naive baselines, two logistic regressions and two small gradient-boosted tree",
+        "models with the same inputs, whose settings were fixed before their first run (B13).",
         "The test rounds, February 2023 to October 2024, have not been scored. Intervals in parentheses are",
         "90% bootstrap intervals over rounds (2,000 resamples). PR-AUC is average precision; a model with",
         "no skill scores the event rate. Brier skill is against the training base rate by label month.",
@@ -729,7 +783,8 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         "",
         main,
         "",
-        "![Precision against recall for the three models, with FEWS NET's own projection as one point]"
+        "![Precision against recall for logistic regression and gradient boosting, each with the seasonal "
+        "baseline and FEWS NET's own projection as one point]"
         "(../outputs/figures/dev_precision_recall.png)",
         "",
         "## Against FEWS NET's own projection",
@@ -750,7 +805,7 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         "## By season",
         "",
         "Flags as in the main table (each model's top 19.4% of all scored rows); recall within each",
-        "label month.",
+        "label month, for the two history models.",
         "",
         month,
         "",
@@ -761,7 +816,7 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         "## Leave one state out",
         "",
         "Each state (Abyei with Warrap) is scored by models trained without any of its rows. Recall by state",
-        "uses each model's top 19.4% of all scored rows.",
+        "uses each model's top 19.4% of all scored rows; the table by state shows the two history models.",
         "",
         loso,
         "",
@@ -774,7 +829,8 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         "",
         calib,
         "",
-        "![Mean forecast against observed share in five bins for the three models]"
+        "![Mean forecast against observed share in five bins, for logistic regression and gradient "
+        "boosting]"
         "(../outputs/figures/dev_reliability.png)",
         "",
         "## Sensitivity checks",

@@ -15,10 +15,11 @@ projection.
 **Publishing rule:** this project publishes historical backtests only. It never publishes a live
 or current forecast that names real counties.
 
-![Precision against recall for three models in the development rounds, with FEWS NET's own projection as one point](outputs/figures/dev_precision_recall.png)
+![Precision against recall in the development rounds for logistic regression and gradient boosting, each with the seasonal baseline and FEWS NET's own projection as one point](outputs/figures/dev_precision_recall.png)
 
-*Development rounds, February 2019 to October 2022. Each curve is one model; the diamond is FEWS
-NET's own projection. Drawn by `scripts/run_development.py`.*
+*Development rounds, February 2019 to October 2022. Left, logistic regression; right, gradient
+boosting with the same inputs. Each curve is one model; the diamond is FEWS NET's own projection.
+Drawn by `scripts/run_development.py`.*
 
 ## How it works
 
@@ -34,10 +35,11 @@ NET's own projection. Drawn by `scripts/run_development.py`.*
    Every monthly series stops at the end of the month before the round, through one tested
    function, and no normal uses a later year.
 5. **Score the development rounds** (`scripts/run_development.py`). Each round is scored by models
-   trained only on the label rounds before it (expanding window). The models are two baselines and
-   two logistic regressions. There is also a leave-one-state-out check, and FEWS NET's projection
-   is the benchmark, at the same alert rate and on PR-AUC. The script writes the tables in
-   `outputs/`, the figures and [docs/development_results.md](docs/development_results.md).
+   trained only on the label rounds before it (expanding window). The models are two baselines,
+   two logistic regressions and two small gradient-boosting models with the same inputs, whose
+   settings were fixed before their first run. There is also a leave-one-state-out check, and FEWS
+   NET's projection is the benchmark, at the same alert rate and on PR-AUC. The script writes the
+   tables in `outputs/`, the figures and [docs/development_results.md](docs/development_results.md).
 
 The target is a county in phase 1-3 at one FEWS NET round that is in phase 4+ at the next, four
 months later. Since February 2016 that happened in 275 of 1,792 county-rounds where it could
@@ -53,6 +55,7 @@ of a model with no skill). Intervals are 90% bootstrap intervals over rounds.
 | Seasonal transition rate (phase and month only) | 0.199 (0.144 to 0.281) | 9.2% |
 | Logistic regression, open data | 0.209 (0.160 to 0.277) | 22.3% |
 | Logistic regression, open data + FEWS NET's history of the county | 0.259 (0.188 to 0.354) | 29.2% |
+| Gradient boosting, open data + FEWS NET's history of the county | 0.236 (0.185 to 0.325) | 26.7% |
 
 - **Against FEWS NET.** On the same rows FEWS NET's own projection flagged 140 county-rounds and
   caught 36.9% of the entries. Flagging as many, the best model caught 33.1%, 3.8 points fewer
@@ -61,6 +64,11 @@ of a model with no skill). Intervals are 90% bootstrap intervals over rounds.
   the best model's.
 - **October is the weak spot.** The October rounds had 44 entries; the best model put only 4 of
   its flags there and caught 6.8% of them, against FEWS NET's 20.5%.
+- **Gradient boosting did not beat logistic regression.** With the same inputs it scored lower
+  overall and caught 28.5% of the entries at FEWS NET's number of flags, 8.5 points fewer than
+  FEWS NET (-17.3 to -2.9). In the first, smallest training windows its forecasts stayed close to
+  the low base rate, so it raised no flags in three of the first four rounds. It did catch 20.5% of
+  October's entries.
 
 All results, with checks by state, season, calibration and publication timing, are in
 [docs/development_results.md](docs/development_results.md).
@@ -80,7 +88,7 @@ Design documents:
 python -m venv .venv
 source .venv/Scripts/activate                        # Git Bash on Windows; .venv/bin/activate elsewhere
 pip install -r requirements.txt
-python scripts/download_all.py                       # 18 files, 83 MB, into data/raw/
+python scripts/download_all.py                       # 16 files, 68 MB, into data/raw/
 python scripts/build_targets.py                      # target panels and docs/base_rates.md
 python scripts/check_publication_dates.py            # outputs/fewsnet_publication_lags.csv
 python scripts/build_features.py                     # data/interim/features.csv
@@ -88,7 +96,8 @@ python scripts/run_development.py                    # development scores, figur
 pytest
 ```
 
-The four build steps after the download take about a minute on a laptop.
+The four build steps after the download take about three and a half minutes on a laptop (212 s in the
+last full run).
 `docker build -t ssd-early-warning .` builds an image that runs the tests.
 
 ## Data sources, licences and limitations
@@ -99,7 +108,7 @@ The four build steps after the download take about a minute on a laptop.
 | [FEWS NET Data Warehouse](https://fdw.fews.net/) acute food insecurity classifications, South Sudan | targets; FEWS NET's history of each county as features; FEWS NET's projections as the benchmark | [FEWS NET attribution policy](https://help.fews.net/fdp/data-and-information-use-and-attribution-policy). Source: Famine Early Warning Systems Network |
 | Publication dates of FEWS NET's Outlooks on [ReliefWeb](https://reliefweb.int/), in [`data/fewsnet_outlook_publication_dates.csv`](data/fewsnet_outlook_publication_dates.csv) | the forecast's issue date | dates only, with a link to each page; collected 18 December 2026 |
 | [WFP market prices, South Sudan](https://data.humdata.org/dataset/wfp-food-prices-for-south-sudan) (via HDX) | price features | CC BY-IGO |
-| [UCDP GED 26.1](https://ucdp.uu.se/downloads/) | conflict features (the 2026 Candidate events are downloaded but not used) | CC BY 4.0. Davies, Pettersson and Öberg (2026); Sundberg and Melander (2013); Hegre et al. (2020) |
+| [UCDP GED 26.1](https://ucdp.uu.se/downloads/) | conflict features | CC BY 4.0. Davies, Pettersson and Öberg (2026); Sundberg and Melander (2013); Hegre et al. (2020) |
 | [COD-PS South Sudan](https://data.humdata.org/dataset/cod-ps-ssd) (NBS and UNFPA, via HDX) | population | CC BY-IGO |
 | County tables of [south-sudan-flood-drought-monitor](https://github.com/JackPhilpott/south-sudan-flood-drought-monitor) v1.0 (CHIRPS, MODIS, Sentinel-1/2; COD-AB boundaries) | rainfall, vegetation and flood features; county codes and neighbours | ODbL 1.0 (boundaries CC BY-IGO) |
 

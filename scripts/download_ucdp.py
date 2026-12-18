@@ -1,5 +1,5 @@
-"""Download UCDP Georeferenced Event Dataset 26.1 (global, 1989-2025, 39 MB zip) and the 2026 Candidate
-Events releases (CC BY 4.0). The UCDP API needs a token; the bulk files do not.
+"""Download UCDP Georeferenced Event Dataset 26.1 (global, 1989-2025, 39 MB zip; CC BY 4.0).
+The UCDP API needs a token; the bulk file does not.
 
 Usage:  python scripts/download_ucdp.py [--repin]
 """

@@ -5,6 +5,8 @@ The decisions behind every choice here are in [decisions.md](decisions.md).
 
 **What was scored.** The 12 development label rounds from February 2019 to October 2022, each by
 models trained on the label rounds from February 2016 up to its forecast round (expanding window).
+The models are naive baselines, two logistic regressions and two small gradient-boosted tree
+models with the same inputs, whose settings were fixed before their first run (B13).
 The test rounds, February 2023 to October 2024, have not been scored. Intervals in parentheses are
 90% bootstrap intervals over rounds (2,000 resamples). PR-AUC is average precision; a model with
 no skill scores the event rate. Brier skill is against the training base rate by label month.
@@ -20,8 +22,10 @@ at the next round (19.0%, the no-skill PR-AUC).
 | Seasonal transition rate | 0.199 (0.144 to 0.281) | 9.2% (5.3% to 25.8%) | 9.0% | 0.155 | 0.046 (0.014 to 0.069) |
 | Logistic regression, core | 0.209 (0.160 to 0.277) | 22.3% (12.2% to 29.9%) | 21.8% | 0.158 | 0.031 (-0.001 to 0.053) |
 | Logistic regression, core + FEWS NET history | 0.259 (0.188 to 0.354) | 29.2% (22.1% to 39.7%) | 28.6% | 0.157 | 0.035 (-0.049 to 0.094) |
+| Gradient boosting, core | 0.201 (0.147 to 0.285) | 20.4% (10.8% to 28.0%) | 19.9% | 0.159 | 0.026 (-0.003 to 0.050) |
+| Gradient boosting, core + FEWS NET history | 0.236 (0.185 to 0.325) | 26.7% (15.8% to 34.6%) | 26.1% | 0.157 | 0.036 (-0.018 to 0.073) |
 
-![Precision against recall for the three models, with FEWS NET's own projection as one point](../outputs/figures/dev_precision_recall.png)
+![Precision against recall for logistic regression and gradient boosting, each with the seasonal baseline and FEWS NET's own projection as one point](../outputs/figures/dev_precision_recall.png)
 
 ## Against FEWS NET's own projection
 
@@ -34,6 +38,8 @@ Each model here flags its 140 highest-risk rows.
 | Seasonal transition rate | 11.1% (6.9% to 25.1%) | -25.9 (-33.7 to -11.1) | 10.3% | 9.2% |
 | Logistic regression, core | 23.8% (14.7% to 29.8%) | -13.1 (-22.6 to -5.8) | 22.1% | 22.3% |
 | Logistic regression, core + FEWS NET history | 33.1% (22.8% to 41.8%) | -3.8 (-11.4 to +3.7) | 30.7% | 29.2% |
+| Gradient boosting, core | 22.3% (13.4% to 29.1%) | -14.6 (-25.2 to -7.1) | 20.7% | 20.4% |
+| Gradient boosting, core + FEWS NET history | 28.5% (17.6% to 36.9%) | -8.5 (-17.3 to -2.9) | 26.4% | 26.7% |
 | FEWS NET projection (ML2) | 36.9% (26.0% to 48.0%) |  | 34.3% |  |
 
 On PR-AUC, FEWS NET's projected phase is its score: counties projected in phase 4+ come first,
@@ -45,40 +51,42 @@ between phases, so the comparison at the same number of flags above is the faire
 | Seasonal transition rate | 0.199 (0.144 to 0.281) | -0.063 (-0.097 to -0.014) |
 | Logistic regression, core | 0.209 (0.160 to 0.277) | -0.053 (-0.088 to -0.006) |
 | Logistic regression, core + FEWS NET history | 0.259 (0.188 to 0.354) | -0.003 (-0.038 to +0.063) |
+| Gradient boosting, core | 0.201 (0.147 to 0.285) | -0.061 (-0.090 to -0.017) |
+| Gradient boosting, core + FEWS NET history | 0.236 (0.185 to 0.325) | -0.026 (-0.050 to +0.025) |
 | FEWS NET projection (ML2) | 0.262 (0.185 to 0.338) |  |
 
 ## By season
 
 Flags as in the main table (each model's top 19.4% of all scored rows); recall within each
-label month.
+label month, for the two history models.
 
-| Label month | Rows | Entries | Seasonal transition rate | Logistic regression, core | Logistic regression, core + FEWS NET history | FEWS NET | FEWS NET flags |
-| :- | -: | -: | -: | -: | -: | -: | -: |
-| February | 250 | 48 (19.2%) | 14.6% (43 flags) | 27.1% (44 flags) | 43.8% (60 flags) | 35.4% | 44 (17.6%) |
-| June | 225 | 38 (16.9%) | 13.2% (90 flags) | 42.1% (89 flags) | 36.8% (69 flags) | 57.9% | 67 (29.8%) |
-| October | 210 | 44 (21.0%) | 0.0% (0 flags) | 0.0% (0 flags) | 6.8% (4 flags) | 20.5% | 29 (13.8%) |
+| Label month | Rows | Entries | Logistic regression, core + FEWS NET history | Gradient boosting, core + FEWS NET history | FEWS NET | FEWS NET flags |
+| :- | -: | -: | -: | -: | -: | -: |
+| February | 250 | 48 (19.2%) | 43.8% (60 flags) | 31.2% (37 flags) | 35.4% | 44 (17.6%) |
+| June | 225 | 38 (16.9%) | 36.8% (69 flags) | 28.1% (64 flags) | 57.9% | 67 (29.8%) |
+| October | 210 | 44 (21.0%) | 6.8% (4 flags) | 20.5% (32 flags) | 20.5% | 29 (13.8%) |
 
 ## By round
 
-| Label round | Rows | Entries | LR + history: flags | hits | FEWS NET: flags | hits |
-| :- | -: | -: | -: | -: | -: | -: |
-| 2019-02 | 71 | 12 | 7 | 1 | 5 | 1 |
-| 2019-06 | 63 | 14 | 19 | 7 | 16 | 9 |
-| 2019-10 | 54 | 1 | 1 | 0 | 1 | 0 |
-| 2020-02 | 75 | 15 | 21 | 9 | 11 | 4 |
-| 2020-06 | 62 | 19 | 10 | 5 | 19 | 11 |
-| 2020-10 | 48 | 13 | 1 | 1 | 4 | 1 |
-| 2021-02 | 46 | 7 | 24 | 7 | 14 | 4 |
-| 2021-06 | 54 | 2 | 27 | 1 | 22 | 1 |
-| 2021-10 | 61 | 8 | 1 | 1 | 12 | 2 |
-| 2022-02 | 58 | 14 | 8 | 4 | 14 | 8 |
-| 2022-06 | 46 | 3 | 13 | 1 | 10 | 1 |
-| 2022-10 | 47 | 22 | 1 | 1 | 12 | 6 |
+| Label round | Rows | Entries | LR + history: flags | hits | GB + history: flags | hits | FEWS NET: flags | hits |
+| :- | -: | -: | -: | -: | -: | -: | -: | -: |
+| 2019-02 | 71 | 12 | 7 | 1 | 0 | 0 | 5 | 1 |
+| 2019-06 | 63 | 14 | 19 | 7 | 0 | 0 | 16 | 9 |
+| 2019-10 | 54 | 1 | 1 | 0 | 1 | 0 | 1 | 0 |
+| 2020-02 | 75 | 15 | 21 | 9 | 0 | 0 | 11 | 4 |
+| 2020-06 | 62 | 19 | 10 | 5 | 13 | 7 | 19 | 11 |
+| 2020-10 | 48 | 13 | 1 | 1 | 8 | 2 | 4 | 1 |
+| 2021-02 | 46 | 7 | 24 | 7 | 20 | 6 | 14 | 4 |
+| 2021-06 | 54 | 2 | 27 | 1 | 33 | 2 | 22 | 1 |
+| 2021-10 | 61 | 8 | 1 | 1 | 16 | 3 | 12 | 2 |
+| 2022-02 | 58 | 14 | 8 | 4 | 17 | 9 | 14 | 8 |
+| 2022-06 | 46 | 3 | 13 | 1 | 18 | 2 | 10 | 1 |
+| 2022-10 | 47 | 22 | 1 | 1 | 7 | 4 | 12 | 6 |
 
 ## Leave one state out
 
 Each state (Abyei with Warrap) is scored by models trained without any of its rows. Recall by state
-uses each model's top 19.4% of all scored rows.
+uses each model's top 19.4% of all scored rows; the table by state shows the two history models.
 
 | Model | Validation | PR-AUC | Recall, 19.4% flagged | Precision |
 | :- | -: | -: | -: | -: |
@@ -86,17 +94,21 @@ uses each model's top 19.4% of all scored rows.
 | Logistic regression, core | leave one state out | 0.192 | 14.6% | 14.3% |
 | Logistic regression, core + FEWS NET history | time split | 0.259 | 29.2% | 28.6% |
 | Logistic regression, core + FEWS NET history | leave one state out | 0.249 | 30.8% | 30.1% |
+| Gradient boosting, core | time split | 0.201 | 20.4% | 19.9% |
+| Gradient boosting, core | leave one state out | 0.191 | 17.8% | 17.4% |
+| Gradient boosting, core + FEWS NET history | time split | 0.236 | 26.7% | 26.1% |
+| Gradient boosting, core + FEWS NET history | leave one state out | 0.224 | 24.6% | 24.1% |
 
-| State | Rows | Entries | LR core: time split | left out | LR + history: time split | left out |
+| State | Rows | Entries | LR + history: time split | left out | GB + history: time split | left out |
 | :- | -: | -: | -: | -: | -: | -: |
-| Central Equatoria | 65 | 5 | 20.0% | 20.0% | 0.0% | 0.0% |
-| Eastern Equatoria | 81 | 12 | 50.0% | 33.3% | 33.3% | 41.7% |
-| Jonglei | 64 | 19 | 42.1% | 21.1% | 52.6% | 52.6% |
-| Lakes | 69 | 17 | 5.9% | 5.9% | 17.6% | 17.6% |
-| Northern Bahr el Ghazal | 43 | 14 | 14.3% | 14.3% | 50.0% | 50.0% |
-| Unity | 79 | 16 | 18.8% | 12.5% | 31.2% | 31.2% |
-| Upper Nile | 78 | 20 | 40.0% | 15.0% | 40.0% | 40.0% |
-| Warrap (with Abyei) | 58 | 14 | 0.0% | 14.3% | 7.1% | 14.3% |
+| Central Equatoria | 65 | 5 | 0.0% | 0.0% | 0.0% | 0.0% |
+| Eastern Equatoria | 81 | 12 | 33.3% | 41.7% | 33.3% | 50.0% |
+| Jonglei | 64 | 19 | 52.6% | 52.6% | 31.6% | 31.6% |
+| Lakes | 69 | 17 | 17.6% | 17.6% | 23.5% | 17.6% |
+| Northern Bahr el Ghazal | 43 | 14 | 50.0% | 50.0% | 50.0% | 21.4% |
+| Unity | 79 | 16 | 31.2% | 31.2% | 25.0% | 31.2% |
+| Upper Nile | 78 | 20 | 40.0% | 40.0% | 33.3% | 40.0% |
+| Warrap (with Abyei) | 58 | 14 | 7.1% | 14.3% | 21.4% | 7.1% |
 | Western Bahr el Ghazal | 32 | 5 | 0.0% | 0.0% | 0.0% | 0.0% |
 | Western Equatoria | 116 | 8 | 0.0% | 0.0% | 0.0% | 0.0% |
 
@@ -110,8 +122,10 @@ their spread is right, below 1 if too extreme. Bins: five of equal size, by fore
 | Seasonal transition rate | +0.37 | 0.51 | 3.3% / 10.2% | 8.5% / 13.9% | 17.1% / 30.7% | 20.1% / 31.4% | 21.9% / 8.8% |
 | Logistic regression, core | +0.41 | 0.45 | 3.3% / 1.5% | 7.7% / 30.7% | 13.6% / 23.4% | 19.2% / 17.5% | 24.9% / 21.9% |
 | Logistic regression, core + FEWS NET history | +0.25 | 0.40 | 2.9% / 5.1% | 6.9% / 25.5% | 13.0% / 18.2% | 19.3% / 16.1% | 37.0% / 29.9% |
+| Gradient boosting, core | +0.48 | 0.50 | 5.3% / 5.8% | 10.0% / 23.4% | 11.9% / 27.7% | 15.0% / 16.8% | 22.2% / 21.2% |
+| Gradient boosting, core + FEWS NET history | +0.40 | 0.51 | 4.8% / 5.1% | 8.3% / 21.9% | 11.9% / 19.7% | 16.3% / 21.9% | 28.2% / 26.3% |
 
-![Mean forecast against observed share in five bins for the three models](../outputs/figures/dev_reliability.png)
+![Mean forecast against observed share in five bins, for logistic regression and gradient boosting](../outputs/figures/dev_reliability.png)
 
 ## Sensitivity checks
 
@@ -127,6 +141,8 @@ Late rounds dropped (546 rows and 98 entries left):
 | Seasonal transition rate | 0.228 (0.153 to 0.316) | 23.2% (6.3% to 36.1%) | 22.5% | -15.3 (-31.3 to -4.0) |
 | Logistic regression, core | 0.221 (0.159 to 0.305) | 25.5% (11.8% to 34.5%) | 25.5% | -12.2 (-25.6 to -3.5) |
 | Logistic regression, core + FEWS NET history | 0.275 (0.182 to 0.399) | 34.7% (24.0% to 42.7%) | 34.7% | -3.1 (-12.5 to +5.3) |
+| Gradient boosting, core | 0.208 (0.145 to 0.322) | 21.9% (10.7% to 32.6%) | 21.4% | -16.3 (-29.2 to -5.7) |
+| Gradient boosting, core + FEWS NET history | 0.238 (0.181 to 0.372) | 27.6% (13.2% to 38.2%) | 26.5% | -11.2 (-20.8 to -2.4) |
 | FEWS NET projection (ML2) |  |  | 37.8% (23.2% to 50.6%) |  |
 
 Only the rounds known to be on time (319 rows and 73 entries):
@@ -136,6 +152,8 @@ Only the rounds known to be on time (319 rows and 73 entries):
 | Seasonal transition rate | 0.293 (0.242 to 0.328) | 28.0% (20.8% to 29.8%) | 25.6% | -10.1 (-23.1 to -3.2) |
 | Logistic regression, core | 0.277 (0.251 to 0.311) | 28.8% (19.5% to 31.5%) | 23.3% | -12.3 (-22.4 to -1.4) |
 | Logistic regression, core + FEWS NET history | 0.359 (0.294 to 0.454) | 35.6% (25.4% to 43.6%) | 31.5% | -4.1 (-12.0 to +7.1) |
+| Gradient boosting, core | 0.279 (0.214 to 0.341) | 20.5% (11.1% to 28.3%) | 15.1% | -20.5 (-29.4 to -5.7) |
+| Gradient boosting, core + FEWS NET history | 0.344 (0.281 to 0.394) | 32.9% (25.0% to 35.6%) | 28.8% | -6.8 (-15.8 to +0.0) |
 | FEWS NET projection (ML2) |  |  | 35.6% (16.4% to 52.7%) |  |
 
 **Flooding.** The flood data start in 2019, so both models here are trained on label rounds
@@ -177,4 +195,6 @@ FEWS NET flagged 311 (32.8%).
 | Seasonal transition rate | 0.580 (0.466 to 0.665) | +0.133 (+0.058 to +0.193) | 0.181 | 0.214 (0.136 to 0.292) | 55.7% (46.4% to 66.5%) | -0.8 (-8.3 to +7.7) |
 | Logistic regression, core | 0.569 (0.487 to 0.666) | +0.122 (+0.059 to +0.202) | 0.181 | 0.213 (0.129 to 0.296) | 57.2% (47.8% to 67.8%) | +0.7 (-6.1 to +8.6) |
 | Logistic regression, core + FEWS NET history | 0.612 (0.520 to 0.706) | +0.165 (+0.097 to +0.245) | 0.176 | 0.235 (0.125 to 0.336) | 59.0% (49.6% to 68.6%) | +2.4 (-2.3 to +7.9) |
+| Gradient boosting, core | 0.576 (0.473 to 0.683) | +0.129 (+0.053 to +0.216) | 0.183 | 0.206 (0.122 to 0.287) | 57.9% (48.0% to 68.4%) | +1.4 (-4.9 to +8.8) |
+| Gradient boosting, core + FEWS NET history | 0.585 (0.475 to 0.704) | +0.138 (+0.059 to +0.234) | 0.179 | 0.223 (0.112 to 0.317) | 57.4% (47.6% to 68.3%) | +0.9 (-5.0 to +8.3) |
 | FEWS NET projection (ML2) | 0.447 (0.376 to 0.517) |  |  |  | 56.6% (46.9% to 65.7%) |  |

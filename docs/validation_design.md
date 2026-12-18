@@ -1,7 +1,7 @@
 # Validation design
 
 **Status: decided on 18 December 2026.** The decisions and their reasons are in
-[decisions.md](decisions.md) (D1-D11 for scope, B1-B11 for the build). The first development
+[decisions.md](decisions.md) (D1-D15 for scope, B1-B13 for the build). The first development
 results are in [development_results.md](development_results.md). The test rounds have not been
 scored.
 
@@ -87,10 +87,11 @@ seasonal, and by round.
 | Seasonal transition rate | the training share of entries by current phase and label month | the honest naive baseline for `entered_p4`: no data beyond the classification and the calendar |
 | Logistic regression, core | L2-regularised, six inputs: current phase, label month, the latest main-season rainfall, the 3-month NDVI anomaly, conflict deaths over 6 months, the 3-month sorghum price change | the simple statistical model any more complex model must beat (B5) |
 | Logistic regression, core + FEWS NET history | the core plus the "!" assistance mark, rounds in phase 4+ among the last six, and the share of neighbouring counties in phase 4+ | what FEWS NET's own classification at round *t* adds |
+| Gradient boosting, core and core + FEWS NET history | scikit-learn's HistGradientBoostingClassifier on the same two input sets: trees of depth 2, 100 trees at learning rate 0.05, at least 40 rows in every leaf, L2 penalty 5; fixed before its first run, not tuned | whether the model form, rather than the information, limits the logistic regression (D14, B13) |
 | FEWS NET's own projection (ML2) | the phase FEWS NET projected at round *t* for round *t+1* | the expert benchmark, never an input to the main model (D10). Since February 2016: alert rate 19.4%, recall 46.9%, precision 39.6% |
 
-Gradient boosting, a hybrid model that uses FEWS NET's projection (D10) and explanations of
-individual forecasts come after these.
+A hybrid model that uses FEWS NET's projection (D10) and explanations of individual forecasts
+come later.
 
 ## Rules fixed before the first test score
 
@@ -98,11 +99,11 @@ individual forecasts come after these.
    [decisions.md](decisions.md).
 2. All preprocessing (scaling, imputation, normals) is fitted on training rows only, inside each
    window.
-3. The comparison with FEWS NET uses its alert rate (D9). If an operational threshold is wanted,
-   it comes from the development rounds and a stated cost ratio of a missed emergency to a false
-   alarm, before the test.
-4. This file and [decisions.md](decisions.md) are hashed, and the hashes recorded, before the test
-   rounds are scored.
+3. The comparison with FEWS NET uses its alert rate (D9); there is no separate threshold from a
+   cost ratio (D12).
+4. The final model is chosen on the development rounds. Then this file and
+   [decisions.md](decisions.md) are hashed, and the hashes recorded, before the test rounds are
+   scored once (D13).
 5. The IPC check is run after the test score: the model's test-round forecasts against the
    official IPC classification where an IPC analysis falls within two months of the FEWS NET
    round (September 2023 and September 2024), with phases derived by the 20% rule marked as such.

@@ -201,3 +201,57 @@ FEWS NET's gets a bootstrap interval, like the other differences.
 with FEWS NET at the same number of flags only.
 *Caveat:* a score with a few levels is credited only for the order between phases, so the
 comparison at the same number of flags stays the main one.
+
+## 18 December 2026: decisions on the first development results
+
+**D12. FEWS NET's alert rate is the only alert threshold.** There is no separate threshold from a
+cost ratio of a missed emergency to a false alarm.
+*Why:* flagging as many counties as the expert benchmark is easy to defend, and it leaves one
+fewer choice to make before the test.
+
+**D13. The test is scored once, after the final model is chosen.** The final model is chosen on
+the development rounds only. [validation_design.md](validation_design.md) and this file are hashed,
+and the hashes recorded, before the test rounds are scored.
+*Why:* nothing learned from the test rounds may shape the model (risk 12 in
+[features_and_leakage.md](features_and_leakage.md)).
+
+**D14. Next model: small gradient boosting.** The same development windows and FEWS NET comparison,
+with settings fixed and logged before the first run (B13) and any tuning only inside each
+training window. Whether to add a seasonal rainfall forecast issued in May (NOAA NMME or
+Copernicus C3S) is decided after its results; until then only their terms and access are checked,
+with nothing downloaded.
+*Why:* gradient boosting tests whether the model form limits the logistic regression. The October
+gap in [development_results.md](development_results.md) points to missing information instead,
+which a seasonal forecast might supply.
+
+**D15. The 2026 UCDP Candidate events are no longer downloaded.**
+*Why:* nothing has used them since D5.
+
+**B12. One input is collected by hand: FEWS NET's publication dates.**
+`data/fewsnet_outlook_publication_dates.csv` is the only input that no script downloads, an
+exception to the project's rule that open data are downloaded by script. Agreed on 18 December
+2026.
+- *Why:* ReliefWeb's API needs a registered application name, so the dates were read from
+  ReliefWeb's public listing pages instead.
+- *Safeguards:* the table has 21 rows, each with the URL of the page its date comes from, so every
+  date can be checked by hand; [data/README.md](../data/README.md) says how it was collected. One
+  date looks nominal: the October 2017 Outlook was "originally published" on 1 October 2017,
+  before its round's month ended. It affects no scored round.
+
+**B13. Gradient boosting, fixed before its first run** (D14).
+- **Models:** scikit-learn's `HistGradientBoostingClassifier` on exactly the inputs of the two
+  logistic regressions (B5): `gb_core` and `gb_history`. Each comparison with a logistic
+  regression then changes only the model form.
+- **Settings:** trees of depth 2, so one tree combines at most two inputs (for example the label
+  month and rainfall); at least 40 county-rounds in every leaf; learning rate 0.05; 100 trees; an
+  L2 penalty of 5 on the leaf values; no early stopping; no class weights. Missing values are first
+  filled with the training window's median, as for logistic regression, so that a missing price
+  (all of 2019's forecast rounds) cannot stand in for the year.
+- **No tuning.** Tuning inside each training window would be allowed, but none is used: these
+  settings stay as they are after the first run.
+- **Scored like the logistic regressions:** the same expanding windows, leave-one-state-out check,
+  FEWS NET comparison, timing checks, calibration and secondary target. The flood check (B8) stays
+  with logistic regression.
+- *Why:* the first training window has 53 entries, and development 183 in all. Shallow, heavily
+  shrunk trees can still find a threshold or an interaction that logistic regression cannot,
+  without the freedom to memorise individual rounds.

@@ -3,3 +3,7 @@ model,validation,average_precision,recall,precision
 "Logistic regression, core",leave one state out,0.192196,0.146154,0.142857
 "Logistic regression, core + FEWS NET history",time split,0.258944,0.292308,0.285714
 "Logistic regression, core + FEWS NET history",leave one state out,0.249012,0.307692,0.300752
+"Gradient boosting, core",time split,0.201298,0.203846,0.199248
+"Gradient boosting, core",leave one state out,0.191354,0.178205,0.174185
+"Gradient boosting, core + FEWS NET history",time split,0.236116,0.266667,0.260652
+"Gradient boosting, core + FEWS NET history",leave one state out,0.223726,0.246154,0.240602

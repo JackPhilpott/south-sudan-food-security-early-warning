@@ -12,7 +12,7 @@ not from catalogue pages.
 | IPC acute food insecurity, South Sudan | Official area phase (1-5) and people by phase, current period and two projections | County (IPC "area"); a few sub-county areas | Analysis rounds, irregular | 13 county-level rounds with a current period, Jan 2017 to Sep 2025; projections to Jul 2026 | HDX direct download, no key. IPC API needs a key | [CC0](https://data.humdata.org/dataset/south-sudan-acute-food-insecurity-country-data) | Downloaded |
 | FEWS NET acute food insecurity | FEWS NET's IPC-compatible area phase: current situation (CS) and near- and medium-term projections (ML1, ML2) | County (79) | Outlook rounds: 4 a year 2011-2015, 3 a year (Feb, Jun, Oct) since 2016 | 49 rounds, Jan 2011 to Jun 2026; projections to May 2027 | FEWS NET Data Warehouse API, no key | [FEWS NET attribution policy](https://help.fews.net/fdp/data-and-information-use-and-attribution-policy); HDX lists CC BY 4.0 | Downloaded |
 | WFP market prices | Monthly retail (some wholesale) prices by market: cereals, pulses, oil, fuel, goats, wages, exchange rate | Market (point), with county | Month | Jan 2006 to Nov 2026 | HDX direct download | [CC BY-IGO](https://data.humdata.org/dataset/wfp-food-prices-for-south-sudan) | Downloaded |
-| UCDP Georeferenced Event Dataset (GED) | Lethal events of organised violence, geocoded, with deaths | Point (village to country precision) | Day | GED 26.1: 1989-2025 (South Sudan from Aug 2011); Candidate events: Jan-Oct 2026 | Direct download, no key. The UCDP API now needs a token | [CC BY 4.0](https://ucdp.uu.se/downloads/) | Downloaded |
+| UCDP Georeferenced Event Dataset (GED) | Lethal events of organised violence, geocoded, with deaths | Point (village to country precision) | Day | GED 26.1: 1989-2025 (South Sudan from Aug 2011); Candidate events: Jan-Oct 2026, no longer downloaded (D15) | Direct download, no key. The UCDP API now needs a token | [CC BY 4.0](https://ucdp.uu.se/downloads/) | Downloaded |
 | ACLED | Conflict and protest events | Point | Day | 2011-2026 | Account and ACLED terms | ACLED Terms of Use (HDX: "Other") | **Excluded**: not an open licence; noted only |
 | IOM DTM mobility tracking | IDPs and returnees by location (baseline rounds); IDP totals by county (DTM API) | Location, payam, county | Rounds (about 2 a year) | Baseline rounds 2018-2025; API figures 2014-2025 | HDX download; the DTM API needs a key | IOM terms on HDX: non-commercial use only, **no redistribution or derivative works** | **Not downloaded**: licence, see below |
 | Flood monitor tables (this portfolio) | County-month rainfall (CHIRPS), NDVI (MODIS), open water and new water (Sentinel-1/2), with anomalies and flags | County (79, COD-AB) | Month | Rainfall 1991-2025, NDVI 2001-2025, open water 2019-2025 | GitHub, fixed commit of v1.0 (`fe32d5f`); no Earth Engine | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the outputs; CHIRPS public domain, MODIS unrestricted | Downloaded |
@@ -94,7 +94,8 @@ not from catalogue pages.
 ### UCDP GED
 
 - **South Sudan:** 1,054 events from August 2011 to December 2025, 10 to 157 a year, so most
-  county-months have none. 2026 Candidate events: 42 for January to September, 3 for October.
+  county-months have none. 2026 Candidate events: 42 for January to September, 3 for October
+  (counted when first downloaded; no longer downloaded, since nothing uses them: D15).
 - **Location precision:** 146 events (14%) are placed only at state level or coarser
   (`where_prec` 4-6) and can't be assigned to a county.
 - **Scope:** events with at least one death in organised violence. Cattle raiding without deaths

@@ -1,4 +1,4 @@
-"""The development models: two naive baselines and logistic regression.
+"""The development models: naive baselines, logistic regression and gradient boosting.
 
 Every model is fitted on a training window's rows and predicts a probability for new rows. All
 preprocessing (imputation, scaling) is fitted inside the window, so nothing about the scored rows
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
@@ -30,6 +31,16 @@ HISTORY = [*CORE, "assistance_t", "p4_rounds_last6", "neigh_p4_share_t"]
 # ... and, for the 2019+ sensitivity check only, the largest new flooding of the last six months
 FLOOD = [*CORE, "flood_new_pct_6m_max"]
 L2_ALPHA = 1.0  # scikit-learn's default L2 strength (C = 1); not tuned
+
+# Gradient boosting, fixed before its first run (docs/decisions.md, B13); not tuned.
+GB_SETTINGS = {
+    "max_depth": 2,  # one tree combines at most two inputs
+    "min_samples_leaf": 40,  # county-rounds in every leaf
+    "learning_rate": 0.05,
+    "max_iter": 100,  # trees
+    "l2_regularization": 5.0,  # on the leaf values
+    "early_stopping": False,
+}
 
 
 class RateTable:
@@ -80,6 +91,27 @@ class Logistic:
         return pd.Series(self.pipe.named_steps["lr"].coef_[0], index=self.features)
 
 
+class GradientBoosting:
+    """Small gradient-boosted trees on `features` (B13), after median imputation, so that a
+    missing value cannot act as a signal of its own."""
+
+    def __init__(self, features: list[str]):
+        self.features = features
+        self.pipe = Pipeline(
+            [
+                ("impute", SimpleImputer(strategy="median")),
+                ("gb", HistGradientBoostingClassifier(**GB_SETTINGS, random_state=0)),
+            ]
+        )
+
+    def fit(self, X: pd.DataFrame, y: pd.Series) -> GradientBoosting:
+        self.pipe.fit(X[self.features], np.asarray(y))
+        return self
+
+    def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
+        return self.pipe.predict_proba(X[self.features])[:, 1]
+
+
 class Persistence:
     """Next phase = current phase: probability 1 if the county is in phase 4+ now, else 0."""
 
@@ -99,5 +131,7 @@ def make(name: str):
         "lr_core": lambda: Logistic(CORE),
         "lr_history": lambda: Logistic(HISTORY),
         "lr_flood": lambda: Logistic(FLOOD),
+        "gb_core": lambda: GradientBoosting(CORE),
+        "gb_history": lambda: GradientBoosting(HISTORY),
     }
     return factories[name]()

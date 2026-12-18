@@ -42,16 +42,12 @@ sources:
         hdx_resource: South Sudan - Markets
 
   ucdp:
-    # UCDP Georeferenced Event Dataset, global, version 26.1 (1989-2025), and the monthly
-    # Candidate Events releases for 2026. CC BY 4.0, citing Sundberg and Melander (2013) and
-    # Davies et al. (2026) for GED, Hegre et al. (2020) for Candidate.
+    # UCDP Georeferenced Event Dataset, global, version 26.1 (1989-2025). CC BY 4.0, citing
+    # Sundberg and Melander (2013) and Davies et al. (2026). The 2026 Candidate Events releases
+    # are no longer downloaded: nothing uses them (docs/decisions.md, D15).
     files:
       - file: ucdp/ged261-csv.zip
         url: https://ucdp.uu.se/downloads/ged/ged261-csv.zip
-      - file: ucdp/GEDEvent_v26_01_26_09.csv
-        url: https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_01_26_09.csv
-      - file: ucdp/GEDEvent_v26_0_10.csv
-        url: https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv
 
   population:
     # Subnational population statistics (COD-PS), South Sudan NBS and UNFPA, via HDX. CC BY-IGO.
