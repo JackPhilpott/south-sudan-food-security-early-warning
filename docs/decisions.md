@@ -530,3 +530,13 @@ overnight brief, from the storyboard in it; a draft until the author has edited 
   290 words, so any cut is the author's.
 - Links to the repository use its expected GitHub address; the repository is still private and
   local, so they do not resolve yet.
+
+**B20. The README leads with the case study.** 19 December 2026, the restructuring D19 announced.
+The README now opens with the question, a static frame of the map (the June 2024 round, light and
+dark, made with `docs/visuals/figure.html`, a bare frame of any one visual for static figures) and
+the result in three lines, then links to the case study and the documents. The two result tables
+left the README: they were subsets of the generated tables in `docs/test_results.md` and
+`docs/development_results.md`. The README's result bullets stay, with the same numbers as before,
+folded under details. The June 2024 line gives the model's count at both budgets (2 of 6 flags at
+the tables' pooled 19.4%, 3 of 10 at FEWS NET's 71), because the tables use the first and the case
+study the second. The static figures are committed in `docs/visuals/figures/`, each under 300 KB.

@@ -1,8 +1,8 @@
 # South Sudan food-insecurity early warning
 
 **Status: work in progress.** The development rounds and the test rounds (February 2023 to October
-2024) are scored; the test was scored once, against a frozen design. The case study page is not
-written yet. This repo is private and local.
+2024) are scored; the test was scored once, against a frozen design. The case-study page is a
+draft. This repo is private and local.
 
 Which South Sudan counties will slide into a food-security emergency next? Every few months the
 Integrated Food Security Phase Classification (IPC) and the Famine Early Warning Systems Network
@@ -16,11 +16,34 @@ projection.
 **Publishing rule:** this project publishes historical backtests only. It never publishes a live
 or current forecast that names real counties.
 
-![Precision against recall on the six test rounds for two logistic regressions and the seasonal baseline, with FEWS NET's own projection as one point](outputs/figures/test_precision_recall.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visuals/figures/map_2024-06_dark.png">
+  <img src="docs/visuals/figures/map_2024-06_light.png" width="1000" alt="County map of South Sudan for the June 2024 round of the historical backtest. The fill is the model's forecast, hatching is FEWS NET's projection of phase 4 or worse, and a dot marks each county that entered phase 4 or worse at that round.">
+</picture>
 
-*Test rounds, February 2023 to October 2024, scored once. Each curve is one model; the dot is where
-it flags as many counties as FEWS NET did, and the diamond is FEWS NET's own projection. Drawn by
-`scripts/report_test.py`.*
+*The June 2024 round of the historical backtest, the model's worst. Fill: the model's chance that an
+at-risk county is in phase 4+ at the next round. Hatching: FEWS NET projected phase 4+. Dot: the
+county entered. Both flag 71 of the 303 test rows. The [case study](case_study/) plays all six
+rounds; the pages in [docs/visuals/](docs/visuals/) are the same visuals on their own.*
+
+## The result in three lines
+
+1. **Flagging as many county-rounds as FEWS NET's projection did (71 of 303), the model caught 28
+   of the 62 entries (45.2%) and FEWS NET 35 (56.5%):** 11.3 points fewer, with a 90% interval over
+   the six rounds of -38.0 to +16.7. On PR-AUC the model ranks the rows a little better (0.443
+   against 0.376), a comparison that credits FEWS NET only for the order between phases.
+2. **One round carries the model's result, and one is the big miss.** February 2023 rests on an
+   Outlook that came out after the issue date, so neither forecast could have been issued on time;
+   without it the model caught 33.3% of the remaining 42 entries and FEWS NET 66.7%. In June 2024,
+   20 counties entered: FEWS NET flagged 19 and caught 16; the model flagged 6 and caught 2 at the
+   tables' 19.4% budget (10 and 3 at FEWS NET's 71 flags, the case study's budget). The analysts
+   could see a wave of returnees from Sudan's war; no open input carried it.
+3. **The probabilities were honest:** calibration slope 1.14, intercept -0.14; in the top fifth of
+   forecasts (mean 45%), 43% of the counties entered.
+
+Every table, interval and check: [docs/test_results.md](docs/test_results.md) (the one-time test
+run) and [docs/development_results.md](docs/development_results.md) (the 12 development rounds).
+Every choice, with its date and reason: [docs/decisions.md](docs/decisions.md).
 
 ## How it works
 
@@ -49,31 +72,35 @@ it flags as many counties as FEWS NET did, and the diamond is FEWS NET's own pro
    the scoring run checks every hash and stops if one differs. It scores the final model and the
    open-data model on the six test rounds with the same comparisons as development, scores October
    2025 apart, and checks the October forecasts against IPC's September analyses.
-   `scripts/report_test.py` writes [docs/test_results.md](docs/test_results.md) and the figure above.
+   `scripts/report_test.py` writes [docs/test_results.md](docs/test_results.md) and its figure.
+7. **Show it** (`scripts/build_visual_data.py`): the small JSON files behind the three visuals in
+   [docs/visuals/](docs/visuals/), read from the test run's outputs only, and the case-study page
+   ([case_study/index.qmd](case_study/index.qmd), Quarto with closeread) that mounts them.
 
 The target is a county in phase 1-3 at one FEWS NET round that is in phase 4+ at the next, four
 months later. Since February 2016 that happened in 275 of 1,792 county-rounds where it could
 (15.3%).
 
-### What the test rounds show
+<details>
+<summary>What the test rounds show, in detail</summary>
 
 The final model is logistic regression on the open-data inputs plus FEWS NET's history of the
 county; the open-data model without that history was scored beside it. In the six test rounds, 62
 of 303 at-risk county-rounds entered phase 4+ (20.5%, the score of a model with no skill).
-Intervals are 90% bootstrap intervals over the six rounds, so they are wide.
+Intervals are 90% bootstrap intervals over the six rounds, so they are wide. The tables are in
+[docs/test_results.md](docs/test_results.md).
 
-| Forecast | PR-AUC | Entries caught, flagging as many counties as FEWS NET (71) | Difference from FEWS NET, points |
-| :- | -: | -: | -: |
-| FEWS NET's own projection | 0.376 (0.227 to 0.543) | 56.5% (36.4% to 74.5%) | |
-| Logistic regression, open data + FEWS NET's history of the county | 0.443 (0.211 to 0.674) | 45.2% (29.3% to 58.5%) | -11.3 (-38.0 to +16.7) |
-| Logistic regression, open data | 0.320 (0.186 to 0.518) | 40.3% (23.3% to 57.6%) | -16.1 (-45.6 to +16.3) |
-| Seasonal transition rate (phase and month only) | 0.258 (0.147 to 0.436) | 23.0% (16.9% to 46.3%) | -33.5 (-51.2 to +3.4) |
+![Precision against recall on the six test rounds for two logistic regressions and the seasonal baseline, with FEWS NET's own projection as one point](outputs/figures/test_precision_recall.png)
+
+*Each curve is one model; the dot is where it flags as many counties as FEWS NET did, and the
+diamond is FEWS NET's own projection. Drawn by `scripts/report_test.py`.*
 
 - **FEWS NET's projection caught more of the entries:** 35 of 62, against the model's 28 with the
   same number of flags. The interval on the difference runs from 38 points behind to 17 ahead, so
   six rounds cannot settle it. On PR-AUC the model ranks the test rows a little better than FEWS
   NET's projected phase does (0.443 against 0.376, interval -0.18 to +0.31), but that comparison
-  credits FEWS NET only for the order between phases.
+  credits FEWS NET only for the order between phases. The open-data model alone caught 40.3%
+  (-16.1 points, -45.6 to +16.3); the seasonal transition rate 23.0%.
 - **One round carries the model's result.** In February 2023 the model caught 14 of 20 entries
   with 17 flags, FEWS NET 7 with 13. That round's forecasts rest on FEWS NET's October 2022
   classification, whose Outlook came out on 20 December 2022, after the issue date the project
@@ -96,33 +123,28 @@ Intervals are 90% bootstrap intervals over the six rounds, so they are wide.
   model's PR-AUC is 0.127 against FEWS NET's label and 0.252 against IPC's, and its flags caught 1
   of the 6 and 2 of the 8.
 
-All test tables, with the by-round, by-season, timing and calibration checks and the hashes of the
-frozen design, are in [docs/test_results.md](docs/test_results.md).
+</details>
 
-### What the development rounds showed
+<details>
+<summary>What the development rounds showed</summary>
 
 In the 12 development rounds, 130 of 685 at-risk county-rounds entered phase 4+ (19.0%, the score
-of a model with no skill). Intervals are 90% bootstrap intervals over rounds.
-
-| Model | PR-AUC | Entries caught, flagging 19.4% |
-| :- | -: | -: |
-| Seasonal transition rate (phase and month only) | 0.199 (0.144 to 0.281) | 9.2% |
-| Logistic regression, open data | 0.209 (0.160 to 0.277) | 22.3% |
-| Logistic regression, open data + FEWS NET's history of the county | 0.259 (0.188 to 0.354) | 29.2% |
-| Gradient boosting, open data + FEWS NET's history of the county | 0.236 (0.185 to 0.325) | 26.7% |
+of a model with no skill). Intervals are 90% bootstrap intervals over rounds. The tables are in
+[docs/development_results.md](docs/development_results.md).
 
 - **Against FEWS NET.** On the same rows FEWS NET's own projection flagged 140 county-rounds and
-  caught 36.9% of the entries. Flagging as many, the best model caught 33.1%, 3.8 points fewer
-  (interval -11.4 to +3.7). The open-data model alone caught 23.8%, 13.1 points fewer (-22.6 to
-  -5.8). Ranked by its projected phase, FEWS NET's PR-AUC is 0.262 (0.185 to 0.338), level with
-  the best model's.
+  caught 36.9% of the entries. Flagging as many, the best model (logistic regression, open data +
+  FEWS NET's history of the county) caught 33.1%, 3.8 points fewer (interval -11.4 to +3.7). The
+  open-data model alone caught 23.8%, 13.1 points fewer (-22.6 to -5.8). Ranked by its projected
+  phase, FEWS NET's PR-AUC is 0.262 (0.185 to 0.338), level with the best model's 0.259 (0.188 to
+  0.354).
 - **October is the weak spot.** The October rounds had 44 entries; the best model put only 4 of
   its flags there and caught 6.8% of them, against FEWS NET's 20.5%.
 - **Gradient boosting did not beat logistic regression.** With the same inputs it scored lower
-  overall and caught 28.5% of the entries at FEWS NET's number of flags, 8.5 points fewer than
-  FEWS NET (-17.3 to -2.9). In the first, smallest training windows its forecasts stayed close to
-  the low base rate, so it raised no flags in three of the first four rounds. It did catch 20.5% of
-  October's entries.
+  overall (PR-AUC 0.236, 0.185 to 0.325) and caught 28.5% of the entries at FEWS NET's number of
+  flags, 8.5 points fewer than FEWS NET (-17.3 to -2.9). In the first, smallest training windows
+  its forecasts stayed close to the low base rate, so it raised no flags in three of the first four
+  rounds. It did catch 20.5% of October's entries.
 - **A seasonal rainfall forecast did not help: a negative result.** NOAA's May forecast of
   June-September rainfall was added to the best model as one input, with a rule fixed before the
   run: keep it only if PR-AUC does not fall and more of October's entries are caught. PR-AUC barely
@@ -136,8 +158,7 @@ of a model with no skill). Intervals are 90% bootstrap intervals over rounds.
   takes away FEWS NET's own choice of how many counties to flag in each round, so it compares only
   the ranking within rounds.
 
-All results, with checks by state, season, calibration and publication timing, are in
-[docs/development_results.md](docs/development_results.md).
+</details>
 
 Design documents:
 
@@ -162,7 +183,7 @@ python scripts/build_features.py                     # data/interim/features.csv
 python scripts/run_development.py                    # development scores, figures, results page
 python scripts/run_test.py                           # test rounds: checks outputs/test_freeze.csv, then scores
 python scripts/report_test.py                        # docs/test_results.md and the test figure
-python scripts/build_visual_data.py                  # docs/visuals/data/*.json for the prototype pages
+python scripts/build_visual_data.py                  # docs/visuals/data/*.json for the visuals
 pytest
 ```
 
@@ -172,12 +193,15 @@ December 2026; `run_test.py` reproduces the committed test tables as long as eve
 hashes the same, and stops otherwise.
 `docker build -t ssd-early-warning .` builds an image that runs the tests.
 
-Three pages for the case study sit in [docs/visuals/](docs/visuals/): a county map that plays
-through the six test rounds (`map.html`), precision against recall with a draggable alert budget
-and a "redraw the six rounds" bootstrap (`pr.html`), and a calibration strip (`calibration.html`).
-Each is a small JavaScript module (`map.js`, `pr.js`, `strips.js`, `calibration.js`) that the case
-study mounts as well. Serve the folder (`python -m http.server` from inside it) and open the pages;
-all three show the historical backtest and nothing else.
+The visuals live in [docs/visuals/](docs/visuals/): a county map that plays through the six test
+rounds (`map.html`), precision against recall with a draggable alert budget and a "redraw the six
+rounds" bootstrap (`pr.html`), a calibration strip (`calibration.html`), and a bare frame of any
+one of them for static figures (`figure.html`). Each is a small JavaScript module (`map.js`,
+`pr.js`, `strips.js`, `calibration.js`) that the case study mounts as well. Serve the repo root
+(`python -m http.server`) and open `docs/visuals/map.html`; all of them show the historical
+backtest and nothing else. The case study renders with `quarto render case_study/index.qmd`
+(Quarto 1.4 or later; the closeread extension is included) and opens from the same server at
+`case_study/index.html`.
 
 ## Data sources, licences and limitations
 
@@ -189,11 +213,16 @@ all three show the historical backtest and nothing else.
 | [WFP market prices, South Sudan](https://data.humdata.org/dataset/wfp-food-prices-for-south-sudan) (via HDX) | price features | CC BY-IGO |
 | [UCDP GED 26.1](https://ucdp.uu.se/downloads/) | conflict features | CC BY 4.0. Davies, Pettersson and Öberg (2026); Sundberg and Melander (2013); Hegre et al. (2020) |
 | [COD-PS South Sudan](https://data.humdata.org/dataset/cod-ps-ssd) (NBS and UNFPA, via HDX) | population | CC BY-IGO |
-| County tables of [south-sudan-flood-drought-monitor](https://github.com/JackPhilpott/south-sudan-flood-drought-monitor) v1.0 (CHIRPS, MODIS, Sentinel-1/2; COD-AB boundaries) | rainfall, vegetation and flood features; county codes and neighbours | ODbL 1.0 (boundaries CC BY-IGO) |
+| County tables of [south-sudan-flood-drought-monitor](https://github.com/JackPhilpott/south-sudan-flood-drought-monitor) v1.0 (CHIRPS, MODIS, Sentinel-1/2; COD-AB boundaries) | rainfall, vegetation and flood features; county codes and neighbours; the map's boundaries | ODbL 1.0 (boundaries CC BY-IGO) |
 | [NOAA CPC North American Multi-Model Ensemble (NMME)](https://www.cpc.ncep.noaa.gov/products/NMME/), the forecasts made in May as issued, 2016-2024 | the seasonal forecast experiment (not kept) | US public domain. Kirtman et al. (2014); the NMME project and data dissemination are supported by NOAA, NSF, NASA and DOE |
 
 Not used: ACLED (its terms are not an open licence), IOM DTM (its HDX terms forbid derivative
 works) and Copernicus C3S seasonal forecasts (they need an account). See the [data inventory](docs/data_inventory.md).
+
+The case study's scroll layout is [closeread](https://github.com/qmd-lab/closeread) 1.0.1 (MIT),
+copied into `case_study/_extensions/`. The charts and maps are hand-written SVG and JavaScript in
+the house style of [jackphilpott.github.io](https://jackphilpott.github.io), whose files are copied
+into `docs/visuals/style/` (provenance in [`SOURCE.md`](docs/visuals/style/SOURCE.md) there).
 
 **Limitations.**
 

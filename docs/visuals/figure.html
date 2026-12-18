@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One visual, bare, for a static figure (historical backtest)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/jp-viz.css">
+<link rel="stylesheet" href="style/viz-modules.css">
+<style>
+  /* A bare frame around one visual, 1000 px wide, for the static figures in the README and the
+     brief: figure.html?viz=map|strips|calibration&round=YYYY-MM&theme=light|dark */
+  body { margin: 0; background: var(--viz-surface); color: var(--viz-ink); font-family: var(--viz-font); font-size: 17px; line-height: 1.5; }
+  .frame { width: 1000px; box-sizing: border-box; padding: 12px 16px 14px; }
+</style>
+</head>
+<body>
+<script src="style/theme.js"></script>
+<div class="frame" id="viz"></div>
+<script type="module">
+  import { params } from "./common.js";
+  const root = document.getElementById("viz");
+  const viz = params.get("viz") || "map";
+  if (viz === "map") {
+    const { mountMap } = await import("./map.js");
+    await mountMap(root, { base: "./", round: params.get("round") || "2024-06", controls: false, source: false });
+  } else if (viz === "strips") {
+    const { mountStrips } = await import("./strips.js");
+    await mountStrips(root, { base: "./", slider: false });
+  } else {
+    const { mountCalibration } = await import("./calibration.js");
+    await mountCalibration(root, { base: "./", table: false, source: false });
+  }
+</script>
+</body>
+</html>
