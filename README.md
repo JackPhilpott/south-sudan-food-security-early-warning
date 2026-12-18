@@ -1,7 +1,8 @@
 # South Sudan food-insecurity early warning
 
-**Status: work in progress.** Development results only: the test rounds (February 2023 to October
-2024) have not been scored. This repo is private and local.
+**Status: work in progress.** The development rounds and the test rounds (February 2023 to October
+2024) are scored; the test was scored once, against a frozen design. The case study page is not
+written yet. This repo is private and local.
 
 Which South Sudan counties will slide into a food-security emergency next? Every few months the
 Integrated Food Security Phase Classification (IPC) and the Famine Early Warning Systems Network
@@ -15,11 +16,11 @@ projection.
 **Publishing rule:** this project publishes historical backtests only. It never publishes a live
 or current forecast that names real counties.
 
-![Precision against recall in the development rounds for logistic regression and gradient boosting, each with the seasonal baseline and FEWS NET's own projection as one point](outputs/figures/dev_precision_recall.png)
+![Precision against recall on the six test rounds for two logistic regressions and the seasonal baseline, with FEWS NET's own projection as one point](outputs/figures/test_precision_recall.png)
 
-*Development rounds, February 2019 to October 2022. Left, logistic regression; right, gradient
-boosting with the same inputs. Each curve is one model; the diamond is FEWS NET's own projection.
-Drawn by `scripts/run_development.py`.*
+*Test rounds, February 2023 to October 2024, scored once. Each curve is one model; the dot is where
+it flags as many counties as FEWS NET did, and the diamond is FEWS NET's own projection. Drawn by
+`scripts/report_test.py`.*
 
 ## How it works
 
@@ -42,12 +43,63 @@ Drawn by `scripts/run_development.py`.*
    also a leave-one-state-out check, and FEWS NET's projection is the benchmark: at the same alert
    rate, with the same budget in every round, and on PR-AUC. The script writes the
    tables in `outputs/`, the figures and [docs/development_results.md](docs/development_results.md).
+6. **Score the test rounds once** (`scripts/run_test.py`). The final model was chosen on the
+   development rounds and logged first. `--freeze` then recorded the SHA-256 of the design
+   documents, the scoring code and the input tables in [`outputs/test_freeze.csv`](outputs/test_freeze.csv);
+   the scoring run checks every hash and stops if one differs. It scores the final model and the
+   open-data model on the six test rounds with the same comparisons as development, scores October
+   2025 apart, and checks the October forecasts against IPC's September analyses.
+   `scripts/report_test.py` writes [docs/test_results.md](docs/test_results.md) and the figure above.
 
 The target is a county in phase 1-3 at one FEWS NET round that is in phase 4+ at the next, four
 months later. Since February 2016 that happened in 275 of 1,792 county-rounds where it could
 (15.3%).
 
-### What the development rounds show so far
+### What the test rounds show
+
+The final model is logistic regression on the open-data inputs plus FEWS NET's history of the
+county; the open-data model without that history was scored beside it. In the six test rounds, 62
+of 303 at-risk county-rounds entered phase 4+ (20.5%, the score of a model with no skill).
+Intervals are 90% bootstrap intervals over the six rounds, so they are wide.
+
+| Forecast | PR-AUC | Entries caught, flagging as many counties as FEWS NET (71) | Difference from FEWS NET, points |
+| :- | -: | -: | -: |
+| FEWS NET's own projection | 0.376 (0.227 to 0.543) | 56.5% (36.4% to 74.5%) | |
+| Logistic regression, open data + FEWS NET's history of the county | 0.443 (0.211 to 0.674) | 45.2% (29.3% to 58.5%) | -11.3 (-38.0 to +16.7) |
+| Logistic regression, open data | 0.320 (0.186 to 0.518) | 40.3% (23.3% to 57.6%) | -16.1 (-45.6 to +16.3) |
+| Seasonal transition rate (phase and month only) | 0.258 (0.147 to 0.436) | 23.0% (16.9% to 46.3%) | -33.5 (-51.2 to +3.4) |
+
+- **FEWS NET's projection caught more of the entries:** 35 of 62, against the model's 28 with the
+  same number of flags. The interval on the difference runs from 38 points behind to 17 ahead, so
+  six rounds cannot settle it. On PR-AUC the model ranks the test rows a little better than FEWS
+  NET's projected phase does (0.443 against 0.376, interval -0.18 to +0.31), but that comparison
+  credits FEWS NET only for the order between phases.
+- **One round carries the model's result.** In February 2023 the model caught 14 of 20 entries
+  with 17 flags, FEWS NET 7 with 13. That round's forecasts rest on FEWS NET's October 2022
+  classification, whose Outlook came out on 20 December 2022, after the issue date the project
+  set, so neither forecast could have been issued on time. Without that round the model caught
+  33.3% of the remaining 42 entries and FEWS NET 66.7%: 33 points fewer (-41 to -7).
+- **June 2024 is the big miss.** 20 of 62 at-risk counties entered phase 4+. FEWS NET flagged 19
+  and caught 16; the model flagged 6 and caught 2. Even ranking that round's counties on their
+  own, its top 12 held 3 of the 20 entries, FEWS NET's about 10. The model's inputs did not see
+  what FEWS NET's analysts saw coming in early 2024.
+- **The probabilities were well calibrated:** slope 1.14, intercept -0.14; in the top fifth of
+  forecasts (mean 45%), 43% of counties entered phase 4+. Brier skill 0.144 (-0.104 to 0.307).
+- **With the same budget in every round** (secondary), FEWS NET's ranking caught 40.6% and the
+  model 29.0% (-11.6 points, -31.1 to +10.2).
+- **October 2025, reported apart** (a forecast a year ahead, after the gap in FEWS NET's rounds):
+  4 of 67 at-risk counties entered phase 4+; the model's 13 flags caught 3 of them, the open-data
+  model's 1.
+- **IPC check.** IPC's September analyses fall within two months of the October 2023 and October
+  2024 rounds. On those 88 rows FEWS NET's classification records 6 entries and IPC's 8, with 4 in
+  common; IPC's phases there are derived by the 20% rule. Numbers this small show little: the
+  model's PR-AUC is 0.127 against FEWS NET's label and 0.252 against IPC's, and its flags caught 1
+  of the 6 and 2 of the 8.
+
+All test tables, with the by-round, by-season, timing and calibration checks and the hashes of the
+frozen design, are in [docs/test_results.md](docs/test_results.md).
+
+### What the development rounds showed
 
 In the 12 development rounds, 130 of 685 at-risk county-rounds entered phase 4+ (19.0%, the score
 of a model with no skill). Intervals are 90% bootstrap intervals over rounds.
@@ -90,6 +142,7 @@ All results, with checks by state, season, calibration and publication timing, a
 Design documents:
 
 - [Decision log](docs/decisions.md): every decision, with its date and reason
+- [Test results](docs/test_results.md): generated from the one-time test run
 - [Development results](docs/development_results.md): generated by the development run
 - [Validation design](docs/validation_design.md): time-based split, leave-one-state-out check, metrics and baselines
 - [Features and leakage](docs/features_and_leakage.md): the features, the forecast timeline and how leakage is avoided
@@ -107,11 +160,15 @@ python scripts/build_targets.py                      # target panels and docs/ba
 python scripts/check_publication_dates.py            # outputs/fewsnet_publication_lags.csv
 python scripts/build_features.py                     # data/interim/features.csv
 python scripts/run_development.py                    # development scores, figures, results page
+python scripts/run_test.py                           # test rounds: checks outputs/test_freeze.csv, then scores
+python scripts/report_test.py                        # docs/test_results.md and the test figure
 pytest
 ```
 
-The four build steps after the download take about two and a half minutes on a laptop (149 s in the
-last full run).
+The build steps after the download take about three and a half minutes on a laptop: 149 s for the
+development chain and 59 s for the test score in the last full runs. The test was frozen and scored once on 18
+December 2026; `run_test.py` reproduces the committed test tables as long as every frozen file still
+hashes the same, and stops otherwise.
 `docker build -t ssd-early-warning .` builds an image that runs the tests.
 
 ## Data sources, licences and limitations
@@ -134,12 +191,13 @@ works) and Copernicus C3S seasonal forecasts (they need an account). See the [da
 
 - The targets are analysts' classifications, not measurements: the model learns to anticipate
   FEWS NET's classification.
-- The 12 scored development rounds hold 130 entries, which come in waves, so every result
-  carries a wide interval.
+- The 12 scored development rounds hold 130 entries and the six test rounds 62, which come in
+  waves, so every result carries a wide interval, and one test round (February 2023) carries most
+  of the model's test result.
 - The backtest uses final, revised data (UCDP GED, CHIRPS, WFP prices) that a forecaster at the
   time would not have had.
 - Four of the 12 development forecast rounds have no known publication date for FEWS NET's
-  Outlook.
+  Outlook, and one of the six test forecast rounds (October 2022) came out after the issue date.
 - IPC's open files have no official area phase after October 2022, so those phases are derived
   with IPC's 20% rule, which matches 94.3% of official current-period phases for 2017-2022.
 - The boundaries and names shown and the designations used do not imply official endorsement or

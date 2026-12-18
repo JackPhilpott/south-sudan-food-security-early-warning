@@ -10,7 +10,8 @@ first. There are two kinds:
   change is logged as a new entry that names the one it replaces; old entries are not rewritten.
 
 B1 to B8 were fixed before the first model was scored on any round. Later entries say what
-they followed. The test rounds have not been scored.
+they followed. The test rounds are scored once, after the freeze in B16; the results are in
+[test_results.md](test_results.md).
 
 ## 18 December 2026: scope
 
@@ -318,3 +319,84 @@ after seeing the gradient-boosting results.
   values were compared with outcomes.
 - *Why:* one input, one season and one rule, all fixed before the run, so the result cannot be
   tuned to the development rounds.
+
+## 18 December 2026: the final model and the test
+
+Decided after the seasonal-forecast run, with every development result in
+[development_results.md](development_results.md) known and no test row scored.
+
+**D17. Final model: logistic regression, core + FEWS NET history**, without the seasonal forecast,
+exactly as fixed in B5.
+*Why:* on the 12 development rounds it is the best of the models on the primary comparisons: PR-AUC
+0.259 (0.188 to 0.354); flagging as many counties as FEWS NET's projection, it caught 33.1% of the
+entries, 3.8 points fewer than FEWS NET (-11.4 to +3.7). It holds up when a whole state is left out
+(PR-AUC 0.249), and with the same budget in every round it is level with FEWS NET (+0.9 points, -3.5
+to +6.5). It is also the simplest model here to explain: ten inputs, one coefficient each.
+*Not chosen:* gradient boosting with the same inputs (PR-AUC 0.236, 8.5 points behind FEWS NET at
+its number of flags); the seasonal-forecast variant, which failed its keep rule (B15); the core model
+alone (0.209, 13.1 points behind).
+*Known weak point:* October, where it caught 6.8% of the development entries against FEWS NET's
+20.5%.
+
+**D18. A second test line: logistic regression, core.** The open-data-only model is scored on the
+test rounds beside the final model, with the same comparisons.
+*Why:* the project's question is what open data alone can do before FEWS NET's own history of the
+county is added, and the test is the only place to answer it once. It is a second line, not a second
+chance: the headline is D17's model, fixed here before the freeze.
+
+**B16. How the test is scored, fixed before the freeze** (D13, D17, D18).
+- **Rounds:** the six test label rounds, February 2023 to October 2024. Each is scored by models
+  trained on every label round from February 2016 up to its forecast round, the expanding window of
+  development carried on (B7): the February 2023 labels are training rows for the June 2023 forecast,
+  and so on, as they would be in use.
+- **Forecasts scored:** the final model (D17), the second line (D18), and as references the seasonal
+  transition rate and the base rate by month (B6); for the secondary target also persistence. Gradient
+  boosting and the seasonal-forecast variant are not scored on the test: they were not chosen.
+- **Headline:** the primary comparison of D9 and D12: recall when the final model flags as many
+  county-rounds as FEWS NET's projection did, the difference from FEWS NET in points with its 90%
+  interval, and PR-AUC with its interval.
+- **Comparisons:** those of development, unchanged: the main table at the pooled 19.4% cut (B7); recall
+  at FEWS NET's number of flags and PR-AUC against FEWS NET's projected phase (D9, B11); the same
+  budget in every round, secondary (B14); results by label month and by round; calibration; the
+  secondary target; and the timing check that drops the forecast rounds whose Outlook came out after
+  the issue date (B1). Of the six test forecast rounds, five Outlooks are known to have been out in
+  time and one was late (October 2022, for the February 2023 round); none is undated, so B9's second
+  timing check would repeat the first and is not run. The leave-one-state-out check (D8) and the flood
+  check (B8) were development checks and are not repeated.
+- **Intervals:** 90% percentile bootstrap over the six rounds, 2,000 resamples, the same seed (B7).
+  Six rounds give wide, uneven intervals; they are reported as they come.
+- **October 2025, apart:** forecast at the October 2024 round, twelve months ahead (D4), by models
+  trained on every label round up to October 2024, development and test. Each flags its top 19.4%
+  of that round's at-risk counties. One round, so no interval. No FEWS NET comparison: the October
+  2024 Outlook's projections end in May 2025.
+- **IPC check** (validation_design.md, rule 5): the scored rounds that an IPC analysis falls within
+  two months of, by the matching rule of `scripts/build_targets.py`: October 2023 with IPC's September
+  2023 analysis, October 2024 with September 2024, and October 2025 with September 2025. The open IPC
+  files give no official area phase for these analyses, so the phases are derived by IPC's 20% rule
+  and marked as derived (D2). Reported on the same at-risk rows: how often the two labels agree on
+  phase 4+; each forecast's PR-AUC under each label; the entries caught by the flags of its main
+  scoring, and by the top 19.4% of each round (B14).
+- **The freeze:** before the run, `scripts/run_test.py --freeze` records the SHA-256 of the two design
+  documents (this file and validation_design.md), of the code that builds the rows, fits the models
+  and scores them (`dataset.py`, `fewsnet.py`, `validation.py`, `models.py`, `metrics.py`,
+  `freeze.py`, `run_development.py`, `run_test.py`), of `requirements.txt`, and of the input tables
+  (`features.csv`, `fewsnet_county_phases.csv`, `targets_fewsnet.csv`, `targets_ipc.csv`,
+  `check_fewsnet_vs_ipc.csv`, `fewsnet_publication_lags.csv`) in `outputs/test_freeze.csv`, with the
+  time. The scoring run first checks every hash and stops if one differs, and refuses to run again
+  where test predictions already exist. `scripts/report_test.py`, which only draws the figure and
+  writes the page from the saved tables, is not frozen. Hashes are over the file with LF line endings,
+  as git stores it, so `git show <commit>:<file> | sha256sum` gives them back.
+- **Dry run first:** the whole script was run once on development rounds only, with the last six
+  (February 2021 to October 2022) standing in for the test and October 2022 for the round apart, into
+  a scratch folder that is not kept. Its predictions for those rounds were identical to the development
+  run's. After it, only presentation changed: the wording of the timing sentence, the IPC section
+  reading its pairs and phase source from the data, the second flag count in the IPC table, and the
+  figure's axis.
+- **After the score:** no change to any model, feature, or to this file and validation_design.md in
+  the same session. Later decisions go under a new dated heading, and the next commit pins the frozen
+  files.
+- **Inspected before the freeze:** the number of at-risk rows per test round (44, 40, 39, 68, 62 and
+  50) and for October 2025 (67); that FEWS NET's projection exists for every test row and for no
+  October 2025 row; which IPC analyses fall within two months of the test rounds, their periods and
+  phase source; and the publication status of the six test forecast rounds. No test label beyond the
+  totals already in validation_design.md, and no forecast.

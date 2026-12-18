@@ -1,9 +1,10 @@
 # Validation design
 
 **Status: decided on 18 December 2026.** The decisions and their reasons are in
-[decisions.md](decisions.md) (D1-D16 for scope, B1-B15 for the build). The first development
-results are in [development_results.md](development_results.md). The test rounds have not been
-scored.
+[decisions.md](decisions.md) (D1-D18 for scope, B1-B16 for the build). The development results
+are in [development_results.md](development_results.md). The test rounds are scored once, by
+`scripts/run_test.py`, after this file and decisions.md are frozen (B16); the results are in
+[test_results.md](test_results.md).
 
 Target `entered_p4`: a county in phase 1-3 at FEWS NET round *t* is in phase 4+ at round *t+1*.
 Secondary target `p4plus`: phase 4+ at *t+1*, for every county. The unit is county x round, with
@@ -92,6 +93,9 @@ seasonal, and by round.
 | Logistic regression, core + FEWS NET history + seasonal forecast | the history model plus one input: NOAA NMME's May forecast of June-September rainfall (multi-model mean anomaly), averaged over each county, used at the June round only | whether a seasonal forecast closes the October gap; fixed before its first run with a rule for keeping it (D16, B15) |
 | FEWS NET's own projection (ML2) | the phase FEWS NET projected at round *t* for round *t+1* | the expert benchmark, never an input to the main model (D10). Since February 2016: alert rate 19.4%, recall 46.9%, precision 39.6% |
 
+**Final model (D17):** logistic regression, core + FEWS NET history. **Second test line (D18):**
+logistic regression, core. Both are scored on the test rounds, as B16 sets out.
+
 A hybrid model that uses FEWS NET's projection (D10) and explanations of individual forecasts
 come later.
 
@@ -106,9 +110,13 @@ come later.
 4. The final model is chosen on the development rounds. Then this file and
    [decisions.md](decisions.md) are hashed, and the hashes recorded, before the test rounds are
    scored once (D13).
-5. The IPC check is run after the test score: the model's test-round forecasts against the
-   official IPC classification where an IPC analysis falls within two months of the FEWS NET
-   round (September 2023 and September 2024), with phases derived by the 20% rule marked as such.
+5. The IPC check is run after the test score: the model's forecasts against IPC's classification
+   where an IPC analysis falls within two months of the FEWS NET round (September 2023 and
+   September 2024 for the test rounds; September 2025 for the round reported apart), with phases
+   derived by the 20% rule marked as such.
+6. How the test is scored, which forecasts are scored, and which files are frozen before it, are
+   fixed in B16. After the test is scored, this file and decisions.md are not changed in the same
+   session.
 
 ## Known weak points
 

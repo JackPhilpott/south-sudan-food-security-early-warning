@@ -1,0 +1,4 @@
+model,calibration_intercept,calibration_slope
+seasonal,0.153132,1.461233
+lr_core,0.344636,1.767099
+lr_history,-0.139608,1.139119

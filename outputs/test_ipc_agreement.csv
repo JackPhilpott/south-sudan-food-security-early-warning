@@ -1,0 +1,6 @@
+part,label_round,ipc_analysis,ipc_phase_source,rows,fewsnet_entries,ipc_entries,both,fewsnet_only,ipc_only,neither
+test,2023-10,2023-09,derived_20pct,39,3,4,2,1,2,34
+test,2024-10,2024-09,derived_20pct,49,3,4,2,1,2,44
+test,all,2023-09+2024-09,derived_20pct,88,6,8,4,2,4,78
+oct2025,2025-10,2025-09,derived_20pct,67,4,3,3,1,0,63
+oct2025,all,2025-09,derived_20pct,67,4,3,3,1,0,63

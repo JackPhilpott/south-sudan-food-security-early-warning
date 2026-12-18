@@ -1,0 +1,49 @@
+model,metric,estimate,low,high,resamples,check
+,rows,259.000000,218.000000,304.000000,2000,late Outlooks excluded
+,events,42.000000,22.000000,67.000000,2000,late Outlooks excluded
+,event_rate,0.162162,0.093496,0.240132,2000,late Outlooks excluded
+month_rate,average_precision,0.192431,0.111949,0.304684,2000,late Outlooks excluded
+month_rate,recall,0.157563,0.120943,0.409765,2000,late Outlooks excluded
+month_rate,precision,0.132353,0.132353,0.322581,2000,late Outlooks excluded
+month_rate,brier,0.135534,0.086501,0.190606,2000,late Outlooks excluded
+month_rate,brier_skill,0.000000,0.000000,0.000000,2000,late Outlooks excluded
+seasonal,average_precision,0.198165,0.122251,0.318999,2000,late Outlooks excluded
+seasonal,recall,0.178571,0.137069,0.362963,2000,late Outlooks excluded
+seasonal,precision,0.150000,0.150000,0.370370,2000,late Outlooks excluded
+seasonal,brier,0.133524,0.089468,0.182329,2000,late Outlooks excluded
+seasonal,brier_skill,0.014831,-0.038048,0.047760,2000,late Outlooks excluded
+lr_core,average_precision,0.192195,0.173651,0.261539,2000,late Outlooks excluded
+lr_core,recall,0.261905,0.131148,0.480000,2000,late Outlooks excluded
+lr_core,precision,0.220000,0.129630,0.285714,2000,late Outlooks excluded
+lr_core,brier,0.133390,0.084996,0.188320,2000,late Outlooks excluded
+lr_core,brier_skill,0.015821,0.010657,0.023211,2000,late Outlooks excluded
+lr_history,average_precision,0.253272,0.169972,0.364261,2000,late Outlooks excluded
+lr_history,recall,0.333333,0.213483,0.464286,2000,late Outlooks excluded
+lr_history,precision,0.280000,0.156863,0.309091,2000,late Outlooks excluded
+lr_history,brier,0.134772,0.099592,0.171609,2000,late Outlooks excluded
+lr_history,brier_skill,0.005626,-0.152836,0.098367,2000,late Outlooks excluded
+,rows,259.000000,218.000000,304.000000,2000,"late Outlooks excluded, vs FEWS NET"
+,events,42.000000,22.000000,67.000000,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,alerts,58.000000,33.000000,83.000000,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,alert_rate,0.223938,0.151090,0.276667,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,recall,0.666667,0.392857,0.782609,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,precision,0.482759,0.264434,0.695122,2000,"late Outlooks excluded, vs FEWS NET"
+ml2,average_precision,0.381925,0.176584,0.576109,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,average_precision,0.198165,0.122251,0.318999,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,ap_minus_ml2,-0.183760,-0.296070,-0.041049,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,recall,0.207143,0.161633,0.407407,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,precision,0.150000,0.150000,0.370370,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,recall_minus_ml2,-0.459524,-0.552542,-0.138047,2000,"late Outlooks excluded, vs FEWS NET"
+seasonal,recall_at_fixed_rate,0.178571,0.137069,0.362963,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,average_precision,0.192195,0.173651,0.261539,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,ap_minus_ml2,-0.189730,-0.334585,0.010772,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,recall,0.309524,0.206897,0.538462,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,precision,0.224138,0.149254,0.280702,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,recall_minus_ml2,-0.357143,-0.500000,-0.041667,2000,"late Outlooks excluded, vs FEWS NET"
+lr_core,recall_at_fixed_rate,0.261905,0.131148,0.480000,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,average_precision,0.253272,0.169972,0.364261,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,ap_minus_ml2,-0.128653,-0.215976,0.002226,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,recall,0.333333,0.210526,0.541667,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,precision,0.241379,0.160000,0.369231,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,recall_minus_ml2,-0.333333,-0.406250,-0.068966,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history,recall_at_fixed_rate,0.333333,0.213483,0.464286,2000,"late Outlooks excluded, vs FEWS NET"
