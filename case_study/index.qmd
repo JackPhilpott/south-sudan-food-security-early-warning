@@ -1,0 +1,172 @@
+---
+title: "Can open data see a food crisis coming?"
+subtitle: "I tried to forecast which South Sudan counties would tip into Emergency, using open data only, and scored it against FEWS NET's own expert projections."
+pagetitle: "Can open data see a food crisis coming? A South Sudan backtest"
+page-layout: article
+format:
+  closeread-html:
+    # closeread's format does not inherit a site's html options, so the theme is set here. The two
+    # theme files are verbatim copies of jackphilpott.github.io's (docs/visuals/style/SOURCE.md).
+    theme:
+      light: [cosmo, ../docs/visuals/style/theme.scss]
+      dark: [cosmo, ../docs/visuals/style/theme.scss, ../docs/visuals/style/theme-dark.scss]
+    respect-user-color-scheme: true
+    lang: en-GB
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
+    link-external-icon: false
+    anchor-sections: false
+    css:
+      - ../docs/visuals/style/jp-viz.css
+      - ../docs/visuals/style/viz-modules.css
+      - case_study.css
+    include-after-body:
+      - text: |
+          <script type="module" src="case_study.js"></script>
+cr-section:
+  layout: sidebar-left
+cr-style:
+  section-background-color: transparent
+  narrative-background-color-sidebar: transparent
+  narrative-font-family: var(--bs-body-font-family)
+  narrative-font-size: 1.12rem
+---
+
+```{=html}
+<p class="spoiler"><strong>Short answer:</strong> most of the way, until early 2024, when the experts saw a wave of returnees from Sudan's war and the data didn't.</p>
+
+<figure class="cs-hero" id="hero">
+  <div id="hero-map"></div>
+  <figcaption>Six rounds, 79 counties: the model's forecast against the experts' (historical backtest).</figcaption>
+</figure>
+```
+
+:::::{.cr-section}
+
+:::{#cr-map}
+```{=html}
+<div class="stage stage-map" id="story-stage"><div id="story-map"></div></div>
+```
+:::
+
+:::{#cr-strips}
+```{=html}
+<div class="stage"><div id="story-strips"></div></div>
+```
+:::
+
+:::{#cr-pr}
+```{=html}
+<div class="stage"><div id="story-pr"></div></div>
+```
+:::
+
+:::{#cr-cal}
+```{=html}
+<div class="stage"><div id="story-cal"></div></div>
+```
+:::
+
+::::{.progress-block}
+
+:::{focus-on="cr-map" .story-step round="2023-06"}
+Every four months FEWS NET classifies every county. Each round, about 1 in 5 at-risk counties tips into Emergency. Could rain, vegetation, conflict and prices see it coming a round ahead?
+:::
+
+:::{focus-on="cr-map" .story-step round="2023-06"}
+```{=html}
+<p class="step-lead">A fair fight</p>
+<ul class="cs-chips">
+  <li>the same number of flags as the experts</li>
+  <li>data cut the month before each forecast round</li>
+  <li>design locked with a SHA-256 fingerprint, then scored once</li>
+</ul>
+```
+:::
+
+:::{focus-on="cr-strips" .story-step}
+**Most of the way.** Flagging 71 county-rounds, the model caught 28 of the 62 entries; the experts caught 35.
+:::
+
+:::{focus-on="cr-map" .story-step round="2023-02"}
+**Its best round doesn't count.** FEWS NET's analysis for it came out late, so neither forecast could have been issued on time.
+:::
+
+:::{focus-on="cr-map" .story-step round="2024-06"}
+**Its worst round.** 20 counties tipped into Emergency. The experts flagged 16 of them; the model, 3.
+:::
+
+:::{focus-on="cr-map" .story-step round="2024-06"}
+```{=html}
+<p class="step-lead">What did the analysts know?</p>
+<ul class="cs-cards">
+  <li>Nearly 600,000 returnees and refugees from Sudan's war by the end of February, with more expected</li>
+  <li>Severe flooding ahead under La Niña</li>
+  <li>Rising conflict before the December 2024 elections, and a poor economy</li>
+</ul>
+<p class="step-note">The model had none of it: no displacement data (its licence), no seasonal forecast (tried, rejected by its own rule), prices only to January. <a href="https://fews.net/east-africa/food-security-outlook/february-2024-0">FEWS NET, February 2024</a></p>
+```
+:::
+
+:::{focus-on="cr-pr" .story-step}
+**Six rounds can't settle it.** Press redraw and watch the gap swing from 38 points behind to 17 ahead.
+:::
+
+:::{focus-on="cr-cal" .story-step}
+**When it said 45%, about 43% happened.**
+:::
+
+::::
+
+:::::
+
+```{=html}
+<section class="cs-after" aria-label="What was left out and what comes next">
+  <div class="cs-panel">
+    <p class="step-lead">The feature that didn't make the cut</p>
+    <p>A seasonal rainfall forecast. I wrote the rule before the run: keep it only if October improves and nothing else gets worse. October got worse, so it's out.</p>
+  </div>
+  <div class="cs-panel">
+    <p class="step-lead">What I'd try next</p>
+    <ul class="cs-cards">
+      <li>Upstream water levels, e.g. Lake Victoria altimetry</li>
+      <li>Displacement data, with permission</li>
+      <li>A hybrid with FEWS NET's projection</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cs-foot" aria-label="How this was built">
+  <div class="built">
+    <span class="built-k">How I built this:</span>
+    <ul class="chips">
+      <li>Python</li><li>pandas</li><li>scikit-learn</li><li>pytest</li><li>bootstrap over rounds</li><li>SHA-256 freeze</li><li>hand-written SVG and JavaScript</li><li>house chart style</li><li>Quarto</li><li>closeread</li>
+    </ul>
+  </div>
+  <details class="notes" id="notes">
+    <summary>Notes for the curious</summary>
+    <div class="notes-body">
+```
+
+**The question.** A county is at risk when FEWS NET classes it in phase 1 to 3 at a round. Did it enter phase 4 (Emergency) or worse at the next round, four months on? Each forecast uses data to the end of the month before its forecast round and counts as issued at the end of the month after it, when FEWS NET's own Outlook is normally out. Six test rounds, February 2023 to October 2024: 303 at-risk county-rounds, 62 entries.
+
+**The fair fight.** FEWS NET's Outlook projects each county's phase for the next round. Its projection flagged 71 of the 303 rows as phase 4+, so the model flags its 71 highest scores. The design documents, the code that builds the rows and fits and scores the models, and the decision log were hashed (SHA-256) before the test rounds were scored, and the scoring run checks every hash first.
+
+**The models.** Logistic regression on open-data features (rainfall, vegetation, flood extent, conflict events, prices) plus FEWS NET's own history of the county; a second model without that history; the seasonal transition rate as a baseline. Settings were fixed before the first run. Gradient boosting was tried on the development rounds and not kept. Development: 12 rounds, February 2019 to October 2022, an expanding window by round plus a leave-one-state-out check.
+
+**The result.** At FEWS NET's number of flags the final model caught 28 of the 62 entries (45.2%) and FEWS NET 35 (56.5%): 11.3 points fewer, with a 90% bootstrap interval over the six rounds of −38.0 to +16.7. PR-AUC 0.443 against 0.376 (FEWS NET's projected phase as its score). The open-data-only model caught 25 (40.3%). Without February 2023, whose Outlook came out after the issue date: 33.3% against 66.7%. Flagging the top 19.4% of every round instead: 29.0% against 40.6%. Calibration slope 1.14, intercept −0.14. October 2025, forecast a year ahead after a gap in the rounds: 3 of 4 entries caught, with no FEWS NET projection to compare. Scored against IPC's own classifications where they exist (two test rounds, phases derived with IPC's 20% rule), the picture is the same. Tables: [test results](https://github.com/JackPhilpott/south-sudan-food-security-early-warning/blob/main/docs/test_results.md), [development results](https://github.com/JackPhilpott/south-sudan-food-security-early-warning/blob/main/docs/development_results.md).
+
+**What the model never saw.** No displacement data: IOM DTM's terms on HDX forbid derivative works. Conflict comes from UCDP GED, since ACLED's terms are not an open licence. Prices stop at the data cut-off. A seasonal rainfall forecast (NOAA NMME, the May issue) was tried under a rule written before the run: keep it only if the development PR-AUC does not fall and October recall rises. PR-AUC held (0.259 to 0.260); October recall fell (6.8% to 4.5%). Not kept.
+
+**Data and licences.** FEWS NET acute food insecurity classifications and projections, from the [FEWS NET Data Warehouse](https://fdw.fews.net/) under its [attribution policy](https://help.fews.net/fdp/data-and-information-use-and-attribution-policy) (source: Famine Early Warning Systems Network): targets, history features and the benchmark. [IPC classifications](https://data.humdata.org/dataset/south-sudan-acute-food-insecurity-country-data) via HDX (CC0): the external check only. [WFP market prices](https://data.humdata.org/dataset/wfp-food-prices-for-south-sudan) via HDX (CC BY-IGO). [UCDP GED 26.1](https://ucdp.uu.se/downloads/) (CC BY 4.0). [COD-PS population](https://data.humdata.org/dataset/cod-ps-ssd) via HDX (CC BY-IGO). County rainfall, vegetation and flood tables from [south-sudan-flood-drought-monitor](https://github.com/JackPhilpott/south-sudan-flood-drought-monitor) v1.0 (ODbL 1.0; CHIRPS, MODIS, Sentinel-1/2). [NOAA NMME](https://www.cpc.ncep.noaa.gov/products/NMME/) May forecasts (US public domain), for the experiment that was not kept. Publication dates of FEWS NET's Outlooks from [ReliefWeb](https://reliefweb.int/), collected by hand with a link per row. Boundaries: [OCHA COD-AB](https://data.humdata.org/dataset/cod-ab-ssd) via HDX (CC BY-IGO), simplified; the names and boundaries shown do not imply official endorsement or acceptance by the United Nations, and the final status of the Abyei area is not yet determined.
+
+**Limitations.** The targets are analysts' classifications, not measurements: the model learns to anticipate FEWS NET. 62 test entries in six rounds, arriving in waves: every result carries a wide interval, and one round (February 2023) carries most of the model's result. The backtest uses final, revised data that a forecaster at the time would not have had. The phases for the IPC check are derived with IPC's 20% rule, which matches 94.3% of official current-period phases for 2017 to 2022. Every map on this page is a historical backtest, never a current forecast.
+
+**Everything else.** The [decision log](https://github.com/JackPhilpott/south-sudan-food-security-early-warning/blob/main/docs/decisions.md) (every decision with its date and reason), the [validation design](https://github.com/JackPhilpott/south-sudan-food-security-early-warning/blob/main/docs/validation_design.md) and the [code](https://github.com/JackPhilpott/south-sudan-food-security-early-warning). The scroll layout is [closeread](https://github.com/qmd-lab/closeread) 1.0.1 (MIT); the maps and charts are hand-written SVG and JavaScript in the house chart style of this site. Built with AI-assisted development, reviewed and tested by me.
+
+```{=html}
+    </div>
+  </details>
+</section>
+```

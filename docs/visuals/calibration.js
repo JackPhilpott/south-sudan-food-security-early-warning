@@ -11,7 +11,7 @@ export async function mountCalibration(root, opts = {}) {
   const o = { base: "./", headline: null, legend: true, table: true, source: true, ...opts };
   const T = await testRows(o.base);
   const { ROWS, N, rounds, counties } = T;
-  root.classList.add("viz-cal");
+  root.classList.add("jpv", "viz-cal");
 
   const sorted = [...ROWS].sort((a, b) => a.h - b.h || a.round - b.round);
   const groups = [];
@@ -64,12 +64,16 @@ export async function mountCalibration(root, opts = {}) {
   root.append(box);
 
   // The bar marks the mean forecast: where the filled dots would end if the forecasts were exactly
-  // right. It is drawn only while a fifth's dots sit on one line.
+  // right. When a fifth's dots wrap onto several lines, it sits on the line that position falls on.
   function placeMarks() {
     for (const g of groups) {
-      const single = g.dots.clientHeight < 2 * PITCH;
-      g.mark.hidden = !single;
-      if (single) g.mark.style.left = `${Math.round(g.mean * g.n * PITCH)}px`;
+      const dots = [...g.dots.querySelectorAll("i")];
+      const top0 = dots[0].offsetTop;
+      const perLine = Math.max(1, dots.filter((d) => d.offsetTop === top0).length);
+      const at = g.mean * g.n;
+      const line = Math.min(Math.floor(at / perLine), Math.ceil(dots.length / perLine) - 1);
+      g.mark.style.left = `${Math.round((at - line * perLine) * PITCH)}px`;
+      g.mark.style.top = `${dots[line * perLine].offsetTop - 2}px`;
     }
   }
   new ResizeObserver(placeMarks).observe(box);

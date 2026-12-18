@@ -16,7 +16,7 @@ export async function mountMap(root, opts = {}) {
   const { meta, rounds, counties } = await load(o.base + "data/map.json");
   const id = uid();
   const reduced = V.reducedMotion();
-  root.classList.add("viz-map");
+  root.classList.add("jpv", "viz-map");
 
   // Classes of the forecast: the flag cut is one of the breaks, so "flagged" reads off the fill.
   const cut = meta.cut;
@@ -88,7 +88,11 @@ export async function mountMap(root, opts = {}) {
     gDots.append(dot);
     byCode.set(c.code, { ...c, path, hatch: h, dot });
   }
-  const drawnScale = () => svg.getBoundingClientRect().width / meta.viewbox[2] || 1;
+  // The map keeps its aspect ratio inside whatever box it gets, so the drawn scale is the smaller ratio.
+  const drawnScale = () => {
+    const r = svg.getBoundingClientRect();
+    return Math.min(r.width / meta.viewbox[2], r.height / meta.viewbox[3]) || 1;
+  };
   function sizeDots() {
     const scale = drawnScale();
     for (const c of byCode.values()) {

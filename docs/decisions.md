@@ -501,3 +501,32 @@ overnight brief, after D22 and before the case-study page.
   row's county, so the strip's dots can name their county on hover; nothing else in the data changed
   and `map.json` is unchanged. Every map keeps the "historical backtest" badge inside its figure, so
   an embedded map stays labelled (D5, D21).
+
+**B19. The case-study page** (`case_study/index.qmd`). Built on 18 and 19 December 2026 under the
+overnight brief, from the storyboard in it; a draft until the author has edited its text.
+- **Layout: closeread**, the Quarto extension the author's website already uses (copied verbatim
+  into `case_study/_extensions/`, MIT), with the steps in a sidebar on the left and one sticky
+  stage on the right that switches between four visuals: the story map, the entry strips, the
+  precision-recall chart and the calibration strip. A small IntersectionObserver in
+  `case_study.js` moves the map between rounds as the steps pass the middle of the screen, reading
+  each step's `round` attribute, so the page needs no Observable runtime. The hero at the top is the
+  full map module with its controls. The page renders with verbatim copies of the site's Quarto
+  theme (`docs/visuals/style/theme.scss` and `theme-dark.scss`, see `SOURCE.md` there), so that it
+  can move to the site unchanged. The rendered HTML is not committed (`.gitignore`): it is a build
+  output, and the page needs a server for its modules in any case.
+- **Numbers on the page** come from the test tables and `docs/visuals/data/`: 71 flags, 28 and 35
+  of the 62 entries; June 2024, 20 entries, FEWS NET caught 16 and the model 3 (the storyboard said
+  2, the model's count at the README's pooled 19.4% budget; at FEWS NET's 71 flags, the page's one
+  budget since D22, it is 3); the interval of −38 to +17 points; the top fifth's 45% and 43%; the
+  seasonal forecast's keep rule (B15) and its result.
+- **Wording changed from the storyboard**, for accuracy: "see it coming a round ahead", not "four
+  months ahead" (a forecast is issued about three months before the round it forecasts, B1); "data
+  cut the month before each forecast round" (D3); the analysts' three cards follow D22's verified
+  bullets; "the model saw none of it" became "had none of it", qualified in the next sentence
+  (displacement: none, by licence; no seasonal forecast; prices only to January). "How I built
+  this" lists what was used: hand-written SVG and JavaScript in the house style, not D3.
+- **Visible text:** 365 words of prose outside the visuals and the folded notes, 770 with the
+  visuals' own labels, against the cornerstone's "about 300". The storyboard's own text is about
+  290 words, so any cut is the author's.
+- Links to the repository use its expected GitHub address; the repository is still private and
+  local, so they do not resolve yet.

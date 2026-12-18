@@ -15,7 +15,7 @@ export async function mountPR(root, opts = {}) {
   let k = o.k ?? FEWS.flags;
   const draws = []; // the redraws so far: {picks, curves, fews, model, diff}
   const listeners = [];
-  root.classList.add("viz-pr");
+  root.classList.add("jpv", "viz-pr");
 
   // --- the pieces, in reading order --------------------------------------------------------
   let range = null;

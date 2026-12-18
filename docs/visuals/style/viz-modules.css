@@ -1,0 +1,160 @@
+/* Styles of the visual modules in docs/visuals/ (map.js, pr.js, strips.js, calibration.js). Every
+   module adds the class "jpv" to its root and every rule here is scoped to it, so a module can sit
+   inside any page (the standalone pages, the case study, the website) without touching that page's
+   own styles. Colours and fonts come from jp-viz.css (the house style); nothing here names a colour
+   of its own. The module-level responsive rules use container queries, so a module in a narrow
+   column lays itself out like one on a narrow screen. */
+.jpv {
+  --on-accent: var(--viz-surface); /* text on a filled button */
+  --jp-surface: var(--viz-surface); /* the shared tooltip's background */
+  /* the map's "not at risk" fill: a neutral with a fine dot pattern, apart from the lowest class */
+  --map-off: var(--viz-faded);
+  --map-off-dot: var(--viz-axis);
+  --map-off-dot-opacity: 1;
+  container-type: inline-size;
+  font-family: var(--viz-font);
+  color: var(--viz-ink);
+  line-height: 1.5;
+}
+body.quarto-dark .jpv {
+  --map-off: var(--viz-axis); /* lighter than the lowest class, which is near-black in dark mode */
+  --map-off-dot: var(--viz-ink-2);
+  --map-off-dot-opacity: 0.45; /* a quiet texture: the data should still be the loudest thing */
+}
+
+.jpv .tag {
+  font-family: var(--viz-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--viz-ink-2);
+  border: 1px solid var(--viz-border);
+  border-radius: 3px;
+  padding: 0.12rem 0.45rem;
+  white-space: nowrap;
+}
+.jpv .tag.backtest { border-color: var(--viz-highlight); color: var(--viz-ink); }
+
+.jpv .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin: 0.6rem 0 0.7rem; }
+.jpv .controls label { font-size: 0.92rem; color: var(--viz-ink-2); display: inline-flex; gap: 0.5rem; align-items: center; white-space: nowrap; margin: 0; }
+.jpv button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--viz-border);
+  background: transparent;
+  color: var(--viz-ink);
+  cursor: pointer;
+}
+.jpv button:hover { border-color: var(--viz-cat-1); }
+.jpv button[aria-pressed="true"] { background: var(--viz-cat-1); border-color: var(--viz-cat-1); color: var(--on-accent); }
+.jpv button:focus-visible, .jpv input:focus-visible, .jpv [tabindex]:focus-visible { outline: 2px solid var(--viz-cat-1); outline-offset: 2px; }
+.jpv input[type="range"] { accent-color: var(--viz-cat-1); width: min(100%, 20rem); margin: 0; }
+.jpv .rounds { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.jpv .rounds button { padding: 0.28rem 0.6rem; font-size: 0.86rem; }
+
+.jpv .stat { font-size: 0.95rem; color: var(--viz-ink-2); margin: 0.3rem 0 0.5rem; text-wrap: pretty; }
+.jpv .stat b { color: var(--viz-ink); font-weight: 650; }
+.jpv .readout { font-size: 0.95rem; margin: 0.2rem 0 0.4rem; display: block; }
+
+.jpv .figwrap { position: relative; }
+.jpv .figwrap .badge { position: absolute; right: 0.5rem; top: 0.5rem; background: var(--viz-surface); z-index: 1; }
+.jpv svg.map, .jpv svg.chart { width: 100%; height: auto; display: block; font-family: var(--viz-font); }
+
+.jpv .county { stroke: var(--viz-surface); stroke-width: 1.4; fill: var(--viz-faded); cursor: default; }
+.jpv svg.map.live .county { transition: fill 0.5s ease; } /* the first frame paints at once; later rounds fade */
+.jpv .county:focus { outline: none; }
+.jpv .county:hover, .jpv .county:focus-visible { stroke: var(--viz-ink); stroke-width: 2.2; }
+.jpv .hatch { pointer-events: none; transition: opacity 0.4s ease; }
+.jpv .dot { pointer-events: none; fill: var(--viz-ink); stroke: var(--viz-surface); }
+
+.jpv .caveat {
+  position: absolute;
+  left: 0.5rem; /* the north-west corner of the frame is empty */
+  top: 0.5rem;
+  max-width: 21rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  padding: 0.5rem 0.7rem;
+  background: var(--viz-surface);
+  border: 1px solid var(--viz-border);
+  border-left: 3px solid var(--viz-highlight);
+  border-radius: 0 4px 4px 0;
+  color: var(--viz-ink);
+}
+.jpv .caveat .tag { margin-bottom: 0.25rem; display: inline-block; }
+
+.jpv .chips { display: flex; gap: 0.35rem; flex-wrap: wrap; margin: 0.3rem 0; padding: 0; list-style: none; }
+.jpv .chip { font-family: var(--viz-font-mono); font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 3px; background: var(--viz-faded); color: var(--viz-ink); }
+
+.jpv table { border-collapse: collapse; font-size: 0.9rem; margin: 0.6rem 0; width: auto; }
+.jpv caption { caption-side: top; text-align: left; color: var(--viz-ink-2); font-size: 0.85rem; padding: 0 0 0.3rem; }
+.jpv th {
+  font-family: var(--viz-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--viz-ink-2);
+  font-weight: 500;
+  text-align: left;
+  padding: 0.35rem 0.7rem 0.35rem 0;
+  border-bottom: 1px solid var(--viz-border);
+  vertical-align: bottom;
+  background: transparent;
+}
+.jpv td { padding: 0.28rem 0.7rem 0.28rem 0; border-bottom: 1px solid var(--viz-grid); font-variant-numeric: tabular-nums; background: transparent; color: inherit; }
+.jpv td.n, .jpv th.n { text-align: right; }
+.jpv .tablewrap { overflow-x: auto; }
+
+.jpv .legendrow { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: center; margin: 0.6rem 0 0.2rem; font-size: 0.85rem; color: var(--viz-ink-2); }
+.jpv .legendrow .viz-key { display: inline-flex; align-items: center; gap: 0.4rem; }
+.jpv .key-line { display: inline-block; width: 16px; height: 2px; border-radius: 1px; vertical-align: middle; }
+.jpv .key-diamond { display: inline-block; width: 9px; height: 9px; transform: rotate(45deg); background: var(--viz-ink); vertical-align: middle; margin: 0 3px; }
+
+/* The entry strips: one dot per entry, filled when that forecast caught it at the current budget. */
+.jpv .strips { display: grid; gap: 0.6rem; margin: 0.5rem 0 0.9rem; }
+.jpv .strip-head { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; align-items: baseline; font-size: 0.88rem; }
+.jpv .strip-name { font-weight: 600; color: var(--viz-ink); }
+.jpv .strip-count { color: var(--viz-ink-2); font-variant-numeric: tabular-nums; }
+.jpv .dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.25rem; }
+.jpv .dots i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 1.5px solid var(--c);
+  background: transparent;
+  transition: background-color 0.3s ease;
+}
+.jpv .dots i.on { background: var(--c); }
+
+/* The calibration strip: five rows of dots, one per county-round, beside the fifth's mean forecast. */
+.jpv .cal-rows { position: relative; display: grid; gap: 0.8rem; margin: 0.8rem 0 0.4rem; }
+.jpv .cal-row { display: grid; grid-template-columns: 10rem 1fr 11rem; gap: 0.2rem 1rem; align-items: center; }
+.jpv .cal-said b, .jpv .cal-happened b { display: block; font-size: 1.05rem; font-weight: 650; color: var(--viz-ink); line-height: 1.2; }
+.jpv .cal-said small, .jpv .cal-happened small { display: block; color: var(--viz-ink-2); font-size: 0.8rem; line-height: 1.25; }
+.jpv .cal-dots { position: relative; display: flex; flex-wrap: wrap; gap: 2px; padding: 4px 0; }
+.jpv .cal-dots i, .jpv .cal-key { display: block; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid var(--viz-ink-2); background: transparent; }
+.jpv .cal-dots i.on, .jpv .cal-key.on { background: var(--viz-cat-1); border-color: var(--viz-cat-1); }
+.jpv .cal-dots .mark { position: absolute; width: 2px; height: 14px; margin-left: -1px; background: var(--viz-ink); border-radius: 1px; }
+.jpv .cal-key { display: inline-block; }
+.jpv .cal-key.mark { width: 2px; height: 12px; border: 0; border-radius: 1px; background: var(--viz-ink); }
+
+.jpv .source { margin-top: 1rem; font-size: 0.84rem; color: var(--viz-ink-2); text-wrap: pretty; }
+.jpv .source a { color: inherit; }
+
+@container (max-width: 640px) {
+  .jpv .caveat { position: static; max-width: none; margin: 0.5rem 0 0; }
+  .jpv input[type="range"] { width: 100%; }
+  .jpv .cal-row { grid-template-columns: 1fr 1fr; }
+  .jpv .cal-said { order: 1; }
+  .jpv .cal-happened { order: 2; text-align: right; }
+  .jpv .cal-dots { order: 3; grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jpv * { transition: none !important; }
+}

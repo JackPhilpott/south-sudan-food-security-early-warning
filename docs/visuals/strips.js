@@ -11,7 +11,7 @@ export async function mountStrips(root, opts = {}) {
   const { N, EVENTS, CURVES, FEWS } = T;
   let k = o.k ?? FEWS.flags;
   const listeners = [];
-  root.classList.add("viz-strips");
+  root.classList.add("jpv", "viz-strips");
 
   let range = null;
   let out = null;

@@ -1,0 +1,130 @@
+/* The case-study page (case_study/index.qmd). Colours come from the site theme (--jp-*) and the
+   house chart style (--viz-*, docs/visuals/style/jp-viz.css); the visuals bring their own styles
+   (docs/visuals/style/viz-modules.css). Patterns follow the site's other closeread page. */
+
+/* closeread colours follow the site's light and dark themes */
+body {
+  --cr-narrative-text-color-sidebar: var(--jp-fg);
+  --cr-narrative-text-color-overlay: var(--jp-fg);
+  --cr-narrative-background-color-overlay: rgba(255, 255, 255, 0.96);
+}
+body.quarto-dark { --cr-narrative-background-color-overlay: rgba(19, 35, 42, 0.96); }
+
+/* ---------- header ---------- */
+.spoiler {
+  margin: 0.4rem 0 1.6rem;
+  padding: 0.75rem 1rem;
+  background: var(--jp-accent-soft);
+  border-left: 3px solid var(--jp-accent);
+  border-radius: 0 6px 6px 0;
+  font-size: 1.03rem;
+  line-height: 1.5;
+}
+
+/* ---------- hero ---------- */
+figure.cs-hero { margin: 0 0 2.6rem; }
+figure.cs-hero figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(--jp-muted); }
+
+/* ---------- the story (closeread) ---------- */
+.cr-section { margin-block: 0.5rem 1rem; }
+.cr-section .narrative-col .trigger .narrative.story-step {
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 1rem 1.2rem;
+  background: var(--jp-surface);
+  border: 1px solid var(--jp-rule);
+  border-radius: 8px;
+  color: var(--jp-fg);
+  line-height: 1.5;
+}
+.cr-section .narrative-col .trigger .narrative.story-step a { font-weight: 600; }
+.cr-section .narrative-col .trigger .narrative.story-step > :last-child { margin-bottom: 0; }
+.cr-section .sticky-col-stack > .sticky { width: 100%; height: 100%; margin: 0; }
+.stage {
+  box-sizing: border-box;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  padding: 3rem 1.5rem 2rem 0.5rem;
+}
+/* the map keeps its shape and never outgrows the viewport: stat line and legend sit above and below */
+.stage-map svg.map { max-height: calc(100dvh - 15rem); margin: 0 auto; }
+
+/* chips and cards inside a step */
+.step-lead {
+  font-family: var(--jp-head);
+  font-stretch: 87.5%;
+  font-weight: 650;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  margin: 0 0 0.55rem;
+}
+.cs-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.cs-chips li {
+  font-family: var(--jp-mono);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--jp-rule);
+  border-radius: 4px;
+  background: var(--jp-bg);
+}
+.cs-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.cs-cards li {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--jp-rule);
+  border-left: 3px solid var(--jp-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--jp-bg);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+.step-note { margin: 0.65rem 0 0; font-size: 0.95rem; color: var(--jp-muted); }
+
+/* ---------- after the story ---------- */
+.cs-after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 1.2rem;
+  margin: 2.6rem 0 0;
+}
+.cs-panel {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--jp-rule);
+  border-radius: 8px;
+  background: var(--jp-surface);
+}
+.cs-panel > p:last-child { margin-bottom: 0; }
+.cs-after .cs-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .cs-after { grid-template-columns: minmax(0, 1fr); }
+  .cs-after .cs-cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- footer: how I built this, notes ---------- */
+.cs-foot { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid var(--jp-rule); }
+.built { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin: 0 0 1.2rem; }
+.built-k { font-family: var(--jp-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--jp-muted); }
+.built .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.built .chips li { font-size: 0.85rem; padding: 0.15rem 0.55rem; border: 1px solid var(--jp-rule); border-radius: 999px; background: var(--jp-surface); }
+details.notes { margin: 0.8rem 0; background: var(--jp-surface); border: 1px solid var(--jp-rule); border-radius: 6px; scroll-margin-top: 4.5rem; }
+details.notes > summary { padding: 0.75rem 1rem; cursor: pointer; font-family: var(--jp-head); font-stretch: 87.5%; font-weight: 650; font-size: 1.1rem; }
+details.notes[open] > summary { border-bottom: 1px solid var(--jp-rule); }
+.notes-body { padding: 0.6rem 1.1rem 1rem; font-size: 0.97rem; }
+.notes-body > :first-child { margin-top: 0.4rem; }
+.notes-body p { text-wrap: pretty; }
+
+/* ---------- small screens: captions scroll over the top half, the visual sits in the bottom half ---------- */
+@media (max-width: 575.98px) {
+  .cr-section .narrative-col { pointer-events: none; }
+  .cr-section .narrative-col .narrative { pointer-events: auto; }
+  .cr-section .narrative-col .trigger .narrative.story-step { font-size: 1.02rem; padding: 0.8rem 0.95rem; max-width: 22rem; }
+  .stage { align-content: end; padding: 3.2rem 0.4rem 1.2rem; }
+  .stage-map svg.map { max-height: min(42svh, 76vw); }
+  .stage-map .viz-legend { display: none; } /* the hero above carries the legend; here the captions need the room */
+  .stage-map .viz-map { display: flex; flex-direction: column; }
+  .stage-map .viz-map .stat { order: 2; font-size: 0.85rem; margin: 0.4rem 0 0; } /* under the map, clear of the caption */
+  .stage .viz-pr svg.chart { max-height: 46svh; }
+  .stage .viz-cal .cal-rows { gap: 0.4rem; }
+  .stage .viz-cal .cal-said b, .stage .viz-cal .cal-happened b { font-size: 0.95rem; }
+}

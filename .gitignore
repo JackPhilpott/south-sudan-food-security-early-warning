@@ -18,6 +18,10 @@ htmlcov/
 data/raw/
 # Intermediate tables (rebuilt by scripts/build_targets.py)
 data/interim/
+# The rendered case study (rebuild it with: quarto render case_study/index.qmd)
+case_study/index.html
+case_study/index_files/
+.quarto/
 # Editor and OS files
 .vscode/
 .idea/
