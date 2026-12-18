@@ -1,0 +1,1008 @@
+county_code,round,period_start,period_end,phase,phase_source,area,prev_round,prev_phase,months_since_prev,p3plus,p4plus,deteriorated,entered_p4,at_risk_p4,year
+SS0101,2017-01,2017-01-01,2017-01-31,3,official,Juba,,,,True,False,,False,,2017
+SS0102,2017-01,2017-01-01,2017-01-31,2,official,Kajo-keji,,,,False,False,,False,,2017
+SS0103,2017-01,2017-01-01,2017-01-31,3,official,Lainya,,,,True,False,,False,,2017
+SS0104,2017-01,2017-01-01,2017-01-31,3,official,Morobo,,,,True,False,,False,,2017
+SS0105,2017-01,2017-01-01,2017-01-31,2,official,Terekeka,,,,False,False,,False,,2017
+SS0106,2017-01,2017-01-01,2017-01-31,3,official,Yei,,,,True,False,,False,,2017
+SS0201,2017-01,2017-01-01,2017-01-31,2,official,Budi,,,,False,False,,False,,2017
+SS0202,2017-01,2017-01-01,2017-01-31,3,official,Ikotos,,,,True,False,,False,,2017
+SS0203,2017-01,2017-01-01,2017-01-31,3,official,Kapoeta east,,,,True,False,,False,,2017
+SS0204,2017-01,2017-01-01,2017-01-31,3,official,Kapoeta north,,,,True,False,,False,,2017
+SS0205,2017-01,2017-01-01,2017-01-31,3,official,Kapoeta south,,,,True,False,,False,,2017
+SS0206,2017-01,2017-01-01,2017-01-31,3,official,Lafon,,,,True,False,,False,,2017
+SS0207,2017-01,2017-01-01,2017-01-31,3,official,Magwi,,,,True,False,,False,,2017
+SS0208,2017-01,2017-01-01,2017-01-31,3,official,Torit,,,,True,False,,False,,2017
+SS0301,2017-01,2017-01-01,2017-01-31,3,official,Akobo,,,,True,False,,False,,2017
+SS0302,2017-01,2017-01-01,2017-01-31,3,official,Ayod,,,,True,False,,False,,2017
+SS0303,2017-01,2017-01-01,2017-01-31,3,official,Bor south,,,,True,False,,False,,2017
+SS0304,2017-01,2017-01-01,2017-01-31,3,official,Canal/pigi,,,,True,False,,False,,2017
+SS0305,2017-01,2017-01-01,2017-01-31,3,official,Duk,,,,True,False,,False,,2017
+SS0306,2017-01,2017-01-01,2017-01-31,3,official,Fangak,,,,True,False,,False,,2017
+SS0307,2017-01,2017-01-01,2017-01-31,3,official,Nyirol,,,,True,False,,False,,2017
+SS0308,2017-01,2017-01-01,2017-01-31,3,official,Pibor,,,,True,False,,False,,2017
+SS0309,2017-01,2017-01-01,2017-01-31,2,official,Pochalla,,,,False,False,,False,,2017
+SS0310,2017-01,2017-01-01,2017-01-31,3,official,Twic east,,,,True,False,,False,,2017
+SS0311,2017-01,2017-01-01,2017-01-31,3,official,Uror,,,,True,False,,False,,2017
+SS0401,2017-01,2017-01-01,2017-01-31,2,official,Awerial,,,,False,False,,False,,2017
+SS0402,2017-01,2017-01-01,2017-01-31,2,official,Cueibet,,,,False,False,,False,,2017
+SS0403,2017-01,2017-01-01,2017-01-31,2,official,Rumbek centre,,,,False,False,,False,,2017
+SS0404,2017-01,2017-01-01,2017-01-31,2,official,Rumbek east,,,,False,False,,False,,2017
+SS0405,2017-01,2017-01-01,2017-01-31,3,official,Rumbek north,,,,True,False,,False,,2017
+SS0406,2017-01,2017-01-01,2017-01-31,1,official,Wulu,,,,False,False,,False,,2017
+SS0407,2017-01,2017-01-01,2017-01-31,2,official,Yirol east,,,,False,False,,False,,2017
+SS0408,2017-01,2017-01-01,2017-01-31,2,official,Yirol west,,,,False,False,,False,,2017
+SS0501,2017-01,2017-01-01,2017-01-31,3,official,Aweil centre,,,,True,False,,False,,2017
+SS0502,2017-01,2017-01-01,2017-01-31,3,official,Aweil east,,,,True,False,,False,,2017
+SS0503,2017-01,2017-01-01,2017-01-31,3,official,Aweil north,,,,True,False,,False,,2017
+SS0504,2017-01,2017-01-01,2017-01-31,3,official,Aweil south,,,,True,False,,False,,2017
+SS0505,2017-01,2017-01-01,2017-01-31,3,official,Aweil west,,,,True,False,,False,,2017
+SS0601,2017-01,2017-01-01,2017-01-31,3,official,Abiemnhom,,,,True,False,,False,,2017
+SS0602,2017-01,2017-01-01,2017-01-31,4,official,Guit,,,,True,True,,,,2017
+SS0603,2017-01,2017-01-01,2017-01-31,4,official,Koch,,,,True,True,,,,2017
+SS0604,2017-01,2017-01-01,2017-01-31,5,official,Leer,,,,True,True,,,,2017
+SS0605,2017-01,2017-01-01,2017-01-31,4,official,Mayendit,,,,True,True,,,,2017
+SS0606,2017-01,2017-01-01,2017-01-31,3,official,Mayom,,,,True,False,,False,,2017
+SS0607,2017-01,2017-01-01,2017-01-31,4,official,Panyijiar,,,,True,True,,,,2017
+SS0608,2017-01,2017-01-01,2017-01-31,2,official,Pariang,,,,False,False,,False,,2017
+SS0609,2017-01,2017-01-01,2017-01-31,2,official,Rubkona,,,,False,False,,False,,2017
+SS0701,2017-01,2017-01-01,2017-01-31,3,official,Baliet,,,,True,False,,False,,2017
+SS0702,2017-01,2017-01-01,2017-01-31,3,official,Fashoda,,,,True,False,,False,,2017
+SS0703,2017-01,2017-01-01,2017-01-31,2,official,Longochuk,,,,False,False,,False,,2017
+SS0704,2017-01,2017-01-01,2017-01-31,2,official,Luakpiny/nasir,,,,False,False,,False,,2017
+SS0705,2017-01,2017-01-01,2017-01-31,2,official,Maban,,,,False,False,,False,,2017
+SS0706,2017-01,2017-01-01,2017-01-31,2,official,Maiwut,,,,False,False,,False,,2017
+SS0707,2017-01,2017-01-01,2017-01-31,3,official,Malakal,,,,True,False,,False,,2017
+SS0708,2017-01,2017-01-01,2017-01-31,3,official,Manyo,,,,True,False,,False,,2017
+SS0709,2017-01,2017-01-01,2017-01-31,1,official,Melut,,,,False,False,,False,,2017
+SS0710,2017-01,2017-01-01,2017-01-31,3,official,Panyikang,,,,True,False,,False,,2017
+SS0711,2017-01,2017-01-01,2017-01-31,1,official,Renk,,,,False,False,,False,,2017
+SS0712,2017-01,2017-01-01,2017-01-31,2,official,Ulang,,,,False,False,,False,,2017
+SS0801,2017-01,2017-01-01,2017-01-31,3,official,Gogrial east,,,,True,False,,False,,2017
+SS0802,2017-01,2017-01-01,2017-01-31,2,official,Gogrial west,,,,False,False,,False,,2017
+SS0803,2017-01,2017-01-01,2017-01-31,3,official,Tonj east,,,,True,False,,False,,2017
+SS0804,2017-01,2017-01-01,2017-01-31,2,official,Tonj north,,,,False,False,,False,,2017
+SS0805,2017-01,2017-01-01,2017-01-31,2,official,Tonj south,,,,False,False,,False,,2017
+SS0806,2017-01,2017-01-01,2017-01-31,3,official,Twic,,,,True,False,,False,,2017
+SS0901,2017-01,2017-01-01,2017-01-31,2,official,Jur river,,,,False,False,,False,,2017
+SS0902,2017-01,2017-01-01,2017-01-31,3,official,Raga,,,,True,False,,False,,2017
+SS0903,2017-01,2017-01-01,2017-01-31,3,official,Wau,,,,True,False,,False,,2017
+SS1001,2017-01,2017-01-01,2017-01-31,2,official,Ezo,,,,False,False,,False,,2017
+SS1002,2017-01,2017-01-01,2017-01-31,1,official,Ibba,,,,False,False,,False,,2017
+SS1003,2017-01,2017-01-01,2017-01-31,1,official,Maridi,,,,False,False,,False,,2017
+SS1004,2017-01,2017-01-01,2017-01-31,2,official,Mundri east,,,,False,False,,False,,2017
+SS1005,2017-01,2017-01-01,2017-01-31,2,official,Mundri west,,,,False,False,,False,,2017
+SS1006,2017-01,2017-01-01,2017-01-31,1,official,Mvolo,,,,False,False,,False,,2017
+SS1007,2017-01,2017-01-01,2017-01-31,2,official,Nagero,,,,False,False,,False,,2017
+SS1008,2017-01,2017-01-01,2017-01-31,1,official,Nzara,,,,False,False,,False,,2017
+SS1009,2017-01,2017-01-01,2017-01-31,1,official,Tambura,,,,False,False,,False,,2017
+SS1010,2017-01,2017-01-01,2017-01-31,2,official,Yambio,,,,False,False,,False,,2017
+SS0101,2017-05,2017-05-01,2017-05-31,3,official,Juba,2017-01,3,4,True,False,False,False,True,2017
+SS0102,2017-05,2017-05-01,2017-05-31,3,official,Kajo-keji,2017-01,2,4,True,False,True,False,True,2017
+SS0103,2017-05,2017-05-01,2017-05-31,4,official,Lainya,2017-01,3,4,True,True,True,True,True,2017
+SS0104,2017-05,2017-05-01,2017-05-31,3,official,Morobo,2017-01,3,4,True,False,False,False,True,2017
+SS0105,2017-05,2017-05-01,2017-05-31,2,official,Terekeka,2017-01,2,4,False,False,False,False,True,2017
+SS0106,2017-05,2017-05-01,2017-05-31,3,official,Yei,2017-01,3,4,True,False,False,False,True,2017
+SS0201,2017-05,2017-05-01,2017-05-31,3,official,Budi,2017-01,2,4,True,False,True,False,True,2017
+SS0202,2017-05,2017-05-01,2017-05-31,3,official,Ikotos,2017-01,3,4,True,False,False,False,True,2017
+SS0203,2017-05,2017-05-01,2017-05-31,3,official,Kapoeta east,2017-01,3,4,True,False,False,False,True,2017
+SS0204,2017-05,2017-05-01,2017-05-31,3,official,Kapoeta north,2017-01,3,4,True,False,False,False,True,2017
+SS0205,2017-05,2017-05-01,2017-05-31,3,official,Kapoeta south,2017-01,3,4,True,False,False,False,True,2017
+SS0206,2017-05,2017-05-01,2017-05-31,3,official,Lafon,2017-01,3,4,True,False,False,False,True,2017
+SS0207,2017-05,2017-05-01,2017-05-31,3,official,Magwi,2017-01,3,4,True,False,False,False,True,2017
+SS0208,2017-05,2017-05-01,2017-05-31,4,official,Torit,2017-01,3,4,True,True,True,True,True,2017
+SS0301,2017-05,2017-05-01,2017-05-31,3,official,Akobo,2017-01,3,4,True,False,False,False,True,2017
+SS0302,2017-05,2017-05-01,2017-05-31,4,official,Ayod,2017-01,3,4,True,True,True,True,True,2017
+SS0303,2017-05,2017-05-01,2017-05-31,4,official,Bor south,2017-01,3,4,True,True,True,True,True,2017
+SS0304,2017-05,2017-05-01,2017-05-31,4,official,Canal/pigi,2017-01,3,4,True,True,True,True,True,2017
+SS0305,2017-05,2017-05-01,2017-05-31,4,official,Duk,2017-01,3,4,True,True,True,True,True,2017
+SS0306,2017-05,2017-05-01,2017-05-31,3,official,Fangak,2017-01,3,4,True,False,False,False,True,2017
+SS0307,2017-05,2017-05-01,2017-05-31,4,official,Nyirol,2017-01,3,4,True,True,True,True,True,2017
+SS0308,2017-05,2017-05-01,2017-05-31,4,official,Pibor,2017-01,3,4,True,True,True,True,True,2017
+SS0309,2017-05,2017-05-01,2017-05-31,3,official,Pochalla,2017-01,2,4,True,False,True,False,True,2017
+SS0310,2017-05,2017-05-01,2017-05-31,4,official,Twic east,2017-01,3,4,True,True,True,True,True,2017
+SS0311,2017-05,2017-05-01,2017-05-31,4,official,Uror,2017-01,3,4,True,True,True,True,True,2017
+SS0401,2017-05,2017-05-01,2017-05-31,3,official,Awerial,2017-01,2,4,True,False,True,False,True,2017
+SS0402,2017-05,2017-05-01,2017-05-31,3,official,Cueibet,2017-01,2,4,True,False,True,False,True,2017
+SS0403,2017-05,2017-05-01,2017-05-31,3,official,Rumbek centre,2017-01,2,4,True,False,True,False,True,2017
+SS0404,2017-05,2017-05-01,2017-05-31,3,official,Rumbek east,2017-01,2,4,True,False,True,False,True,2017
+SS0405,2017-05,2017-05-01,2017-05-31,3,official,Rumbek north,2017-01,3,4,True,False,False,False,True,2017
+SS0406,2017-05,2017-05-01,2017-05-31,2,official,Wulu,2017-01,1,4,False,False,True,False,True,2017
+SS0407,2017-05,2017-05-01,2017-05-31,3,official,Yirol east,2017-01,2,4,True,False,True,False,True,2017
+SS0408,2017-05,2017-05-01,2017-05-31,3,official,Yirol west,2017-01,2,4,True,False,True,False,True,2017
+SS0501,2017-05,2017-05-01,2017-05-31,3,official,Aweil centre,2017-01,3,4,True,False,False,False,True,2017
+SS0502,2017-05,2017-05-01,2017-05-31,4,official,Aweil east,2017-01,3,4,True,True,True,True,True,2017
+SS0503,2017-05,2017-05-01,2017-05-31,4,official,Aweil north,2017-01,3,4,True,True,True,True,True,2017
+SS0504,2017-05,2017-05-01,2017-05-31,4,official,Aweil south,2017-01,3,4,True,True,True,True,True,2017
+SS0505,2017-05,2017-05-01,2017-05-31,4,official,Aweil west,2017-01,3,4,True,True,True,True,True,2017
+SS0601,2017-05,2017-05-01,2017-05-31,3,official,Abiemnhom,2017-01,3,4,True,False,False,False,True,2017
+SS0602,2017-05,2017-05-01,2017-05-31,4,official,Guit,2017-01,4,4,True,True,False,False,False,2017
+SS0603,2017-05,2017-05-01,2017-05-31,4,official,Koch,2017-01,4,4,True,True,False,False,False,2017
+SS0604,2017-05,2017-05-01,2017-05-31,4,official,Leer,2017-01,5,4,True,True,False,False,False,2017
+SS0605,2017-05,2017-05-01,2017-05-31,4,official,Mayendit,2017-01,4,4,True,True,False,False,False,2017
+SS0606,2017-05,2017-05-01,2017-05-31,3,official,Mayom,2017-01,3,4,True,False,False,False,True,2017
+SS0607,2017-05,2017-05-01,2017-05-31,3,official,Panyijiar,2017-01,4,4,True,False,False,False,False,2017
+SS0608,2017-05,2017-05-01,2017-05-31,2,official,Pariang,2017-01,2,4,False,False,False,False,True,2017
+SS0609,2017-05,2017-05-01,2017-05-31,3,official,Rubkona,2017-01,2,4,True,False,True,False,True,2017
+SS0701,2017-05,2017-05-01,2017-05-31,3,official,Baliet,2017-01,3,4,True,False,False,False,True,2017
+SS0702,2017-05,2017-05-01,2017-05-31,3,official,Fashoda,2017-01,3,4,True,False,False,False,True,2017
+SS0703,2017-05,2017-05-01,2017-05-31,3,official,Longochuk,2017-01,2,4,True,False,True,False,True,2017
+SS0704,2017-05,2017-05-01,2017-05-31,3,official,Luakpiny/nasir,2017-01,2,4,True,False,True,False,True,2017
+SS0705,2017-05,2017-05-01,2017-05-31,2,official,Maban,2017-01,2,4,False,False,False,False,True,2017
+SS0706,2017-05,2017-05-01,2017-05-31,3,official,Maiwut,2017-01,2,4,True,False,True,False,True,2017
+SS0707,2017-05,2017-05-01,2017-05-31,3,official,Malakal,2017-01,3,4,True,False,False,False,True,2017
+SS0708,2017-05,2017-05-01,2017-05-31,4,official,Manyo,2017-01,3,4,True,True,True,True,True,2017
+SS0709,2017-05,2017-05-01,2017-05-31,2,official,Melut,2017-01,1,4,False,False,True,False,True,2017
+SS0710,2017-05,2017-05-01,2017-05-31,4,official,Panyikang,2017-01,3,4,True,True,True,True,True,2017
+SS0711,2017-05,2017-05-01,2017-05-31,2,official,Renk,2017-01,1,4,False,False,True,False,True,2017
+SS0712,2017-05,2017-05-01,2017-05-31,3,official,Ulang,2017-01,2,4,True,False,True,False,True,2017
+SS0801,2017-05,2017-05-01,2017-05-31,3,official,Gogrial east,2017-01,3,4,True,False,False,False,True,2017
+SS0802,2017-05,2017-05-01,2017-05-31,3,official,Gogrial west,2017-01,2,4,True,False,True,False,True,2017
+SS0803,2017-05,2017-05-01,2017-05-31,3,official,Tonj east,2017-01,3,4,True,False,False,False,True,2017
+SS0804,2017-05,2017-05-01,2017-05-31,3,official,Tonj north,2017-01,2,4,True,False,True,False,True,2017
+SS0805,2017-05,2017-05-01,2017-05-31,2,official,Tonj south,2017-01,2,4,False,False,False,False,True,2017
+SS0806,2017-05,2017-05-01,2017-05-31,2,official,Twic,2017-01,3,4,False,False,False,False,True,2017
+SS0901,2017-05,2017-05-01,2017-05-31,3,official,Jur river,2017-01,2,4,True,False,True,False,True,2017
+SS0902,2017-05,2017-05-01,2017-05-31,3,official,Raga,2017-01,3,4,True,False,False,False,True,2017
+SS0903,2017-05,2017-05-01,2017-05-31,3,official,Wau,2017-01,3,4,True,False,False,False,True,2017
+SS1001,2017-05,2017-05-01,2017-05-31,3,official,Ezo,2017-01,2,4,True,False,True,False,True,2017
+SS1002,2017-05,2017-05-01,2017-05-31,2,official,Ibba,2017-01,1,4,False,False,True,False,True,2017
+SS1003,2017-05,2017-05-01,2017-05-31,2,official,Maridi,2017-01,1,4,False,False,True,False,True,2017
+SS1004,2017-05,2017-05-01,2017-05-31,3,official,Mundri east,2017-01,2,4,True,False,True,False,True,2017
+SS1005,2017-05,2017-05-01,2017-05-31,2,official,Mundri west,2017-01,2,4,False,False,False,False,True,2017
+SS1006,2017-05,2017-05-01,2017-05-31,2,official,Mvolo,2017-01,1,4,False,False,True,False,True,2017
+SS1007,2017-05,2017-05-01,2017-05-31,2,official,Nagero,2017-01,2,4,False,False,False,False,True,2017
+SS1008,2017-05,2017-05-01,2017-05-31,2,official,Nzara,2017-01,1,4,False,False,True,False,True,2017
+SS1009,2017-05,2017-05-01,2017-05-31,2,official,Tambura,2017-01,1,4,False,False,True,False,True,2017
+SS1010,2017-05,2017-05-01,2017-05-31,3,official,Yambio,2017-01,2,4,True,False,True,False,True,2017
+SS0101,2017-09,2017-09-01,2017-09-30,3,official,Juba,2017-05,3,4,True,False,False,False,True,2017
+SS0102,2017-09,2017-09-01,2017-09-30,4,official,Kajo-keji,2017-05,3,4,True,True,True,True,True,2017
+SS0103,2017-09,2017-09-01,2017-09-30,4,official,Lainya,2017-05,4,4,True,True,False,False,False,2017
+SS0105,2017-09,2017-09-01,2017-09-30,3,official,Terekeka,2017-05,2,4,True,False,True,False,True,2017
+SS0106,2017-09,2017-09-01,2017-09-30,4,official,Yei,2017-05,3,4,True,True,True,True,True,2017
+SS0201,2017-09,2017-09-01,2017-09-30,4,official,Budi,2017-05,3,4,True,True,True,True,True,2017
+SS0202,2017-09,2017-09-01,2017-09-30,4,official,Ikotos,2017-05,3,4,True,True,True,True,True,2017
+SS0203,2017-09,2017-09-01,2017-09-30,4,official,Kapoeta east,2017-05,3,4,True,True,True,True,True,2017
+SS0204,2017-09,2017-09-01,2017-09-30,4,official,Kapoeta north,2017-05,3,4,True,True,True,True,True,2017
+SS0205,2017-09,2017-09-01,2017-09-30,4,official,Kapoeta south,2017-05,3,4,True,True,True,True,True,2017
+SS0206,2017-09,2017-09-01,2017-09-30,3,official,Lafon,2017-05,3,4,True,False,False,False,True,2017
+SS0207,2017-09,2017-09-01,2017-09-30,3,official,Magwi,2017-05,3,4,True,False,False,False,True,2017
+SS0208,2017-09,2017-09-01,2017-09-30,3,official,Torit,2017-05,4,4,True,False,False,False,False,2017
+SS0301,2017-09,2017-09-01,2017-09-30,4,official,Akobo,2017-05,3,4,True,True,True,True,True,2017
+SS0302,2017-09,2017-09-01,2017-09-30,4,official,Ayod,2017-05,4,4,True,True,False,False,False,2017
+SS0303,2017-09,2017-09-01,2017-09-30,3,official,Bor south,2017-05,4,4,True,False,False,False,False,2017
+SS0304,2017-09,2017-09-01,2017-09-30,4,official,Canal/pigi,2017-05,4,4,True,True,False,False,False,2017
+SS0305,2017-09,2017-09-01,2017-09-30,3,official,Duk,2017-05,4,4,True,False,False,False,False,2017
+SS0306,2017-09,2017-09-01,2017-09-30,4,official,Fangak,2017-05,3,4,True,True,True,True,True,2017
+SS0307,2017-09,2017-09-01,2017-09-30,4,official,Nyirol,2017-05,4,4,True,True,False,False,False,2017
+SS0308,2017-09,2017-09-01,2017-09-30,4,official,Pibor,2017-05,4,4,True,True,False,False,False,2017
+SS0309,2017-09,2017-09-01,2017-09-30,3,official,Pochalla,2017-05,3,4,True,False,False,False,True,2017
+SS0310,2017-09,2017-09-01,2017-09-30,4,official,Twic east,2017-05,4,4,True,True,False,False,False,2017
+SS0311,2017-09,2017-09-01,2017-09-30,4,official,Uror,2017-05,4,4,True,True,False,False,False,2017
+SS0401,2017-09,2017-09-01,2017-09-30,4,official,Awerial,2017-05,3,4,True,True,True,True,True,2017
+SS0402,2017-09,2017-09-01,2017-09-30,4,official,Cueibet,2017-05,3,4,True,True,True,True,True,2017
+SS0403,2017-09,2017-09-01,2017-09-30,4,official,Rumbek centre,2017-05,3,4,True,True,True,True,True,2017
+SS0404,2017-09,2017-09-01,2017-09-30,4,official,Rumbek east,2017-05,3,4,True,True,True,True,True,2017
+SS0405,2017-09,2017-09-01,2017-09-30,4,official,Rumbek north,2017-05,3,4,True,True,True,True,True,2017
+SS0406,2017-09,2017-09-01,2017-09-30,3,official,Wulu,2017-05,2,4,True,False,True,False,True,2017
+SS0407,2017-09,2017-09-01,2017-09-30,4,official,Yirol east,2017-05,3,4,True,True,True,True,True,2017
+SS0408,2017-09,2017-09-01,2017-09-30,4,official,Yirol west,2017-05,3,4,True,True,True,True,True,2017
+SS0501,2017-09,2017-09-01,2017-09-30,3,official,Aweil centre,2017-05,3,4,True,False,False,False,True,2017
+SS0502,2017-09,2017-09-01,2017-09-30,3,official,Aweil east,2017-05,4,4,True,False,False,False,False,2017
+SS0503,2017-09,2017-09-01,2017-09-30,3,official,Aweil north,2017-05,4,4,True,False,False,False,False,2017
+SS0504,2017-09,2017-09-01,2017-09-30,3,official,Aweil south,2017-05,4,4,True,False,False,False,False,2017
+SS0505,2017-09,2017-09-01,2017-09-30,3,official,Aweil west,2017-05,4,4,True,False,False,False,False,2017
+SS0601,2017-09,2017-09-01,2017-09-30,2,official,Abiemnhom,2017-05,3,4,False,False,False,False,True,2017
+SS0602,2017-09,2017-09-01,2017-09-30,3,official,Guit,2017-05,4,4,True,False,False,False,False,2017
+SS0603,2017-09,2017-09-01,2017-09-30,3,official,Koch,2017-05,4,4,True,False,False,False,False,2017
+SS0604,2017-09,2017-09-01,2017-09-30,4,official,Leer,2017-05,4,4,True,True,False,False,False,2017
+SS0605,2017-09,2017-09-01,2017-09-30,4,official,Mayendit,2017-05,4,4,True,True,False,False,False,2017
+SS0606,2017-09,2017-09-01,2017-09-30,3,official,Mayom,2017-05,3,4,True,False,False,False,True,2017
+SS0607,2017-09,2017-09-01,2017-09-30,4,official,Panyijiar,2017-05,3,4,True,True,True,True,True,2017
+SS0608,2017-09,2017-09-01,2017-09-30,3,official,Pariang,2017-05,2,4,True,False,True,False,True,2017
+SS0609,2017-09,2017-09-01,2017-09-30,3,official,Rubkona,2017-05,3,4,True,False,False,False,True,2017
+SS0701,2017-09,2017-09-01,2017-09-30,4,official,Baliet,2017-05,3,4,True,True,True,True,True,2017
+SS0702,2017-09,2017-09-01,2017-09-30,4,official,Fashoda,2017-05,3,4,True,True,True,True,True,2017
+SS0703,2017-09,2017-09-01,2017-09-30,3,official,Longochuk,2017-05,3,4,True,False,False,False,True,2017
+SS0704,2017-09,2017-09-01,2017-09-30,4,official,Luakpiny/nasir,2017-05,3,4,True,True,True,True,True,2017
+SS0705,2017-09,2017-09-01,2017-09-30,3,official,Maban,2017-05,2,4,True,False,True,False,True,2017
+SS0707,2017-09,2017-09-01,2017-09-30,4,official,Malakal,2017-05,3,4,True,True,True,True,True,2017
+SS0708,2017-09,2017-09-01,2017-09-30,4,official,Manyo,2017-05,4,4,True,True,False,False,False,2017
+SS0709,2017-09,2017-09-01,2017-09-30,3,official,Melut,2017-05,2,4,True,False,True,False,True,2017
+SS0710,2017-09,2017-09-01,2017-09-30,4,official,Panyikang,2017-05,4,4,True,True,False,False,False,2017
+SS0711,2017-09,2017-09-01,2017-09-30,4,official,Renk,2017-05,2,4,True,True,True,True,True,2017
+SS0712,2017-09,2017-09-01,2017-09-30,4,official,Ulang,2017-05,3,4,True,True,True,True,True,2017
+SS0801,2017-09,2017-09-01,2017-09-30,4,official,Gogrial east,2017-05,3,4,True,True,True,True,True,2017
+SS0802,2017-09,2017-09-01,2017-09-30,4,official,Gogrial west,2017-05,3,4,True,True,True,True,True,2017
+SS0803,2017-09,2017-09-01,2017-09-30,3,official,Tonj east,2017-05,3,4,True,False,False,False,True,2017
+SS0804,2017-09,2017-09-01,2017-09-30,3,official,Tonj north,2017-05,3,4,True,False,False,False,True,2017
+SS0805,2017-09,2017-09-01,2017-09-30,3,official,Tonj south,2017-05,2,4,True,False,True,False,True,2017
+SS0806,2017-09,2017-09-01,2017-09-30,4,official,Twic,2017-05,2,4,True,True,True,True,True,2017
+SS0901,2017-09,2017-09-01,2017-09-30,3,official,Jur river,2017-05,3,4,True,False,False,False,True,2017
+SS0902,2017-09,2017-09-01,2017-09-30,4,official,Raga,2017-05,3,4,True,True,True,True,True,2017
+SS0903,2017-09,2017-09-01,2017-09-30,4,official,Wau,2017-05,3,4,True,True,True,True,True,2017
+SS1001,2017-09,2017-09-01,2017-09-30,3,official,Ezo,2017-05,3,4,True,False,False,False,True,2017
+SS1002,2017-09,2017-09-01,2017-09-30,2,official,Ibba,2017-05,2,4,False,False,False,False,True,2017
+SS1003,2017-09,2017-09-01,2017-09-30,3,official,Maridi,2017-05,2,4,True,False,True,False,True,2017
+SS1004,2017-09,2017-09-01,2017-09-30,3,official,Mundri east,2017-05,3,4,True,False,False,False,True,2017
+SS1005,2017-09,2017-09-01,2017-09-30,3,official,Mundri west,2017-05,2,4,True,False,True,False,True,2017
+SS1006,2017-09,2017-09-01,2017-09-30,4,official,Mvolo,2017-05,2,4,True,True,True,True,True,2017
+SS1007,2017-09,2017-09-01,2017-09-30,2,official,Nagero,2017-05,2,4,False,False,False,False,True,2017
+SS1008,2017-09,2017-09-01,2017-09-30,3,official,Nzara,2017-05,2,4,True,False,True,False,True,2017
+SS1009,2017-09,2017-09-01,2017-09-30,2,official,Tambura,2017-05,2,4,False,False,False,False,True,2017
+SS1010,2017-09,2017-09-01,2017-09-30,2,official,Yambio,2017-05,3,4,False,False,False,False,True,2017
+SS0101,2018-01,2018-01-01,2018-01-31,3,official,Juba,2017-09,3,4,True,False,False,False,True,2018
+SS0102,2018-01,2018-01-01,2018-01-31,3,official,Kajo-keji,2017-09,4,4,True,False,False,False,False,2018
+SS0103,2018-01,2018-01-01,2018-01-31,3,official,Lainya,2017-09,4,4,True,False,False,False,False,2018
+SS0104,2018-01,2018-01-01,2018-01-31,3,official,Morobo,2017-09,,4,True,False,,False,,2018
+SS0105,2018-01,2018-01-01,2018-01-31,3,official,Terekeka,2017-09,3,4,True,False,False,False,True,2018
+SS0106,2018-01,2018-01-01,2018-01-31,3,official,Yei,2017-09,4,4,True,False,False,False,False,2018
+SS0201,2018-01,2018-01-01,2018-01-31,2,official,Budi,2017-09,4,4,False,False,False,False,False,2018
+SS0202,2018-01,2018-01-01,2018-01-31,2,official,Ikotos,2017-09,4,4,False,False,False,False,False,2018
+SS0203,2018-01,2018-01-01,2018-01-31,4,official,Kapoeta east,2017-09,4,4,True,True,False,False,False,2018
+SS0204,2018-01,2018-01-01,2018-01-31,3,official,Kapoeta north,2017-09,4,4,True,False,False,False,False,2018
+SS0205,2018-01,2018-01-01,2018-01-31,3,official,Kapoeta south,2017-09,4,4,True,False,False,False,False,2018
+SS0206,2018-01,2018-01-01,2018-01-31,2,official,Lafon,2017-09,3,4,False,False,False,False,True,2018
+SS0207,2018-01,2018-01-01,2018-01-31,2,official,Magwi,2017-09,3,4,False,False,False,False,True,2018
+SS0208,2018-01,2018-01-01,2018-01-31,2,official,Torit,2017-09,3,4,False,False,False,False,True,2018
+SS0301,2018-01,2018-01-01,2018-01-31,3,official,Akobo,2017-09,4,4,True,False,False,False,False,2018
+SS0302,2018-01,2018-01-01,2018-01-31,3,official,Ayod,2017-09,4,4,True,False,False,False,False,2018
+SS0303,2018-01,2018-01-01,2018-01-31,2,official,Bor south,2017-09,3,4,False,False,False,False,True,2018
+SS0304,2018-01,2018-01-01,2018-01-31,3,official,Canal/pigi,2017-09,4,4,True,False,False,False,False,2018
+SS0305,2018-01,2018-01-01,2018-01-31,4,official,Duk,2017-09,3,4,True,True,True,True,True,2018
+SS0306,2018-01,2018-01-01,2018-01-31,3,official,Fangak,2017-09,4,4,True,False,False,False,False,2018
+SS0307,2018-01,2018-01-01,2018-01-31,4,official,Nyirol,2017-09,4,4,True,True,False,False,False,2018
+SS0308,2018-01,2018-01-01,2018-01-31,4,official,Pibor,2017-09,4,4,True,True,False,False,False,2018
+SS0309,2018-01,2018-01-01,2018-01-31,2,official,Pochalla,2017-09,3,4,False,False,False,False,True,2018
+SS0310,2018-01,2018-01-01,2018-01-31,3,official,Twic east,2017-09,4,4,True,False,False,False,False,2018
+SS0311,2018-01,2018-01-01,2018-01-31,4,official,Uror,2017-09,4,4,True,True,False,False,False,2018
+SS0401,2018-01,2018-01-01,2018-01-31,3,official,Awerial,2017-09,4,4,True,False,False,False,False,2018
+SS0402,2018-01,2018-01-01,2018-01-31,3,official,Cueibet,2017-09,4,4,True,False,False,False,False,2018
+SS0403,2018-01,2018-01-01,2018-01-31,3,official,Rumbek centre,2017-09,4,4,True,False,False,False,False,2018
+SS0404,2018-01,2018-01-01,2018-01-31,3,official,Rumbek east,2017-09,4,4,True,False,False,False,False,2018
+SS0405,2018-01,2018-01-01,2018-01-31,3,official,Rumbek north,2017-09,4,4,True,False,False,False,False,2018
+SS0406,2018-01,2018-01-01,2018-01-31,3,official,Wulu,2017-09,3,4,True,False,False,False,True,2018
+SS0407,2018-01,2018-01-01,2018-01-31,3,official,Yirol east,2017-09,4,4,True,False,False,False,False,2018
+SS0408,2018-01,2018-01-01,2018-01-31,3,official,Yirol west,2017-09,4,4,True,False,False,False,False,2018
+SS0501,2018-01,2018-01-01,2018-01-31,3,official,Aweil centre,2017-09,3,4,True,False,False,False,True,2018
+SS0502,2018-01,2018-01-01,2018-01-31,3,official,Aweil east,2017-09,3,4,True,False,False,False,True,2018
+SS0503,2018-01,2018-01-01,2018-01-31,3,official,Aweil north,2017-09,3,4,True,False,False,False,True,2018
+SS0504,2018-01,2018-01-01,2018-01-31,3,official,Aweil south,2017-09,3,4,True,False,False,False,True,2018
+SS0505,2018-01,2018-01-01,2018-01-31,3,official,Aweil west,2017-09,3,4,True,False,False,False,True,2018
+SS0601,2018-01,2018-01-01,2018-01-31,3,official,Abiemnhom,2017-09,2,4,True,False,True,False,True,2018
+SS0602,2018-01,2018-01-01,2018-01-31,3,official,Guit,2017-09,3,4,True,False,False,False,True,2018
+SS0603,2018-01,2018-01-01,2018-01-31,3,official,Koch,2017-09,3,4,True,False,False,False,True,2018
+SS0604,2018-01,2018-01-01,2018-01-31,3,official,Leer,2017-09,4,4,True,False,False,False,False,2018
+SS0605,2018-01,2018-01-01,2018-01-31,3,official,Mayendit,2017-09,4,4,True,False,False,False,False,2018
+SS0606,2018-01,2018-01-01,2018-01-31,3,official,Mayom,2017-09,3,4,True,False,False,False,True,2018
+SS0607,2018-01,2018-01-01,2018-01-31,3,official,Panyijiar,2017-09,4,4,True,False,False,False,False,2018
+SS0608,2018-01,2018-01-01,2018-01-31,3,official,Pariang,2017-09,3,4,True,False,False,False,True,2018
+SS0609,2018-01,2018-01-01,2018-01-31,3,official,Rubkona,2017-09,3,4,True,False,False,False,True,2018
+SS0701,2018-01,2018-01-01,2018-01-31,3,official,Baliet,2017-09,4,4,True,False,False,False,False,2018
+SS0702,2018-01,2018-01-01,2018-01-31,3,official,Fashoda,2017-09,4,4,True,False,False,False,False,2018
+SS0703,2018-01,2018-01-01,2018-01-31,4,official,Longochuk,2017-09,3,4,True,True,True,True,True,2018
+SS0704,2018-01,2018-01-01,2018-01-31,3,official,Luakpiny/nasir,2017-09,4,4,True,False,False,False,False,2018
+SS0705,2018-01,2018-01-01,2018-01-31,3,official,Maban,2017-09,3,4,True,False,False,False,True,2018
+SS0706,2018-01,2018-01-01,2018-01-31,3,official,Maiwut,2017-09,,4,True,False,,False,,2018
+SS0707,2018-01,2018-01-01,2018-01-31,3,official,Malakal,2017-09,4,4,True,False,False,False,False,2018
+SS0708,2018-01,2018-01-01,2018-01-31,3,official,Manyo,2017-09,4,4,True,False,False,False,False,2018
+SS0709,2018-01,2018-01-01,2018-01-31,3,official,Melut,2017-09,3,4,True,False,False,False,True,2018
+SS0710,2018-01,2018-01-01,2018-01-31,4,official,Panyikang,2017-09,4,4,True,True,False,False,False,2018
+SS0711,2018-01,2018-01-01,2018-01-31,3,official,Renk,2017-09,4,4,True,False,False,False,False,2018
+SS0712,2018-01,2018-01-01,2018-01-31,3,official,Ulang,2017-09,4,4,True,False,False,False,False,2018
+SS0801,2018-01,2018-01-01,2018-01-31,3,official,Gogrial east,2017-09,4,4,True,False,False,False,False,2018
+SS0802,2018-01,2018-01-01,2018-01-31,3,official,Gogrial west,2017-09,4,4,True,False,False,False,False,2018
+SS0803,2018-01,2018-01-01,2018-01-31,3,official,Tonj east,2017-09,3,4,True,False,False,False,True,2018
+SS0804,2018-01,2018-01-01,2018-01-31,3,official,Tonj north,2017-09,3,4,True,False,False,False,True,2018
+SS0805,2018-01,2018-01-01,2018-01-31,3,official,Tonj south,2017-09,3,4,True,False,False,False,True,2018
+SS0806,2018-01,2018-01-01,2018-01-31,3,official,Twic,2017-09,4,4,True,False,False,False,False,2018
+SS0901,2018-01,2018-01-01,2018-01-31,2,official,Jur river,2017-09,3,4,False,False,False,False,True,2018
+SS0902,2018-01,2018-01-01,2018-01-31,3,official,Raga,2017-09,4,4,True,False,False,False,False,2018
+SS0903,2018-01,2018-01-01,2018-01-31,3,official,Wau,2017-09,4,4,True,False,False,False,False,2018
+SS1001,2018-01,2018-01-01,2018-01-31,2,official,Ezo,2017-09,3,4,False,False,False,False,True,2018
+SS1002,2018-01,2018-01-01,2018-01-31,2,official,Ibba,2017-09,2,4,False,False,False,False,True,2018
+SS1003,2018-01,2018-01-01,2018-01-31,2,official,Maridi,2017-09,3,4,False,False,False,False,True,2018
+SS1004,2018-01,2018-01-01,2018-01-31,3,official,Mundri east,2017-09,3,4,True,False,False,False,True,2018
+SS1005,2018-01,2018-01-01,2018-01-31,3,official,Mundri west,2017-09,3,4,True,False,False,False,True,2018
+SS1006,2018-01,2018-01-01,2018-01-31,3,official,Mvolo,2017-09,4,4,True,False,False,False,False,2018
+SS1007,2018-01,2018-01-01,2018-01-31,2,official,Nagero,2017-09,2,4,False,False,False,False,True,2018
+SS1008,2018-01,2018-01-01,2018-01-31,2,official,Nzara,2017-09,3,4,False,False,False,False,True,2018
+SS1009,2018-01,2018-01-01,2018-01-31,2,official,Tambura,2017-09,2,4,False,False,False,False,True,2018
+SS1010,2018-01,2018-01-01,2018-01-31,3,official,Yambio,2017-09,2,4,True,False,True,False,True,2018
+SS0101,2018-09,2018-09-01,2018-09-30,3,official,Juba,2018-01,3,8,True,False,False,False,True,2018
+SS0102,2018-09,2018-09-01,2018-09-30,4,official,Kajo-keji,2018-01,3,8,True,True,True,True,True,2018
+SS0201,2018-09,2018-09-01,2018-09-30,4,official,Budi,2018-01,2,8,True,True,True,True,True,2018
+SS0202,2018-09,2018-09-01,2018-09-30,3,official,Ikotos,2018-01,2,8,True,False,True,False,True,2018
+SS0203,2018-09,2018-09-01,2018-09-30,3,official,Kapoeta east,2018-01,4,8,True,False,False,False,False,2018
+SS0204,2018-09,2018-09-01,2018-09-30,3,official,Kapoeta north,2018-01,3,8,True,False,False,False,True,2018
+SS0205,2018-09,2018-09-01,2018-09-30,3,official,Kapoeta south,2018-01,3,8,True,False,False,False,True,2018
+SS0206,2018-09,2018-09-01,2018-09-30,3,official,Lafon,2018-01,2,8,True,False,True,False,True,2018
+SS0207,2018-09,2018-09-01,2018-09-30,3,official,Magwi,2018-01,2,8,True,False,True,False,True,2018
+SS0208,2018-09,2018-09-01,2018-09-30,2,official,Torit,2018-01,2,8,False,False,False,False,True,2018
+SS0301,2018-09,2018-09-01,2018-09-30,3,official,Akobo,2018-01,3,8,True,False,False,False,True,2018
+SS0302,2018-09,2018-09-01,2018-09-30,3,official,Ayod,2018-01,3,8,True,False,False,False,True,2018
+SS0303,2018-09,2018-09-01,2018-09-30,3,official,Bor south,2018-01,2,8,True,False,True,False,True,2018
+SS0304,2018-09,2018-09-01,2018-09-30,4,official,Canal/pigi,2018-01,3,8,True,True,True,True,True,2018
+SS0305,2018-09,2018-09-01,2018-09-30,3,official,Duk,2018-01,4,8,True,False,False,False,False,2018
+SS0306,2018-09,2018-09-01,2018-09-30,4,official,Fangak,2018-01,3,8,True,True,True,True,True,2018
+SS0307,2018-09,2018-09-01,2018-09-30,3,official,Nyirol,2018-01,4,8,True,False,False,False,False,2018
+SS0308,2018-09,2018-09-01,2018-09-30,4,official,Pibor,2018-01,4,8,True,True,False,False,False,2018
+SS0309,2018-09,2018-09-01,2018-09-30,3,official,Pochalla,2018-01,2,8,True,False,True,False,True,2018
+SS0310,2018-09,2018-09-01,2018-09-30,3,official,Twic east,2018-01,3,8,True,False,False,False,True,2018
+SS0311,2018-09,2018-09-01,2018-09-30,3,official,Uror,2018-01,4,8,True,False,False,False,False,2018
+SS0401,2018-09,2018-09-01,2018-09-30,4,official,Awerial,2018-01,3,8,True,True,True,True,True,2018
+SS0402,2018-09,2018-09-01,2018-09-30,4,official,Cueibet,2018-01,3,8,True,True,True,True,True,2018
+SS0403,2018-09,2018-09-01,2018-09-30,3,official,Rumbek centre,2018-01,3,8,True,False,False,False,True,2018
+SS0404,2018-09,2018-09-01,2018-09-30,4,official,Rumbek east,2018-01,3,8,True,True,True,True,True,2018
+SS0405,2018-09,2018-09-01,2018-09-30,4,official,Rumbek north,2018-01,3,8,True,True,True,True,True,2018
+SS0406,2018-09,2018-09-01,2018-09-30,3,official,Wulu,2018-01,3,8,True,False,False,False,True,2018
+SS0407,2018-09,2018-09-01,2018-09-30,4,official,Yirol east,2018-01,3,8,True,True,True,True,True,2018
+SS0408,2018-09,2018-09-01,2018-09-30,4,official,Yirol west,2018-01,3,8,True,True,True,True,True,2018
+SS0501,2018-09,2018-09-01,2018-09-30,3,official,Aweil centre,2018-01,3,8,True,False,False,False,True,2018
+SS0502,2018-09,2018-09-01,2018-09-30,4,official,Aweil east,2018-01,3,8,True,True,True,True,True,2018
+SS0503,2018-09,2018-09-01,2018-09-30,3,official,Aweil north,2018-01,3,8,True,False,False,False,True,2018
+SS0504,2018-09,2018-09-01,2018-09-30,3,official,Aweil south,2018-01,3,8,True,False,False,False,True,2018
+SS0505,2018-09,2018-09-01,2018-09-30,3,official,Aweil west,2018-01,3,8,True,False,False,False,True,2018
+SS0601,2018-09,2018-09-01,2018-09-30,3,official,Abiemnhom,2018-01,3,8,True,False,False,False,True,2018
+SS0602,2018-09,2018-09-01,2018-09-30,4,official,Guit,2018-01,3,8,True,True,True,True,True,2018
+SS0603,2018-09,2018-09-01,2018-09-30,4,official,Koch,2018-01,3,8,True,True,True,True,True,2018
+SS0604,2018-09,2018-09-01,2018-09-30,4,official,Leer,2018-01,3,8,True,True,True,True,True,2018
+SS0605,2018-09,2018-09-01,2018-09-30,4,official,Mayendit,2018-01,3,8,True,True,True,True,True,2018
+SS0606,2018-09,2018-09-01,2018-09-30,3,official,Mayom,2018-01,3,8,True,False,False,False,True,2018
+SS0607,2018-09,2018-09-01,2018-09-30,3,official,Panyijiar,2018-01,3,8,True,False,False,False,True,2018
+SS0608,2018-09,2018-09-01,2018-09-30,3,official,Pariang,2018-01,3,8,True,False,False,False,True,2018
+SS0609,2018-09,2018-09-01,2018-09-30,4,official,Rubkona,2018-01,3,8,True,True,True,True,True,2018
+SS0701,2018-09,2018-09-01,2018-09-30,3,official,Baliet,2018-01,3,8,True,False,False,False,True,2018
+SS0702,2018-09,2018-09-01,2018-09-30,3,official,Fashoda,2018-01,3,8,True,False,False,False,True,2018
+SS0703,2018-09,2018-09-01,2018-09-30,4,official,Longochuk,2018-01,4,8,True,True,False,False,False,2018
+SS0704,2018-09,2018-09-01,2018-09-30,4,official,Luakpiny/nasir,2018-01,3,8,True,True,True,True,True,2018
+SS0706,2018-09,2018-09-01,2018-09-30,4,official,Maiwut,2018-01,3,8,True,True,True,True,True,2018
+SS0707,2018-09,2018-09-01,2018-09-30,4,official,Malakal,2018-01,3,8,True,True,True,True,True,2018
+SS0708,2018-09,2018-09-01,2018-09-30,3,official,Manyo,2018-01,3,8,True,False,False,False,True,2018
+SS0709,2018-09,2018-09-01,2018-09-30,3,official,Melut,2018-01,3,8,True,False,False,False,True,2018
+SS0710,2018-09,2018-09-01,2018-09-30,4,official,Panyikang,2018-01,4,8,True,True,False,False,False,2018
+SS0711,2018-09,2018-09-01,2018-09-30,3,official,Renk,2018-01,3,8,True,False,False,False,True,2018
+SS0712,2018-09,2018-09-01,2018-09-30,4,official,Ulang,2018-01,3,8,True,True,True,True,True,2018
+SS0801,2018-09,2018-09-01,2018-09-30,4,official,Gogrial East,2018-01,3,8,True,True,True,True,True,2018
+SS0802,2018-09,2018-09-01,2018-09-30,4,official,Gogrial West,2018-01,3,8,True,True,True,True,True,2018
+SS0803,2018-09,2018-09-01,2018-09-30,3,official,Tonj East,2018-01,3,8,True,False,False,False,True,2018
+SS0804,2018-09,2018-09-01,2018-09-30,4,official,Tonj North,2018-01,3,8,True,True,True,True,True,2018
+SS0805,2018-09,2018-09-01,2018-09-30,3,official,Tonj South,2018-01,3,8,True,False,False,False,True,2018
+SS0806,2018-09,2018-09-01,2018-09-30,3,official,Twic,2018-01,3,8,True,False,False,False,True,2018
+SS0901,2018-09,2018-09-01,2018-09-30,3,official,Jur River,2018-01,2,8,True,False,True,False,True,2018
+SS0902,2018-09,2018-09-01,2018-09-30,4,official,Raja,2018-01,3,8,True,True,True,True,True,2018
+SS0903,2018-09,2018-09-01,2018-09-30,4,official,Wau (Rural Only),2018-01,3,8,True,True,True,True,True,2018
+SS1001,2018-09,2018-09-01,2018-09-30,3,official,Ezo,2018-01,2,8,True,False,True,False,True,2018
+SS1002,2018-09,2018-09-01,2018-09-30,3,official,Ibba,2018-01,2,8,True,False,True,False,True,2018
+SS1003,2018-09,2018-09-01,2018-09-30,3,official,Maridi,2018-01,2,8,True,False,True,False,True,2018
+SS1004,2018-09,2018-09-01,2018-09-30,3,official,Mundri east,2018-01,3,8,True,False,False,False,True,2018
+SS1005,2018-09,2018-09-01,2018-09-30,3,official,Mundri west,2018-01,3,8,True,False,False,False,True,2018
+SS1006,2018-09,2018-09-01,2018-09-30,4,official,Mvolo,2018-01,3,8,True,True,True,True,True,2018
+SS1007,2018-09,2018-09-01,2018-09-30,4,official,Nagero,2018-01,2,8,True,True,True,True,True,2018
+SS1008,2018-09,2018-09-01,2018-09-30,2,official,Nzara,2018-01,2,8,False,False,False,False,True,2018
+SS1009,2018-09,2018-09-01,2018-09-30,2,official,Tambura,2018-01,2,8,False,False,False,False,True,2018
+SS1010,2018-09,2018-09-01,2018-09-30,3,official,Yambio,2018-01,3,8,True,False,False,False,True,2018
+SS0101,2019-01,2019-01-01,2019-01-31,3,official,Juba,2018-09,3,4,True,False,False,False,True,2019
+SS0102,2019-01,2019-01-01,2019-01-31,3,official,Kajo-keji,2018-09,4,4,True,False,False,False,False,2019
+SS0103,2019-01,2019-01-01,2019-01-31,3,official,Lainya,2018-09,,4,True,False,,False,,2019
+SS0104,2019-01,2019-01-01,2019-01-31,3,official,Morobo,2018-09,,4,True,False,,False,,2019
+SS0105,2019-01,2019-01-01,2019-01-31,3,official,Terekeka,2018-09,,4,True,False,,False,,2019
+SS0106,2019-01,2019-01-01,2019-01-31,3,official,Yei county,2018-09,,4,True,False,,False,,2019
+SS0201,2019-01,2019-01-01,2019-01-31,4,official,Budi,2018-09,4,4,True,True,False,False,False,2019
+SS0202,2019-01,2019-01-01,2019-01-31,3,official,Ikotos,2018-09,3,4,True,False,False,False,True,2019
+SS0203,2019-01,2019-01-01,2019-01-31,4,official,Kapoeta east,2018-09,3,4,True,True,True,True,True,2019
+SS0204,2019-01,2019-01-01,2019-01-31,4,official,Kapoeta north,2018-09,3,4,True,True,True,True,True,2019
+SS0205,2019-01,2019-01-01,2019-01-31,3,official,Kapoeta south,2018-09,3,4,True,False,False,False,True,2019
+SS0206,2019-01,2019-01-01,2019-01-31,3,official,Lafon,2018-09,3,4,True,False,False,False,True,2019
+SS0207,2019-01,2019-01-01,2019-01-31,3,official,Magwi,2018-09,3,4,True,False,False,False,True,2019
+SS0208,2019-01,2019-01-01,2019-01-31,3,official,Torit,2018-09,2,4,True,False,True,False,True,2019
+SS0301,2019-01,2019-01-01,2019-01-31,3,official,Akobo,2018-09,3,4,True,False,False,False,True,2019
+SS0302,2019-01,2019-01-01,2019-01-31,3,official,Ayod,2018-09,3,4,True,False,False,False,True,2019
+SS0303,2019-01,2019-01-01,2019-01-31,3,official,Bor south,2018-09,3,4,True,False,False,False,True,2019
+SS0304,2019-01,2019-01-01,2019-01-31,4,official,Canal/pigi,2018-09,4,4,True,True,False,False,False,2019
+SS0305,2019-01,2019-01-01,2019-01-31,3,official,Duk,2018-09,3,4,True,False,False,False,True,2019
+SS0306,2019-01,2019-01-01,2019-01-31,3,official,Fangak,2018-09,4,4,True,False,False,False,False,2019
+SS0307,2019-01,2019-01-01,2019-01-31,3,official,Nyirol,2018-09,3,4,True,False,False,False,True,2019
+SS0308,2019-01,2019-01-01,2019-01-31,4,official,Pibor,2018-09,4,4,True,True,False,False,False,2019
+SS0309,2019-01,2019-01-01,2019-01-31,3,official,Pochalla,2018-09,3,4,True,False,False,False,True,2019
+SS0310,2019-01,2019-01-01,2019-01-31,3,official,Twic east,2018-09,3,4,True,False,False,False,True,2019
+SS0311,2019-01,2019-01-01,2019-01-31,3,official,Uror,2018-09,3,4,True,False,False,False,True,2019
+SS0401,2019-01,2019-01-01,2019-01-31,4,official,Awerial,2018-09,4,4,True,True,False,False,False,2019
+SS0402,2019-01,2019-01-01,2019-01-31,4,official,Cueibet,2018-09,4,4,True,True,False,False,False,2019
+SS0403,2019-01,2019-01-01,2019-01-31,3,official,Rumbek centre,2018-09,3,4,True,False,False,False,True,2019
+SS0404,2019-01,2019-01-01,2019-01-31,3,official,Rumbek east,2018-09,4,4,True,False,False,False,False,2019
+SS0405,2019-01,2019-01-01,2019-01-31,3,official,Rumbek north,2018-09,4,4,True,False,False,False,False,2019
+SS0406,2019-01,2019-01-01,2019-01-31,3,official,Wulu,2018-09,3,4,True,False,False,False,True,2019
+SS0407,2019-01,2019-01-01,2019-01-31,4,official,Yirol east,2018-09,4,4,True,True,False,False,False,2019
+SS0408,2019-01,2019-01-01,2019-01-31,4,official,Yirol west,2018-09,4,4,True,True,False,False,False,2019
+SS0501,2019-01,2019-01-01,2019-01-31,3,official,Aweil centre,2018-09,3,4,True,False,False,False,True,2019
+SS0502,2019-01,2019-01-01,2019-01-31,4,official,Aweil east,2018-09,4,4,True,True,False,False,False,2019
+SS0503,2019-01,2019-01-01,2019-01-31,3,official,Aweil north,2018-09,3,4,True,False,False,False,True,2019
+SS0504,2019-01,2019-01-01,2019-01-31,3,official,Aweil south,2018-09,3,4,True,False,False,False,True,2019
+SS0505,2019-01,2019-01-01,2019-01-31,3,official,Aweil west,2018-09,3,4,True,False,False,False,True,2019
+SS0601,2019-01,2019-01-01,2019-01-31,3,official,Abiemnhom,2018-09,3,4,True,False,False,False,True,2019
+SS0602,2019-01,2019-01-01,2019-01-31,4,official,Guit,2018-09,4,4,True,True,False,False,False,2019
+SS0603,2019-01,2019-01-01,2019-01-31,4,official,Koch,2018-09,4,4,True,True,False,False,False,2019
+SS0604,2019-01,2019-01-01,2019-01-31,3,official,Leer,2018-09,4,4,True,False,False,False,False,2019
+SS0605,2019-01,2019-01-01,2019-01-31,3,official,Mayendit,2018-09,4,4,True,False,False,False,False,2019
+SS0606,2019-01,2019-01-01,2019-01-31,3,official,Mayom,2018-09,3,4,True,False,False,False,True,2019
+SS0607,2019-01,2019-01-01,2019-01-31,4,official,Panyijiar,2018-09,3,4,True,True,True,True,True,2019
+SS0608,2019-01,2019-01-01,2019-01-31,3,official,Pariang,2018-09,3,4,True,False,False,False,True,2019
+SS0609,2019-01,2019-01-01,2019-01-31,3,official,Rubkona,2018-09,4,4,True,False,False,False,False,2019
+SS0701,2019-01,2019-01-01,2019-01-31,3,official,Baliet,2018-09,3,4,True,False,False,False,True,2019
+SS0702,2019-01,2019-01-01,2019-01-31,4,official,Fashoda,2018-09,3,4,True,True,True,True,True,2019
+SS0703,2019-01,2019-01-01,2019-01-31,3,official,Longochuk,2018-09,4,4,True,False,False,False,False,2019
+SS0704,2019-01,2019-01-01,2019-01-31,3,official,Luakpiny/nasir,2018-09,4,4,True,False,False,False,False,2019
+SS0705,2019-01,2019-01-01,2019-01-31,3,official,Maban,2018-09,,4,True,False,,False,,2019
+SS0706,2019-01,2019-01-01,2019-01-31,3,official,Maiwut,2018-09,4,4,True,False,False,False,False,2019
+SS0707,2019-01,2019-01-01,2019-01-31,3,official,Malakal,2018-09,4,4,True,False,False,False,False,2019
+SS0708,2019-01,2019-01-01,2019-01-31,3,official,Manyo,2018-09,3,4,True,False,False,False,True,2019
+SS0709,2019-01,2019-01-01,2019-01-31,3,official,Melut,2018-09,3,4,True,False,False,False,True,2019
+SS0710,2019-01,2019-01-01,2019-01-31,4,official,Panyikang,2018-09,4,4,True,True,False,False,False,2019
+SS0711,2019-01,2019-01-01,2019-01-31,2,official,Renk,2018-09,3,4,False,False,False,False,True,2019
+SS0712,2019-01,2019-01-01,2019-01-31,3,official,Ulang,2018-09,4,4,True,False,False,False,False,2019
+SS0801,2019-01,2019-01-01,2019-01-31,3,official,Gogrial East,2018-09,4,4,True,False,False,False,False,2019
+SS0802,2019-01,2019-01-01,2019-01-31,3,official,Gogrial West,2018-09,4,4,True,False,False,False,False,2019
+SS0803,2019-01,2019-01-01,2019-01-31,3,official,Tonj East,2018-09,3,4,True,False,False,False,True,2019
+SS0804,2019-01,2019-01-01,2019-01-31,3,official,Tonj North,2018-09,4,4,True,False,False,False,False,2019
+SS0805,2019-01,2019-01-01,2019-01-31,3,official,Tonj South,2018-09,3,4,True,False,False,False,True,2019
+SS0806,2019-01,2019-01-01,2019-01-31,3,official,Twic,2018-09,3,4,True,False,False,False,True,2019
+SS0901,2019-01,2019-01-01,2019-01-31,3,official,Jur River,2018-09,3,4,True,False,False,False,True,2019
+SS0902,2019-01,2019-01-01,2019-01-31,3,official,Raja,2018-09,4,4,True,False,False,False,False,2019
+SS0903,2019-01,2019-01-01,2019-01-31,4,official,Wau (Rural Only),2018-09,4,4,True,True,False,False,False,2019
+SS1001,2019-01,2019-01-01,2019-01-31,3,official,Ezo,2018-09,3,4,True,False,False,False,True,2019
+SS1002,2019-01,2019-01-01,2019-01-31,2,official,Ibba,2018-09,3,4,False,False,False,False,True,2019
+SS1003,2019-01,2019-01-01,2019-01-31,3,official,Maridi,2018-09,3,4,True,False,False,False,True,2019
+SS1004,2019-01,2019-01-01,2019-01-31,3,official,Mundri east,2018-09,3,4,True,False,False,False,True,2019
+SS1005,2019-01,2019-01-01,2019-01-31,3,official,Mundri west,2018-09,3,4,True,False,False,False,True,2019
+SS1006,2019-01,2019-01-01,2019-01-31,3,official,Mvolo,2018-09,4,4,True,False,False,False,False,2019
+SS1007,2019-01,2019-01-01,2019-01-31,3,official,Nagero,2018-09,4,4,True,False,False,False,False,2019
+SS1008,2019-01,2019-01-01,2019-01-31,3,official,Nzara,2018-09,2,4,True,False,True,False,True,2019
+SS1009,2019-01,2019-01-01,2019-01-31,2,official,Tambura,2018-09,2,4,False,False,False,False,True,2019
+SS1010,2019-01,2019-01-01,2019-01-31,3,official,Yambio,2018-09,3,4,True,False,False,False,True,2019
+SS0101,2019-08,2019-08-01,2019-08-31,3,official,Juba,2019-01,3,7,True,False,False,False,True,2019
+SS0102,2019-08,2019-08-01,2019-08-31,3,official,Kajo-keji,2019-01,3,7,True,False,False,False,True,2019
+SS0103,2019-08,2019-08-01,2019-08-31,3,official,Lainya,2019-01,3,7,True,False,False,False,True,2019
+SS0104,2019-08,2019-08-01,2019-08-31,3,official,Morobo,2019-01,3,7,True,False,False,False,True,2019
+SS0105,2019-08,2019-08-01,2019-08-31,4,official,Terekeka,2019-01,3,7,True,True,True,True,True,2019
+SS0106,2019-08,2019-08-01,2019-08-31,3,official,Yei county,2019-01,3,7,True,False,False,False,True,2019
+SS0201,2019-08,2019-08-01,2019-08-31,4,official,Budi,2019-01,4,7,True,True,False,False,False,2019
+SS0202,2019-08,2019-08-01,2019-08-31,3,official,Ikotos,2019-01,3,7,True,False,False,False,True,2019
+SS0203,2019-08,2019-08-01,2019-08-31,4,official,Kapoeta east,2019-01,4,7,True,True,False,False,False,2019
+SS0204,2019-08,2019-08-01,2019-08-31,4,official,Kapoeta north,2019-01,4,7,True,True,False,False,False,2019
+SS0205,2019-08,2019-08-01,2019-08-31,3,official,Kapoeta south,2019-01,3,7,True,False,False,False,True,2019
+SS0206,2019-08,2019-08-01,2019-08-31,3,official,Lafon,2019-01,3,7,True,False,False,False,True,2019
+SS0207,2019-08,2019-08-01,2019-08-31,3,official,Magwi,2019-01,3,7,True,False,False,False,True,2019
+SS0208,2019-08,2019-08-01,2019-08-31,3,official,Torit,2019-01,3,7,True,False,False,False,True,2019
+SS0301,2019-08,2019-08-01,2019-08-31,4,official,Akobo,2019-01,3,7,True,True,True,True,True,2019
+SS0302,2019-08,2019-08-01,2019-08-31,3,official,Ayod,2019-01,3,7,True,False,False,False,True,2019
+SS0303,2019-08,2019-08-01,2019-08-31,3,official,Bor south,2019-01,3,7,True,False,False,False,True,2019
+SS0304,2019-08,2019-08-01,2019-08-31,4,official,Canal/pigi,2019-01,4,7,True,True,False,False,False,2019
+SS0305,2019-08,2019-08-01,2019-08-31,4,official,Duk,2019-01,3,7,True,True,True,True,True,2019
+SS0306,2019-08,2019-08-01,2019-08-31,3,official,Fangak,2019-01,3,7,True,False,False,False,True,2019
+SS0307,2019-08,2019-08-01,2019-08-31,4,official,Nyirol,2019-01,3,7,True,True,True,True,True,2019
+SS0308,2019-08,2019-08-01,2019-08-31,4,official,Pibor,2019-01,4,7,True,True,False,False,False,2019
+SS0309,2019-08,2019-08-01,2019-08-31,3,official,Pochalla,2019-01,3,7,True,False,False,False,True,2019
+SS0310,2019-08,2019-08-01,2019-08-31,3,official,Twic east,2019-01,3,7,True,False,False,False,True,2019
+SS0311,2019-08,2019-08-01,2019-08-31,3,official,Uror,2019-01,3,7,True,False,False,False,True,2019
+SS0401,2019-08,2019-08-01,2019-08-31,3,official,Awerial,2019-01,4,7,True,False,False,False,False,2019
+SS0402,2019-08,2019-08-01,2019-08-31,4,official,Cueibet,2019-01,4,7,True,True,False,False,False,2019
+SS0403,2019-08,2019-08-01,2019-08-31,3,official,Rumbek centre,2019-01,3,7,True,False,False,False,True,2019
+SS0404,2019-08,2019-08-01,2019-08-31,4,official,Rumbek east,2019-01,3,7,True,True,True,True,True,2019
+SS0405,2019-08,2019-08-01,2019-08-31,4,official,Rumbek north,2019-01,3,7,True,True,True,True,True,2019
+SS0406,2019-08,2019-08-01,2019-08-31,3,official,Wulu,2019-01,3,7,True,False,False,False,True,2019
+SS0407,2019-08,2019-08-01,2019-08-31,4,official,Yirol east,2019-01,4,7,True,True,False,False,False,2019
+SS0408,2019-08,2019-08-01,2019-08-31,4,official,Yirol west,2019-01,4,7,True,True,False,False,False,2019
+SS0501,2019-08,2019-08-01,2019-08-31,3,official,Aweil centre,2019-01,3,7,True,False,False,False,True,2019
+SS0502,2019-08,2019-08-01,2019-08-31,4,official,Aweil east,2019-01,4,7,True,True,False,False,False,2019
+SS0503,2019-08,2019-08-01,2019-08-31,4,official,Aweil north,2019-01,3,7,True,True,True,True,True,2019
+SS0504,2019-08,2019-08-01,2019-08-31,4,official,Aweil south,2019-01,3,7,True,True,True,True,True,2019
+SS0505,2019-08,2019-08-01,2019-08-31,4,official,Aweil west,2019-01,3,7,True,True,True,True,True,2019
+SS0601,2019-08,2019-08-01,2019-08-31,3,official,Abiemnhom,2019-01,3,7,True,False,False,False,True,2019
+SS0602,2019-08,2019-08-01,2019-08-31,3,official,Guit,2019-01,4,7,True,False,False,False,False,2019
+SS0603,2019-08,2019-08-01,2019-08-31,4,official,Koch,2019-01,4,7,True,True,False,False,False,2019
+SS0604,2019-08,2019-08-01,2019-08-31,3,official,Leer,2019-01,3,7,True,False,False,False,True,2019
+SS0605,2019-08,2019-08-01,2019-08-31,4,official,Mayendit,2019-01,3,7,True,True,True,True,True,2019
+SS0606,2019-08,2019-08-01,2019-08-31,3,official,Mayom,2019-01,3,7,True,False,False,False,True,2019
+SS0607,2019-08,2019-08-01,2019-08-31,4,official,Panyijiar,2019-01,4,7,True,True,False,False,False,2019
+SS0608,2019-08,2019-08-01,2019-08-31,3,official,Pariang,2019-01,3,7,True,False,False,False,True,2019
+SS0609,2019-08,2019-08-01,2019-08-31,3,official,Rubkona,2019-01,3,7,True,False,False,False,True,2019
+SS0701,2019-08,2019-08-01,2019-08-31,3,official,Baliet,2019-01,3,7,True,False,False,False,True,2019
+SS0702,2019-08,2019-08-01,2019-08-31,4,official,Fashoda,2019-01,4,7,True,True,False,False,False,2019
+SS0703,2019-08,2019-08-01,2019-08-31,4,official,Longochuk,2019-01,3,7,True,True,True,True,True,2019
+SS0704,2019-08,2019-08-01,2019-08-31,3,official,Luakpiny/nasir,2019-01,3,7,True,False,False,False,True,2019
+SS0705,2019-08,2019-08-01,2019-08-31,3,official,Maban,2019-01,3,7,True,False,False,False,True,2019
+SS0706,2019-08,2019-08-01,2019-08-31,4,official,Maiwut,2019-01,3,7,True,True,True,True,True,2019
+SS0707,2019-08,2019-08-01,2019-08-31,3,official,Malakal,2019-01,3,7,True,False,False,False,True,2019
+SS0708,2019-08,2019-08-01,2019-08-31,4,official,Manyo,2019-01,3,7,True,True,True,True,True,2019
+SS0709,2019-08,2019-08-01,2019-08-31,4,official,Melut,2019-01,3,7,True,True,True,True,True,2019
+SS0710,2019-08,2019-08-01,2019-08-31,3,official,Panyikang,2019-01,4,7,True,False,False,False,False,2019
+SS0711,2019-08,2019-08-01,2019-08-31,3,official,Renk,2019-01,2,7,True,False,True,False,True,2019
+SS0712,2019-08,2019-08-01,2019-08-31,4,official,Ulang,2019-01,3,7,True,True,True,True,True,2019
+SS0801,2019-08,2019-08-01,2019-08-31,3,official,Gogrial East,2019-01,3,7,True,False,False,False,True,2019
+SS0802,2019-08,2019-08-01,2019-08-31,3,official,Gogrial West,2019-01,3,7,True,False,False,False,True,2019
+SS0803,2019-08,2019-08-01,2019-08-31,3,official,Tonj East,2019-01,3,7,True,False,False,False,True,2019
+SS0804,2019-08,2019-08-01,2019-08-31,3,official,Tonj North,2019-01,3,7,True,False,False,False,True,2019
+SS0805,2019-08,2019-08-01,2019-08-31,3,official,Tonj South,2019-01,3,7,True,False,False,False,True,2019
+SS0806,2019-08,2019-08-01,2019-08-31,3,official,Twic,2019-01,3,7,True,False,False,False,True,2019
+SS0901,2019-08,2019-08-01,2019-08-31,3,official,Jur River,2019-01,3,7,True,False,False,False,True,2019
+SS0902,2019-08,2019-08-01,2019-08-31,3,official,Raja,2019-01,3,7,True,False,False,False,True,2019
+SS0903,2019-08,2019-08-01,2019-08-31,3,official,Wau (Rural Only),2019-01,4,7,True,False,False,False,False,2019
+SS1001,2019-08,2019-08-01,2019-08-31,3,official,Ezo,2019-01,3,7,True,False,False,False,True,2019
+SS1002,2019-08,2019-08-01,2019-08-31,3,official,Ibba,2019-01,2,7,True,False,True,False,True,2019
+SS1003,2019-08,2019-08-01,2019-08-31,2,official,Maridi,2019-01,3,7,False,False,False,False,True,2019
+SS1004,2019-08,2019-08-01,2019-08-31,3,official,Mundri east,2019-01,3,7,True,False,False,False,True,2019
+SS1005,2019-08,2019-08-01,2019-08-31,3,official,Mundri west,2019-01,3,7,True,False,False,False,True,2019
+SS1006,2019-08,2019-08-01,2019-08-31,3,official,Mvolo,2019-01,3,7,True,False,False,False,True,2019
+SS1007,2019-08,2019-08-01,2019-08-31,3,official,Nagero,2019-01,3,7,True,False,False,False,True,2019
+SS1008,2019-08,2019-08-01,2019-08-31,3,official,Nzara,2019-01,3,7,True,False,False,False,True,2019
+SS1009,2019-08,2019-08-01,2019-08-31,2,official,Tambura,2019-01,2,7,False,False,False,False,True,2019
+SS1010,2019-08,2019-08-01,2019-08-31,3,official,Yambio,2019-01,3,7,True,False,False,False,True,2019
+SS0101,2020-01,2020-01-01,2020-01-31,3,official,Juba,2019-08,3,5,True,False,False,False,True,2020
+SS0102,2020-01,2020-01-01,2020-01-31,3,official,Kajo-keji,2019-08,3,5,True,False,False,False,True,2020
+SS0103,2020-01,2020-01-01,2020-01-31,3,official,Lainya,2019-08,3,5,True,False,False,False,True,2020
+SS0104,2020-01,2020-01-01,2020-01-31,3,official,Morobo,2019-08,3,5,True,False,False,False,True,2020
+SS0105,2020-01,2020-01-01,2020-01-31,3,official,Terekeka,2019-08,4,5,True,False,False,False,False,2020
+SS0106,2020-01,2020-01-01,2020-01-31,3,official,Yei county,2019-08,3,5,True,False,False,False,True,2020
+SS0201,2020-01,2020-01-01,2020-01-31,3,official,Budi,2019-08,4,5,True,False,False,False,False,2020
+SS0202,2020-01,2020-01-01,2020-01-31,2,official,Ikotos,2019-08,3,5,False,False,False,False,True,2020
+SS0203,2020-01,2020-01-01,2020-01-31,3,official,Kapoeta east,2019-08,4,5,True,False,False,False,False,2020
+SS0204,2020-01,2020-01-01,2020-01-31,4,official,Kapoeta north,2019-08,4,5,True,True,False,False,False,2020
+SS0205,2020-01,2020-01-01,2020-01-31,3,official,Kapoeta south,2019-08,3,5,True,False,False,False,True,2020
+SS0206,2020-01,2020-01-01,2020-01-31,3,official,Lafon,2019-08,3,5,True,False,False,False,True,2020
+SS0207,2020-01,2020-01-01,2020-01-31,2,official,Magwi,2019-08,3,5,False,False,False,False,True,2020
+SS0208,2020-01,2020-01-01,2020-01-31,2,official,Torit,2019-08,3,5,False,False,False,False,True,2020
+SS0301,2020-01,2020-01-01,2020-01-31,4,official,Akobo,2019-08,4,5,True,True,False,False,False,2020
+SS0302,2020-01,2020-01-01,2020-01-31,4,official,Ayod,2019-08,3,5,True,True,True,True,True,2020
+SS0303,2020-01,2020-01-01,2020-01-31,3,official,Bor south,2019-08,3,5,True,False,False,False,True,2020
+SS0304,2020-01,2020-01-01,2020-01-31,4,official,Canal/pigi,2019-08,4,5,True,True,False,False,False,2020
+SS0305,2020-01,2020-01-01,2020-01-31,4,official,Duk,2019-08,4,5,True,True,False,False,False,2020
+SS0306,2020-01,2020-01-01,2020-01-31,4,official,Fangak,2019-08,3,5,True,True,True,True,True,2020
+SS0307,2020-01,2020-01-01,2020-01-31,4,official,Nyirol,2019-08,4,5,True,True,False,False,False,2020
+SS0308,2020-01,2020-01-01,2020-01-31,4,official,Pibor,2019-08,4,5,True,True,False,False,False,2020
+SS0309,2020-01,2020-01-01,2020-01-31,3,official,Pochalla,2019-08,3,5,True,False,False,False,True,2020
+SS0310,2020-01,2020-01-01,2020-01-31,3,official,Twic east,2019-08,3,5,True,False,False,False,True,2020
+SS0311,2020-01,2020-01-01,2020-01-31,4,official,Uror,2019-08,3,5,True,True,True,True,True,2020
+SS0401,2020-01,2020-01-01,2020-01-31,3,official,Awerial,2019-08,3,5,True,False,False,False,True,2020
+SS0402,2020-01,2020-01-01,2020-01-31,3,official,Cueibet,2019-08,4,5,True,False,False,False,False,2020
+SS0403,2020-01,2020-01-01,2020-01-31,3,official,Rumbek centre,2019-08,3,5,True,False,False,False,True,2020
+SS0404,2020-01,2020-01-01,2020-01-31,3,official,Rumbek east,2019-08,4,5,True,False,False,False,False,2020
+SS0405,2020-01,2020-01-01,2020-01-31,4,official,Rumbek north,2019-08,4,5,True,True,False,False,False,2020
+SS0406,2020-01,2020-01-01,2020-01-31,2,official,Wulu,2019-08,3,5,False,False,False,False,True,2020
+SS0407,2020-01,2020-01-01,2020-01-31,3,official,Yirol east,2019-08,4,5,True,False,False,False,False,2020
+SS0408,2020-01,2020-01-01,2020-01-31,3,official,Yirol west,2019-08,4,5,True,False,False,False,False,2020
+SS0501,2020-01,2020-01-01,2020-01-31,3,official,Aweil centre,2019-08,3,5,True,False,False,False,True,2020
+SS0502,2020-01,2020-01-01,2020-01-31,3,official,Aweil east,2019-08,4,5,True,False,False,False,False,2020
+SS0503,2020-01,2020-01-01,2020-01-31,4,official,Aweil north,2019-08,4,5,True,True,False,False,False,2020
+SS0504,2020-01,2020-01-01,2020-01-31,3,official,Aweil south,2019-08,4,5,True,False,False,False,False,2020
+SS0505,2020-01,2020-01-01,2020-01-31,3,official,Aweil west,2019-08,4,5,True,False,False,False,False,2020
+SS0601,2020-01,2020-01-01,2020-01-31,3,official,Abiemnhom,2019-08,3,5,True,False,False,False,True,2020
+SS0602,2020-01,2020-01-01,2020-01-31,3,official,Guit,2019-08,3,5,True,False,False,False,True,2020
+SS0603,2020-01,2020-01-01,2020-01-31,3,official,Koch,2019-08,4,5,True,False,False,False,False,2020
+SS0604,2020-01,2020-01-01,2020-01-31,3,official,Leer,2019-08,3,5,True,False,False,False,True,2020
+SS0605,2020-01,2020-01-01,2020-01-31,3,official,Mayendit,2019-08,4,5,True,False,False,False,False,2020
+SS0606,2020-01,2020-01-01,2020-01-31,3,official,Mayom,2019-08,3,5,True,False,False,False,True,2020
+SS0607,2020-01,2020-01-01,2020-01-31,3,official,Panyijiar,2019-08,4,5,True,False,False,False,False,2020
+SS0608,2020-01,2020-01-01,2020-01-31,3,official,Pariang,2019-08,3,5,True,False,False,False,True,2020
+SS0609,2020-01,2020-01-01,2020-01-31,3,official,Rubkona,2019-08,3,5,True,False,False,False,True,2020
+SS0701,2020-01,2020-01-01,2020-01-31,3,official,Baliet,2019-08,3,5,True,False,False,False,True,2020
+SS0702,2020-01,2020-01-01,2020-01-31,3,official,Fashoda,2019-08,4,5,True,False,False,False,False,2020
+SS0703,2020-01,2020-01-01,2020-01-31,4,official,Longochuk,2019-08,4,5,True,True,False,False,False,2020
+SS0704,2020-01,2020-01-01,2020-01-31,3,official,Luakpiny/nasir,2019-08,3,5,True,False,False,False,True,2020
+SS0705,2020-01,2020-01-01,2020-01-31,4,official,Maban,2019-08,3,5,True,True,True,True,True,2020
+SS0706,2020-01,2020-01-01,2020-01-31,4,official,Maiwut,2019-08,4,5,True,True,False,False,False,2020
+SS0707,2020-01,2020-01-01,2020-01-31,3,official,Malakal,2019-08,3,5,True,False,False,False,True,2020
+SS0708,2020-01,2020-01-01,2020-01-31,3,official,Manyo,2019-08,4,5,True,False,False,False,False,2020
+SS0709,2020-01,2020-01-01,2020-01-31,3,official,Melut,2019-08,4,5,True,False,False,False,False,2020
+SS0710,2020-01,2020-01-01,2020-01-31,3,official,Panyikang,2019-08,3,5,True,False,False,False,True,2020
+SS0711,2020-01,2020-01-01,2020-01-31,3,official,Renk,2019-08,3,5,True,False,False,False,True,2020
+SS0712,2020-01,2020-01-01,2020-01-31,4,official,Ulang,2019-08,4,5,True,True,False,False,False,2020
+SS0801,2020-01,2020-01-01,2020-01-31,3,official,Gogrial East,2019-08,3,5,True,False,False,False,True,2020
+SS0802,2020-01,2020-01-01,2020-01-31,3,official,Gogrial West,2019-08,3,5,True,False,False,False,True,2020
+SS0803,2020-01,2020-01-01,2020-01-31,3,official,Tonj East,2019-08,3,5,True,False,False,False,True,2020
+SS0804,2020-01,2020-01-01,2020-01-31,3,official,Tonj North,2019-08,3,5,True,False,False,False,True,2020
+SS0805,2020-01,2020-01-01,2020-01-31,3,official,Tonj South,2019-08,3,5,True,False,False,False,True,2020
+SS0806,2020-01,2020-01-01,2020-01-31,3,official,Twic,2019-08,3,5,True,False,False,False,True,2020
+SS0901,2020-01,2020-01-01,2020-01-31,2,official,Jur River,2019-08,3,5,False,False,False,False,True,2020
+SS0902,2020-01,2020-01-01,2020-01-31,3,official,Raja,2019-08,3,5,True,False,False,False,True,2020
+SS0903,2020-01,2020-01-01,2020-01-31,3,official,Wau (Rural Only),2019-08,3,5,True,False,False,False,True,2020
+SS1001,2020-01,2020-01-01,2020-01-31,2,official,Ezo,2019-08,3,5,False,False,False,False,True,2020
+SS1002,2020-01,2020-01-01,2020-01-31,2,official,Ibba,2019-08,3,5,False,False,False,False,True,2020
+SS1003,2020-01,2020-01-01,2020-01-31,2,official,Maridi,2019-08,2,5,False,False,False,False,True,2020
+SS1004,2020-01,2020-01-01,2020-01-31,3,official,Mundri east,2019-08,3,5,True,False,False,False,True,2020
+SS1005,2020-01,2020-01-01,2020-01-31,2,official,Mundri west,2019-08,3,5,False,False,False,False,True,2020
+SS1006,2020-01,2020-01-01,2020-01-31,2,official,Mvolo,2019-08,3,5,False,False,False,False,True,2020
+SS1007,2020-01,2020-01-01,2020-01-31,3,official,Nagero,2019-08,3,5,True,False,False,False,True,2020
+SS1008,2020-01,2020-01-01,2020-01-31,2,official,Nzara,2019-08,3,5,False,False,False,False,True,2020
+SS1009,2020-01,2020-01-01,2020-01-31,2,official,Tambura,2019-08,2,5,False,False,False,False,True,2020
+SS1010,2020-01,2020-01-01,2020-01-31,3,official,Yambio,2019-08,3,5,True,False,False,False,True,2020
+SS0101,2022-03,2022-02-01,2022-03-31,3,official,Juba,2020-01,3,26,True,False,False,False,True,2022
+SS0102,2022-03,2022-02-01,2022-03-31,3,official,Kajo-keji,2020-01,3,26,True,False,False,False,True,2022
+SS0103,2022-03,2022-02-01,2022-03-31,3,official,Lainya,2020-01,3,26,True,False,False,False,True,2022
+SS0104,2022-03,2022-02-01,2022-03-31,3,official,Morobo,2020-01,3,26,True,False,False,False,True,2022
+SS0105,2022-03,2022-02-01,2022-03-31,4,official,Terekeka,2020-01,3,26,True,True,True,True,True,2022
+SS0106,2022-03,2022-02-01,2022-03-31,3,official,Yei county,2020-01,3,26,True,False,False,False,True,2022
+SS0201,2022-03,2022-02-01,2022-03-31,3,official,Budi,2020-01,3,26,True,False,False,False,True,2022
+SS0202,2022-03,2022-02-01,2022-03-31,3,official,Ikotos,2020-01,2,26,True,False,True,False,True,2022
+SS0203,2022-03,2022-02-01,2022-03-31,4,official,Kapoeta east,2020-01,3,26,True,True,True,True,True,2022
+SS0204,2022-03,2022-02-01,2022-03-31,4,official,Kapoeta north,2020-01,4,26,True,True,False,False,False,2022
+SS0205,2022-03,2022-02-01,2022-03-31,3,official,Kapoeta south,2020-01,3,26,True,False,False,False,True,2022
+SS0206,2022-03,2022-02-01,2022-03-31,3,official,Lafon,2020-01,3,26,True,False,False,False,True,2022
+SS0207,2022-03,2022-02-01,2022-03-31,3,official,Magwi,2020-01,2,26,True,False,True,False,True,2022
+SS0208,2022-03,2022-02-01,2022-03-31,3,official,Torit,2020-01,2,26,True,False,True,False,True,2022
+SS0301,2022-03,2022-02-01,2022-03-31,4,official,Akobo,2020-01,4,26,True,True,False,False,False,2022
+SS0302,2022-03,2022-02-01,2022-03-31,4,official,Ayod,2020-01,4,26,True,True,False,False,False,2022
+SS0303,2022-03,2022-02-01,2022-03-31,3,official,Bor south,2020-01,3,26,True,False,False,False,True,2022
+SS0304,2022-03,2022-02-01,2022-03-31,4,official,Canal/pigi,2020-01,4,26,True,True,False,False,False,2022
+SS0305,2022-03,2022-02-01,2022-03-31,3,official,Duk,2020-01,4,26,True,False,False,False,False,2022
+SS0306,2022-03,2022-02-01,2022-03-31,4,official,Fangak,2020-01,4,26,True,True,False,False,False,2022
+SS0307,2022-03,2022-02-01,2022-03-31,4,official,Nyirol,2020-01,4,26,True,True,False,False,False,2022
+SS0308,2022-03,2022-02-01,2022-03-31,4,official,Pibor,2020-01,4,26,True,True,False,False,False,2022
+SS0309,2022-03,2022-02-01,2022-03-31,3,official,Pochalla,2020-01,3,26,True,False,False,False,True,2022
+SS0310,2022-03,2022-02-01,2022-03-31,4,official,Twic east,2020-01,3,26,True,True,True,True,True,2022
+SS0311,2022-03,2022-02-01,2022-03-31,4,official,Uror,2020-01,4,26,True,True,False,False,False,2022
+SS0401,2022-03,2022-02-01,2022-03-31,3,official,Awerial,2020-01,3,26,True,False,False,False,True,2022
+SS0402,2022-03,2022-02-01,2022-03-31,4,official,Cueibet,2020-01,3,26,True,True,True,True,True,2022
+SS0403,2022-03,2022-02-01,2022-03-31,3,official,Rumbek centre,2020-01,3,26,True,False,False,False,True,2022
+SS0404,2022-03,2022-02-01,2022-03-31,3,official,Rumbek east,2020-01,3,26,True,False,False,False,True,2022
+SS0405,2022-03,2022-02-01,2022-03-31,4,official,Rumbek north,2020-01,4,26,True,True,False,False,False,2022
+SS0406,2022-03,2022-02-01,2022-03-31,3,official,Wulu,2020-01,2,26,True,False,True,False,True,2022
+SS0407,2022-03,2022-02-01,2022-03-31,3,official,Yirol east,2020-01,3,26,True,False,False,False,True,2022
+SS0408,2022-03,2022-02-01,2022-03-31,3,official,Yirol west,2020-01,3,26,True,False,False,False,True,2022
+SS0501,2022-03,2022-02-01,2022-03-31,3,official,Aweil centre,2020-01,3,26,True,False,False,False,True,2022
+SS0502,2022-03,2022-02-01,2022-03-31,4,official,Aweil east,2020-01,3,26,True,True,True,True,True,2022
+SS0503,2022-03,2022-02-01,2022-03-31,3,official,Aweil north,2020-01,4,26,True,False,False,False,False,2022
+SS0504,2022-03,2022-02-01,2022-03-31,3,official,Aweil south,2020-01,3,26,True,False,False,False,True,2022
+SS0505,2022-03,2022-02-01,2022-03-31,3,official,Aweil west,2020-01,3,26,True,False,False,False,True,2022
+SS0601,2022-03,2022-02-01,2022-03-31,3,official,Abiemnhom,2020-01,3,26,True,False,False,False,True,2022
+SS0602,2022-03,2022-02-01,2022-03-31,3,official,Guit,2020-01,3,26,True,False,False,False,True,2022
+SS0603,2022-03,2022-02-01,2022-03-31,4,official,Koch,2020-01,3,26,True,True,True,True,True,2022
+SS0604,2022-03,2022-02-01,2022-03-31,4,official,Leer,2020-01,3,26,True,True,True,True,True,2022
+SS0605,2022-03,2022-02-01,2022-03-31,4,official,Mayendit,2020-01,3,26,True,True,True,True,True,2022
+SS0606,2022-03,2022-02-01,2022-03-31,4,official,Mayom,2020-01,3,26,True,True,True,True,True,2022
+SS0607,2022-03,2022-02-01,2022-03-31,4,official,Panyijiar,2020-01,3,26,True,True,True,True,True,2022
+SS0608,2022-03,2022-02-01,2022-03-31,4,official,Pariang,2020-01,3,26,True,True,True,True,True,2022
+SS0609,2022-03,2022-02-01,2022-03-31,4,official,Rubkona,2020-01,3,26,True,True,True,True,True,2022
+SS0701,2022-03,2022-02-01,2022-03-31,4,official,Baliet,2020-01,3,26,True,True,True,True,True,2022
+SS0702,2022-03,2022-02-01,2022-03-31,4,official,Fashoda,2020-01,3,26,True,True,True,True,True,2022
+SS0703,2022-03,2022-02-01,2022-03-31,4,official,Longochuk,2020-01,4,26,True,True,False,False,False,2022
+SS0704,2022-03,2022-02-01,2022-03-31,4,official,Luakpiny/nasir,2020-01,3,26,True,True,True,True,True,2022
+SS0705,2022-03,2022-02-01,2022-03-31,3,official,Maban,2020-01,4,26,True,False,False,False,False,2022
+SS0706,2022-03,2022-02-01,2022-03-31,4,official,Maiwut,2020-01,4,26,True,True,False,False,False,2022
+SS0707,2022-03,2022-02-01,2022-03-31,4,official,Malakal,2020-01,3,26,True,True,True,True,True,2022
+SS0708,2022-03,2022-02-01,2022-03-31,3,official,Manyo,2020-01,3,26,True,False,False,False,True,2022
+SS0709,2022-03,2022-02-01,2022-03-31,3,official,Melut,2020-01,3,26,True,False,False,False,True,2022
+SS0710,2022-03,2022-02-01,2022-03-31,4,official,Panyikang,2020-01,3,26,True,True,True,True,True,2022
+SS0711,2022-03,2022-02-01,2022-03-31,3,official,Renk,2020-01,3,26,True,False,False,False,True,2022
+SS0712,2022-03,2022-02-01,2022-03-31,4,official,Ulang,2020-01,4,26,True,True,False,False,False,2022
+SS0801,2022-03,2022-02-01,2022-03-31,3,official,Gogrial East,2020-01,3,26,True,False,False,False,True,2022
+SS0802,2022-03,2022-02-01,2022-03-31,4,official,Gogrial West,2020-01,3,26,True,True,True,True,True,2022
+SS0803,2022-03,2022-02-01,2022-03-31,4,official,Tonj East,2020-01,3,26,True,True,True,True,True,2022
+SS0804,2022-03,2022-02-01,2022-03-31,4,official,Tonj North,2020-01,3,26,True,True,True,True,True,2022
+SS0805,2022-03,2022-02-01,2022-03-31,4,official,Tonj South,2020-01,3,26,True,True,True,True,True,2022
+SS0806,2022-03,2022-02-01,2022-03-31,4,official,Twic,2020-01,3,26,True,True,True,True,True,2022
+SS0901,2022-03,2022-02-01,2022-03-31,3,official,Jur River,2020-01,2,26,True,False,True,False,True,2022
+SS0902,2022-03,2022-02-01,2022-03-31,3,official,Raja,2020-01,3,26,True,False,False,False,True,2022
+SS0903,2022-03,2022-02-01,2022-03-31,3,official,Wau (Rural Only),2020-01,3,26,True,False,False,False,True,2022
+SS1001,2022-03,2022-02-01,2022-03-31,3,official,Ezo,2020-01,2,26,True,False,True,False,True,2022
+SS1002,2022-03,2022-02-01,2022-03-31,3,official,Ibba,2020-01,2,26,True,False,True,False,True,2022
+SS1003,2022-03,2022-02-01,2022-03-31,2,official,Maridi,2020-01,2,26,False,False,False,False,True,2022
+SS1004,2022-03,2022-02-01,2022-03-31,3,official,Mundri east,2020-01,3,26,True,False,False,False,True,2022
+SS1005,2022-03,2022-02-01,2022-03-31,3,official,Mundri west,2020-01,2,26,True,False,True,False,True,2022
+SS1006,2022-03,2022-02-01,2022-03-31,3,official,Mvolo,2020-01,2,26,True,False,True,False,True,2022
+SS1007,2022-03,2022-02-01,2022-03-31,4,official,Nagero,2020-01,3,26,True,True,True,True,True,2022
+SS1008,2022-03,2022-02-01,2022-03-31,2,official,Nzara,2020-01,2,26,False,False,False,False,True,2022
+SS1009,2022-03,2022-02-01,2022-03-31,4,official,Tambura,2020-01,2,26,True,True,True,True,True,2022
+SS1010,2022-03,2022-02-01,2022-03-31,3,official,Yambio,2020-01,3,26,True,False,False,False,True,2022
+SS0101,2022-10,2022-10-01,2022-11-30,3,official,Juba,2022-03,3,7,True,False,False,False,True,2022
+SS0102,2022-10,2022-10-01,2022-11-30,3,official,Kajo-keji,2022-03,3,7,True,False,False,False,True,2022
+SS0103,2022-10,2022-10-01,2022-11-30,3,official,Lainya,2022-03,3,7,True,False,False,False,True,2022
+SS0104,2022-10,2022-10-01,2022-11-30,3,official,Morobo,2022-03,3,7,True,False,False,False,True,2022
+SS0105,2022-10,2022-10-01,2022-11-30,3,official,Terekeka,2022-03,4,7,True,False,False,False,False,2022
+SS0106,2022-10,2022-10-01,2022-11-30,3,official,Yei county,2022-03,3,7,True,False,False,False,True,2022
+SS0201,2022-10,2022-10-01,2022-11-30,3,official,Budi,2022-03,3,7,True,False,False,False,True,2022
+SS0202,2022-10,2022-10-01,2022-11-30,3,official,Ikotos,2022-03,3,7,True,False,False,False,True,2022
+SS0203,2022-10,2022-10-01,2022-11-30,4,official,Kapoeta east,2022-03,4,7,True,True,False,False,False,2022
+SS0204,2022-10,2022-10-01,2022-11-30,3,official,Kapoeta north,2022-03,4,7,True,False,False,False,False,2022
+SS0205,2022-10,2022-10-01,2022-11-30,3,official,Kapoeta south,2022-03,3,7,True,False,False,False,True,2022
+SS0206,2022-10,2022-10-01,2022-11-30,3,official,Lafon,2022-03,3,7,True,False,False,False,True,2022
+SS0207,2022-10,2022-10-01,2022-11-30,3,official,Magwi,2022-03,3,7,True,False,False,False,True,2022
+SS0208,2022-10,2022-10-01,2022-11-30,3,official,Torit,2022-03,3,7,True,False,False,False,True,2022
+SS0301,2022-10,2022-10-01,2022-11-30,4,official,Akobo,2022-03,4,7,True,True,False,False,False,2022
+SS0302,2022-10,2022-10-01,2022-11-30,4,official,Ayod,2022-03,4,7,True,True,False,False,False,2022
+SS0303,2022-10,2022-10-01,2022-11-30,3,official,Bor south,2022-03,3,7,True,False,False,False,True,2022
+SS0304,2022-10,2022-10-01,2022-11-30,4,official,Canal/pigi,2022-03,4,7,True,True,False,False,False,2022
+SS0305,2022-10,2022-10-01,2022-11-30,3,official,Duk,2022-03,3,7,True,False,False,False,True,2022
+SS0306,2022-10,2022-10-01,2022-11-30,4,official,Fangak,2022-03,4,7,True,True,False,False,False,2022
+SS0307,2022-10,2022-10-01,2022-11-30,4,official,Nyirol,2022-03,4,7,True,True,False,False,False,2022
+SS0308,2022-10,2022-10-01,2022-11-30,4,official,Pibor,2022-03,4,7,True,True,False,False,False,2022
+SS0309,2022-10,2022-10-01,2022-11-30,3,official,Pochalla,2022-03,3,7,True,False,False,False,True,2022
+SS0310,2022-10,2022-10-01,2022-11-30,4,official,Twic east,2022-03,4,7,True,True,False,False,False,2022
+SS0311,2022-10,2022-10-01,2022-11-30,4,official,Uror,2022-03,4,7,True,True,False,False,False,2022
+SS0401,2022-10,2022-10-01,2022-11-30,3,official,Awerial,2022-03,3,7,True,False,False,False,True,2022
+SS0402,2022-10,2022-10-01,2022-11-30,3,official,Cueibet,2022-03,4,7,True,False,False,False,False,2022
+SS0403,2022-10,2022-10-01,2022-11-30,3,official,Rumbek centre,2022-03,3,7,True,False,False,False,True,2022
+SS0404,2022-10,2022-10-01,2022-11-30,3,official,Rumbek east,2022-03,3,7,True,False,False,False,True,2022
+SS0405,2022-10,2022-10-01,2022-11-30,3,official,Rumbek north,2022-03,4,7,True,False,False,False,False,2022
+SS0406,2022-10,2022-10-01,2022-11-30,3,official,Wulu,2022-03,3,7,True,False,False,False,True,2022
+SS0407,2022-10,2022-10-01,2022-11-30,3,official,Yirol east,2022-03,3,7,True,False,False,False,True,2022
+SS0408,2022-10,2022-10-01,2022-11-30,3,official,Yirol west,2022-03,3,7,True,False,False,False,True,2022
+SS0501,2022-10,2022-10-01,2022-11-30,4,official,Aweil centre,2022-03,3,7,True,True,True,True,True,2022
+SS0502,2022-10,2022-10-01,2022-11-30,4,official,Aweil east,2022-03,4,7,True,True,False,False,False,2022
+SS0503,2022-10,2022-10-01,2022-11-30,4,official,Aweil north,2022-03,3,7,True,True,True,True,True,2022
+SS0504,2022-10,2022-10-01,2022-11-30,4,official,Aweil south,2022-03,3,7,True,True,True,True,True,2022
+SS0505,2022-10,2022-10-01,2022-11-30,4,official,Aweil west,2022-03,3,7,True,True,True,True,True,2022
+SS0601,2022-10,2022-10-01,2022-11-30,3,official,Abiemnhom,2022-03,3,7,True,False,False,False,True,2022
+SS0602,2022-10,2022-10-01,2022-11-30,3,official,Guit,2022-03,3,7,True,False,False,False,True,2022
+SS0603,2022-10,2022-10-01,2022-11-30,4,official,Koch,2022-03,4,7,True,True,False,False,False,2022
+SS0604,2022-10,2022-10-01,2022-11-30,4,official,Leer,2022-03,4,7,True,True,False,False,False,2022
+SS0605,2022-10,2022-10-01,2022-11-30,4,official,Mayendit,2022-03,4,7,True,True,False,False,False,2022
+SS0606,2022-10,2022-10-01,2022-11-30,4,official,Mayom,2022-03,4,7,True,True,False,False,False,2022
+SS0607,2022-10,2022-10-01,2022-11-30,4,official,Panyijiar,2022-03,4,7,True,True,False,False,False,2022
+SS0608,2022-10,2022-10-01,2022-11-30,3,official,Pariang,2022-03,4,7,True,False,False,False,False,2022
+SS0609,2022-10,2022-10-01,2022-11-30,4,official,Rubkona,2022-03,4,7,True,True,False,False,False,2022
+SS0701,2022-10,2022-10-01,2022-11-30,4,official,Baliet,2022-03,4,7,True,True,False,False,False,2022
+SS0702,2022-10,2022-10-01,2022-11-30,4,official,Fashoda,2022-03,4,7,True,True,False,False,False,2022
+SS0703,2022-10,2022-10-01,2022-11-30,4,official,Longochuk,2022-03,4,7,True,True,False,False,False,2022
+SS0704,2022-10,2022-10-01,2022-11-30,4,official,Luakpiny/nasir,2022-03,4,7,True,True,False,False,False,2022
+SS0705,2022-10,2022-10-01,2022-11-30,3,official,Maban,2022-03,3,7,True,False,False,False,True,2022
+SS0706,2022-10,2022-10-01,2022-11-30,3,official,Maiwut,2022-03,4,7,True,False,False,False,False,2022
+SS0707,2022-10,2022-10-01,2022-11-30,4,official,Malakal,2022-03,4,7,True,True,False,False,False,2022
+SS0708,2022-10,2022-10-01,2022-11-30,4,official,Manyo,2022-03,3,7,True,True,True,True,True,2022
+SS0709,2022-10,2022-10-01,2022-11-30,3,official,Melut,2022-03,3,7,True,False,False,False,True,2022
+SS0711,2022-10,2022-10-01,2022-11-30,3,official,Renk,2022-03,3,7,True,False,False,False,True,2022
+SS0712,2022-10,2022-10-01,2022-11-30,4,official,Ulang,2022-03,4,7,True,True,False,False,False,2022
+SS0801,2022-10,2022-10-01,2022-11-30,4,official,Gogrial East,2022-03,3,7,True,True,True,True,True,2022
+SS0802,2022-10,2022-10-01,2022-11-30,4,official,Gogrial West,2022-03,4,7,True,True,False,False,False,2022
+SS0803,2022-10,2022-10-01,2022-11-30,4,official,Tonj East,2022-03,4,7,True,True,False,False,False,2022
+SS0804,2022-10,2022-10-01,2022-11-30,4,official,Tonj North,2022-03,4,7,True,True,False,False,False,2022
+SS0805,2022-10,2022-10-01,2022-11-30,4,official,Tonj South,2022-03,4,7,True,True,False,False,False,2022
+SS0806,2022-10,2022-10-01,2022-11-30,4,official,Twic,2022-03,4,7,True,True,False,False,False,2022
+SS0901,2022-10,2022-10-01,2022-11-30,3,official,Jur River,2022-03,3,7,True,False,False,False,True,2022
+SS0902,2022-10,2022-10-01,2022-11-30,3,official,Raja,2022-03,3,7,True,False,False,False,True,2022
+SS0903,2022-10,2022-10-01,2022-11-30,3,official,Wau (Rural Only),2022-03,3,7,True,False,False,False,True,2022
+SS1001,2022-10,2022-10-01,2022-11-30,3,official,Ezo,2022-03,3,7,True,False,False,False,True,2022
+SS1002,2022-10,2022-10-01,2022-11-30,3,official,Ibba,2022-03,3,7,True,False,False,False,True,2022
+SS1003,2022-10,2022-10-01,2022-11-30,3,official,Maridi,2022-03,2,7,True,False,True,False,True,2022
+SS1004,2022-10,2022-10-01,2022-11-30,3,official,Mundri east,2022-03,3,7,True,False,False,False,True,2022
+SS1005,2022-10,2022-10-01,2022-11-30,3,official,Mundri west,2022-03,3,7,True,False,False,False,True,2022
+SS1006,2022-10,2022-10-01,2022-11-30,3,official,Mvolo,2022-03,3,7,True,False,False,False,True,2022
+SS1007,2022-10,2022-10-01,2022-11-30,3,official,Nagero,2022-03,4,7,True,False,False,False,False,2022
+SS1008,2022-10,2022-10-01,2022-11-30,1,official,Nzara,2022-03,2,7,False,False,False,False,True,2022
+SS1009,2022-10,2022-10-01,2022-11-30,3,official,Tambura,2022-03,4,7,True,False,False,False,False,2022
+SS1010,2022-10,2022-10-01,2022-11-30,2,official,Yambio,2022-03,3,7,False,False,False,False,True,2022
+SS0001,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Abyei region,2022-10,,11,True,False,,False,,2023
+SS0101,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Juba,2022-10,3,11,True,False,False,False,True,2023
+SS0102,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Kajo-keji,2022-10,3,11,True,False,False,False,True,2023
+SS0103,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Lainya,2022-10,3,11,True,False,False,False,True,2023
+SS0104,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Morobo,2022-10,3,11,True,False,False,False,True,2023
+SS0105,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Terekeka,2022-10,3,11,True,False,False,False,True,2023
+SS0106,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Yei county,2022-10,3,11,True,False,False,False,True,2023
+SS0201,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Budi,2022-10,3,11,True,False,False,False,True,2023
+SS0202,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Ikotos,2022-10,3,11,True,False,False,False,True,2023
+SS0203,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Kapoeta east,2022-10,4,11,True,False,False,False,False,2023
+SS0204,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Kapoeta north,2022-10,3,11,True,False,False,False,True,2023
+SS0205,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Kapoeta south,2022-10,3,11,True,False,False,False,True,2023
+SS0206,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Lafon,2022-10,3,11,True,False,False,False,True,2023
+SS0207,2023-09,2023-09-01,2023-11-30,2,derived_20pct,Magwi,2022-10,3,11,False,False,False,False,True,2023
+SS0208,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Torit,2022-10,3,11,True,False,False,False,True,2023
+SS0301,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Akobo,2022-10,4,11,True,False,False,False,False,2023
+SS0302,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Ayod,2022-10,4,11,True,False,False,False,False,2023
+SS0303,2023-09,2023-09-01,2023-11-30,2,derived_20pct,Bor south,2022-10,3,11,False,False,False,False,True,2023
+SS0304,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Canal/pigi,2022-10,4,11,True,True,False,False,False,2023
+SS0305,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Duk,2022-10,3,11,True,True,True,True,True,2023
+SS0306,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Fangak,2022-10,4,11,True,True,False,False,False,2023
+SS0307,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Nyirol,2022-10,4,11,True,True,False,False,False,2023
+SS0308,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Pibor,2022-10,4,11,True,True,False,False,False,2023
+SS0309,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Pochalla,2022-10,3,11,True,False,False,False,True,2023
+SS0310,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Twic east,2022-10,4,11,True,False,False,False,False,2023
+SS0311,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Uror,2022-10,4,11,True,True,False,False,False,2023
+SS0401,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Awerial,2022-10,3,11,True,False,False,False,True,2023
+SS0402,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Cueibet,2022-10,3,11,True,False,False,False,True,2023
+SS0403,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Rumbek centre,2022-10,3,11,True,False,False,False,True,2023
+SS0404,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Rumbek east,2022-10,3,11,True,False,False,False,True,2023
+SS0405,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Rumbek north,2022-10,3,11,True,False,False,False,True,2023
+SS0406,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Wulu,2022-10,3,11,True,False,False,False,True,2023
+SS0407,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Yirol east,2022-10,3,11,True,False,False,False,True,2023
+SS0408,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Yirol west,2022-10,3,11,True,False,False,False,True,2023
+SS0501,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Aweil centre,2022-10,4,11,True,False,False,False,False,2023
+SS0502,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Aweil east,2022-10,4,11,True,True,False,False,False,2023
+SS0503,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Aweil north,2022-10,4,11,True,False,False,False,False,2023
+SS0504,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Aweil south,2022-10,4,11,True,True,False,False,False,2023
+SS0505,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Aweil west,2022-10,4,11,True,False,False,False,False,2023
+SS0601,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Abiemnhom,2022-10,3,11,True,False,False,False,True,2023
+SS0602,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Guit,2022-10,3,11,True,False,False,False,True,2023
+SS0603,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Koch,2022-10,4,11,True,False,False,False,False,2023
+SS0604,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Leer,2022-10,4,11,True,False,False,False,False,2023
+SS0605,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Mayendit,2022-10,4,11,True,False,False,False,False,2023
+SS0606,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Mayom,2022-10,4,11,True,False,False,False,False,2023
+SS0607,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Panyijiar,2022-10,4,11,True,False,False,False,False,2023
+SS0608,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Pariang,2022-10,3,11,True,False,False,False,True,2023
+SS0609,2023-09,2023-09-01,2023-11-30,4,derived_20pct,Rubkona,2022-10,4,11,True,True,False,False,False,2023
+SS0701,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Akoka + Baliet,2022-10,4,11,True,False,False,False,False,2023
+SS0702,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Fashoda,2022-10,4,11,True,False,False,False,False,2023
+SS0703,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Longochuk,2022-10,4,11,True,False,False,False,False,2023
+SS0704,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Luakpiny/nasir,2022-10,4,11,True,False,False,False,False,2023
+SS0705,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Maban,2022-10,3,11,True,False,False,False,True,2023
+SS0706,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Maiwut,2022-10,3,11,True,False,False,False,True,2023
+SS0707,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Malakal,2022-10,4,11,True,False,False,False,False,2023
+SS0708,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Manyo,2022-10,4,11,True,False,False,False,False,2023
+SS0709,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Melut,2022-10,3,11,True,False,False,False,True,2023
+SS0710,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Panyikang,2022-10,,11,True,False,,False,,2023
+SS0711,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Renk,2022-10,3,11,True,False,False,False,True,2023
+SS0712,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Ulang,2022-10,4,11,True,False,False,False,False,2023
+SS0801,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Gogrial East,2022-10,4,11,True,False,False,False,False,2023
+SS0802,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Gogrial West,2022-10,4,11,True,False,False,False,False,2023
+SS0803,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Tonj East,2022-10,4,11,True,False,False,False,False,2023
+SS0804,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Tonj North,2022-10,4,11,True,False,False,False,False,2023
+SS0805,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Tonj South,2022-10,4,11,True,False,False,False,False,2023
+SS0806,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Twic,2022-10,4,11,True,False,False,False,False,2023
+SS0901,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Jur River,2022-10,3,11,True,False,False,False,True,2023
+SS0902,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Raja,2022-10,3,11,True,False,False,False,True,2023
+SS0903,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Wau (Rural Only),2022-10,3,11,True,False,False,False,True,2023
+SS1001,2023-09,2023-09-01,2023-11-30,2,derived_20pct,Ezo,2022-10,3,11,False,False,False,False,True,2023
+SS1002,2023-09,2023-09-01,2023-11-30,2,derived_20pct,Ibba,2022-10,3,11,False,False,False,False,True,2023
+SS1003,2023-09,2023-09-01,2023-11-30,2,derived_20pct,Maridi,2022-10,3,11,False,False,False,False,True,2023
+SS1004,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Mundri east,2022-10,3,11,True,False,False,False,True,2023
+SS1005,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Mundri west,2022-10,3,11,True,False,False,False,True,2023
+SS1006,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Mvolo,2022-10,3,11,True,False,False,False,True,2023
+SS1007,2023-09,2023-09-01,2023-11-30,3,derived_20pct,Nagero,2022-10,3,11,True,False,False,False,True,2023
+SS1008,2023-09,2023-09-01,2023-11-30,2,derived_20pct,Nzara,2022-10,1,11,False,False,True,False,True,2023
+SS1009,2023-09,2023-09-01,2023-11-30,2,derived_20pct,Tambura,2022-10,3,11,False,False,False,False,True,2023
+SS1010,2023-09,2023-09-01,2023-11-30,2,derived_20pct,Yambio,2022-10,2,11,False,False,False,False,True,2023
+SS0101,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Juba,2023-09,3,12,True,False,False,False,True,2024
+SS0102,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Kajo-keji,2023-09,3,12,True,False,False,False,True,2024
+SS0103,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Lainya,2023-09,3,12,True,False,False,False,True,2024
+SS0104,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Morobo,2023-09,3,12,True,False,False,False,True,2024
+SS0105,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Terekeka,2023-09,3,12,True,False,False,False,True,2024
+SS0106,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Yei county,2023-09,3,12,True,False,False,False,True,2024
+SS0201,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Budi,2023-09,3,12,True,False,False,False,True,2024
+SS0202,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Ikotos,2023-09,3,12,True,False,False,False,True,2024
+SS0203,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Kapoeta east,2023-09,3,12,True,False,False,False,True,2024
+SS0204,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Kapoeta north,2023-09,3,12,True,False,False,False,True,2024
+SS0205,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Kapoeta south,2023-09,3,12,True,False,False,False,True,2024
+SS0206,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Lafon,2023-09,3,12,True,False,False,False,True,2024
+SS0207,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Magwi,2023-09,2,12,True,False,True,False,True,2024
+SS0208,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Torit,2023-09,3,12,True,False,False,False,True,2024
+SS0301,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Akobo,2023-09,3,12,True,False,False,False,True,2024
+SS0302,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Ayod,2023-09,3,12,True,False,False,False,True,2024
+SS0303,2024-09,2024-09-01,2024-11-30,2,derived_20pct,Bor south,2023-09,2,12,False,False,False,False,True,2024
+SS0304,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Canal/pigi,2023-09,4,12,True,False,False,False,False,2024
+SS0305,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Duk,2023-09,4,12,True,False,False,False,False,2024
+SS0306,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Fangak,2023-09,4,12,True,True,False,False,False,2024
+SS0307,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Nyirol,2023-09,4,12,True,True,False,False,False,2024
+SS0308,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Pibor,2023-09,4,12,True,True,False,False,False,2024
+SS0309,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Pochalla,2023-09,3,12,True,False,False,False,True,2024
+SS0310,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Twic east,2023-09,3,12,True,False,False,False,True,2024
+SS0311,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Uror,2023-09,4,12,True,True,False,False,False,2024
+SS0401,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Awerial,2023-09,3,12,True,False,False,False,True,2024
+SS0402,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Cueibet,2023-09,3,12,True,False,False,False,True,2024
+SS0403,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Rumbek centre,2023-09,3,12,True,False,False,False,True,2024
+SS0404,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Rumbek east,2023-09,3,12,True,False,False,False,True,2024
+SS0405,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Rumbek north,2023-09,3,12,True,False,False,False,True,2024
+SS0406,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Wulu,2023-09,3,12,True,False,False,False,True,2024
+SS0407,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Yirol east,2023-09,3,12,True,False,False,False,True,2024
+SS0408,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Yirol west,2023-09,3,12,True,False,False,False,True,2024
+SS0501,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Aweil centre,2023-09,3,12,True,False,False,False,True,2024
+SS0502,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Aweil east,2023-09,4,12,True,False,False,False,False,2024
+SS0503,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Aweil north,2023-09,3,12,True,True,True,True,True,2024
+SS0504,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Aweil south,2023-09,4,12,True,True,False,False,False,2024
+SS0505,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Aweil west,2023-09,3,12,True,False,False,False,True,2024
+SS0601,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Abiemnhom,2023-09,3,12,True,False,False,False,True,2024
+SS0602,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Guit,2023-09,3,12,True,False,False,False,True,2024
+SS0603,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Koch,2023-09,3,12,True,False,False,False,True,2024
+SS0604,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Leer,2023-09,3,12,True,False,False,False,True,2024
+SS0605,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Mayendit,2023-09,3,12,True,False,False,False,True,2024
+SS0606,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Mayom,2023-09,3,12,True,False,False,False,True,2024
+SS0607,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Panyijiar,2023-09,3,12,True,False,False,False,True,2024
+SS0608,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Pariang,2023-09,3,12,True,False,False,False,True,2024
+SS0609,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Rubkona,2023-09,4,12,True,True,False,False,False,2024
+SS0701,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Akoka + Baliet,2023-09,3,12,True,False,False,False,True,2024
+SS0702,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Fashoda,2023-09,3,12,True,False,False,False,True,2024
+SS0703,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Longochuk,2023-09,3,12,True,False,False,False,True,2024
+SS0704,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Luakpiny/nasir,2023-09,3,12,True,True,True,True,True,2024
+SS0705,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Maban,2023-09,3,12,True,False,False,False,True,2024
+SS0706,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Maiwut,2023-09,3,12,True,False,False,False,True,2024
+SS0707,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Malakal,2023-09,3,12,True,True,True,True,True,2024
+SS0708,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Manyo,2023-09,3,12,True,False,False,False,True,2024
+SS0709,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Melut,2023-09,3,12,True,False,False,False,True,2024
+SS0710,2024-09,2024-09-01,2024-11-30,4,derived_20pct,Panyikang,2023-09,3,12,True,True,True,True,True,2024
+SS0711,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Renk,2023-09,3,12,True,False,False,False,True,2024
+SS0712,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Ulang,2023-09,3,12,True,False,False,False,True,2024
+SS0801,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Gogrial East,2023-09,3,12,True,False,False,False,True,2024
+SS0802,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Gogrial West,2023-09,3,12,True,False,False,False,True,2024
+SS0803,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Tonj East,2023-09,3,12,True,False,False,False,True,2024
+SS0804,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Tonj North,2023-09,3,12,True,False,False,False,True,2024
+SS0805,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Tonj South,2023-09,3,12,True,False,False,False,True,2024
+SS0806,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Twic,2023-09,3,12,True,False,False,False,True,2024
+SS0901,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Jur River,2023-09,3,12,True,False,False,False,True,2024
+SS0902,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Raja,2023-09,3,12,True,False,False,False,True,2024
+SS0903,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Wau (Rural Only),2023-09,3,12,True,False,False,False,True,2024
+SS1001,2024-09,2024-09-01,2024-11-30,2,derived_20pct,Ezo,2023-09,2,12,False,False,False,False,True,2024
+SS1002,2024-09,2024-09-01,2024-11-30,2,derived_20pct,Ibba,2023-09,2,12,False,False,False,False,True,2024
+SS1003,2024-09,2024-09-01,2024-11-30,2,derived_20pct,Maridi,2023-09,2,12,False,False,False,False,True,2024
+SS1004,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Mundri east,2023-09,3,12,True,False,False,False,True,2024
+SS1005,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Mundri west,2023-09,3,12,True,False,False,False,True,2024
+SS1006,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Mvolo,2023-09,3,12,True,False,False,False,True,2024
+SS1007,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Nagero,2023-09,3,12,True,False,False,False,True,2024
+SS1008,2024-09,2024-09-01,2024-11-30,2,derived_20pct,Nzara,2023-09,2,12,False,False,False,False,True,2024
+SS1009,2024-09,2024-09-01,2024-11-30,3,derived_20pct,Tambura,2023-09,2,12,True,False,True,False,True,2024
+SS1010,2024-09,2024-09-01,2024-11-30,2,derived_20pct,Yambio,2023-09,2,12,False,False,False,False,True,2024
+SS0101,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Juba,2024-09,3,12,True,False,False,False,True,2025
+SS0102,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Kajo-keji,2024-09,3,12,True,False,False,False,True,2025
+SS0103,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Lainya,2024-09,3,12,True,False,False,False,True,2025
+SS0104,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Morobo,2024-09,3,12,True,False,False,False,True,2025
+SS0105,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Terekeka,2024-09,3,12,True,False,False,False,True,2025
+SS0106,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Yei county,2024-09,3,12,True,False,False,False,True,2025
+SS0201,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Budi,2024-09,3,12,True,False,False,False,True,2025
+SS0202,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Ikotos,2024-09,3,12,False,False,False,False,True,2025
+SS0203,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Kapoeta east,2024-09,3,12,True,False,False,False,True,2025
+SS0204,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Kapoeta north,2024-09,3,12,True,False,False,False,True,2025
+SS0205,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Kapoeta south,2024-09,3,12,True,False,False,False,True,2025
+SS0206,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Lafon,2024-09,3,12,True,False,False,False,True,2025
+SS0207,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Magwi,2024-09,3,12,False,False,False,False,True,2025
+SS0208,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Torit,2024-09,3,12,True,False,False,False,True,2025
+SS0301,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Akobo,2024-09,3,12,True,False,False,False,True,2025
+SS0302,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Ayod,2024-09,3,12,True,False,False,False,True,2025
+SS0303,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Bor south,2024-09,2,12,False,False,False,False,True,2025
+SS0304,2025-09,2025-09-01,2025-11-30,4,derived_20pct,Canal/pigi,2024-09,3,12,True,True,True,True,True,2025
+SS0305,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Duk,2024-09,3,12,True,False,False,False,True,2025
+SS0306,2025-09,2025-09-01,2025-11-30,4,derived_20pct,Fangak,2024-09,4,12,True,True,False,False,False,2025
+SS0307,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Nyirol,2024-09,4,12,True,False,False,False,False,2025
+SS0308,2025-09,2025-09-01,2025-11-30,4,derived_20pct,Pibor,2024-09,4,12,True,True,False,False,False,2025
+SS0309,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Pochalla,2024-09,3,12,True,False,False,False,True,2025
+SS0310,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Twic east,2024-09,3,12,True,False,False,False,True,2025
+SS0311,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Uror,2024-09,4,12,True,False,False,False,False,2025
+SS0401,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Awerial,2024-09,3,12,True,False,False,False,True,2025
+SS0402,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Cueibet,2024-09,3,12,False,False,False,False,True,2025
+SS0403,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Rumbek centre,2024-09,3,12,True,False,False,False,True,2025
+SS0404,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Rumbek east,2024-09,3,12,True,False,False,False,True,2025
+SS0405,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Rumbek north,2024-09,3,12,True,False,False,False,True,2025
+SS0406,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Wulu,2024-09,3,12,False,False,False,False,True,2025
+SS0407,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Yirol east,2024-09,3,12,True,False,False,False,True,2025
+SS0408,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Yirol west,2024-09,3,12,True,False,False,False,True,2025
+SS0501,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Aweil centre,2024-09,3,12,True,False,False,False,True,2025
+SS0502,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Aweil east,2024-09,3,12,True,False,False,False,True,2025
+SS0503,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Aweil north,2024-09,4,12,True,False,False,False,False,2025
+SS0504,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Aweil south,2024-09,4,12,True,False,False,False,False,2025
+SS0505,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Aweil west,2024-09,3,12,True,False,False,False,True,2025
+SS0601,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Abiemnhom,2024-09,3,12,True,False,False,False,True,2025
+SS0602,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Guit,2024-09,3,12,True,False,False,False,True,2025
+SS0603,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Koch,2024-09,3,12,True,False,False,False,True,2025
+SS0604,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Leer,2024-09,3,12,True,False,False,False,True,2025
+SS0605,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Mayendit,2024-09,3,12,True,False,False,False,True,2025
+SS0606,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Mayom,2024-09,3,12,True,False,False,False,True,2025
+SS0607,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Panyijiar,2024-09,3,12,True,False,False,False,True,2025
+SS0608,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Pariang,2024-09,3,12,True,False,False,False,True,2025
+SS0609,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Rubkona,2024-09,4,12,True,False,False,False,False,2025
+SS0701,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Akoka + Baliet,2024-09,3,12,True,False,False,False,True,2025
+SS0702,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Fashoda,2024-09,3,12,True,False,False,False,True,2025
+SS0703,2025-09,2025-09-01,2025-11-30,4,derived_20pct,Longochuk,2024-09,3,12,True,True,True,True,True,2025
+SS0704,2025-09,2025-09-01,2025-11-30,4,derived_20pct,Luakpiny/nasir,2024-09,4,12,True,True,False,False,False,2025
+SS0705,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Maban,2024-09,3,12,True,False,False,False,True,2025
+SS0706,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Maiwut,2024-09,3,12,True,False,False,False,True,2025
+SS0707,2025-09,2025-09-01,2025-11-30,4,derived_20pct,Malakal,2024-09,4,12,True,True,False,False,False,2025
+SS0708,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Manyo,2024-09,3,12,True,False,False,False,True,2025
+SS0709,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Melut,2024-09,3,12,True,False,False,False,True,2025
+SS0710,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Panyikang,2024-09,4,12,True,False,False,False,False,2025
+SS0711,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Renk,2024-09,3,12,True,False,False,False,True,2025
+SS0712,2025-09,2025-09-01,2025-11-30,4,derived_20pct,Ulang,2024-09,3,12,True,True,True,True,True,2025
+SS0801,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Gogrial East,2024-09,3,12,True,False,False,False,True,2025
+SS0802,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Gogrial West,2024-09,3,12,True,False,False,False,True,2025
+SS0803,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Tonj East,2024-09,3,12,True,False,False,False,True,2025
+SS0804,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Tonj North,2024-09,3,12,True,False,False,False,True,2025
+SS0805,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Tonj South,2024-09,3,12,True,False,False,False,True,2025
+SS0806,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Twic,2024-09,3,12,True,False,False,False,True,2025
+SS0901,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Jur River,2024-09,3,12,False,False,False,False,True,2025
+SS0902,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Raja,2024-09,3,12,True,False,False,False,True,2025
+SS0903,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Wau (Rural Only),2024-09,3,12,False,False,False,False,True,2025
+SS1001,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Ezo,2024-09,2,12,False,False,False,False,True,2025
+SS1002,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Ibba,2024-09,2,12,False,False,False,False,True,2025
+SS1003,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Maridi,2024-09,2,12,False,False,False,False,True,2025
+SS1004,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Mundri east,2024-09,3,12,True,False,False,False,True,2025
+SS1005,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Mundri west,2024-09,3,12,False,False,False,False,True,2025
+SS1006,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Mvolo,2024-09,3,12,True,False,False,False,True,2025
+SS1007,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Nagero,2024-09,3,12,True,False,False,False,True,2025
+SS1008,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Nzara,2024-09,2,12,False,False,False,False,True,2025
+SS1009,2025-09,2025-09-01,2025-11-30,3,derived_20pct,Tambura,2024-09,3,12,True,False,False,False,True,2025
+SS1010,2025-09,2025-09-01,2025-11-30,2,derived_20pct,Yambio,2024-09,2,12,False,False,False,False,True,2025

@@ -1,0 +1,82 @@
+# Open data sources. Each script in scripts/ downloads one source into data/raw/<source>/.
+# HDX files are found by dataset and resource name, because HDX gives files new IDs when a
+# dataset is republished. Every file's SHA-256 is pinned in data/manifest.csv on its first
+# download; later downloads stop if the file has changed (see data/README.md).
+
+sources:
+  ipc:
+    # IPC acute food insecurity, South Sudan. National IPC Technical Working Group, via HDX. CC0.
+    files:
+      - file: ipc/ipc_ssd_area_long.csv
+        hdx_dataset: south-sudan-acute-food-insecurity-country-data
+        hdx_resource: ipc_ssd_area_long.csv
+      - file: ipc/ipc_ssd.geojson
+        hdx_dataset: south-sudan-acute-food-insecurity-country-data
+        hdx_resource: ipc_ssd.geojson
+      - file: ipc/ipc_all_countries_2017_2023.xlsx
+        hdx_dataset: ipc-country-data
+        hdx_resource: All Countries-2017-2023.xlsx
+      # The same IPC figures as ipc_ssd_area_long.csv, with HDX's match of each area to a COD-AB
+      # county code (admin2_code).
+      - file: ipc/hdx_hapi_food_security_ssd.csv
+        hdx_dataset: hdx-hapi-ssd
+        hdx_resource: "Food Security, Nutrition & Poverty: Food Security for South Sudan"
+
+  fewsnet:
+    # FEWS NET acute food insecurity classifications and population estimates, South Sudan,
+    # from the FEWS NET Data Warehouse API (no key). Attribution required; see data/README.md.
+    files:
+      - file: fewsnet/fewsnet_ipcphase_ss.csv
+        url: https://fdw.fews.net/api/ipcphase/?country=SS&format=csv
+      - file: fewsnet/fewsnet_ipcpopulationsize_ss_cs.csv
+        url: https://fdw.fews.net/api/ipcpopulationsize/?preference=best&country=SS&scenario=CS&format=csv
+
+  wfp_prices:
+    # WFP market prices, South Sudan, via HDX. CC BY-IGO.
+    files:
+      - file: wfp_prices/wfp_food_prices_ssd.csv
+        hdx_dataset: wfp-food-prices-for-south-sudan
+        hdx_resource: South Sudan - Food Prices
+      - file: wfp_prices/wfp_markets_ssd.csv
+        hdx_dataset: wfp-food-prices-for-south-sudan
+        hdx_resource: South Sudan - Markets
+
+  ucdp:
+    # UCDP Georeferenced Event Dataset, global, version 26.1 (1989-2025), and the monthly
+    # Candidate Events releases for 2026. CC BY 4.0, citing Sundberg and Melander (2013) and
+    # Davies et al. (2026) for GED, Hegre et al. (2020) for Candidate.
+    files:
+      - file: ucdp/ged261-csv.zip
+        url: https://ucdp.uu.se/downloads/ged/ged261-csv.zip
+      - file: ucdp/GEDEvent_v26_01_26_09.csv
+        url: https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_01_26_09.csv
+      - file: ucdp/GEDEvent_v26_0_10.csv
+        url: https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv
+
+  population:
+    # Subnational population statistics (COD-PS), South Sudan NBS and UNFPA, via HDX. CC BY-IGO.
+    files:
+      - file: population/ssd_2024_population_estimates_data.xlsx
+        hdx_dataset: cod-ps-ssd
+        hdx_resource: SSD_2024_population_estimates_data.xlsx
+      - file: population/ssd_admpop_adm2_2022_v2.csv
+        hdx_dataset: cod-ps-ssd
+        hdx_resource: ssd_admpop_adm2_2022_v2.csv
+
+  flood_monitor:
+    # County-by-month tables from south-sudan-flood-drought-monitor v1.0 (commit fe32d5f): CHIRPS
+    # rainfall 1991-2025, MODIS NDVI 2001-2025, Sentinel-1/2 open water 2019-2025, and the
+    # simplified COD-AB county boundaries. Read from GitHub, so no Earth Engine is needed.
+    # Released under ODbL 1.0 (see data/README.md).
+    base_url: https://raw.githubusercontent.com/JackPhilpott/south-sudan-flood-drought-monitor/fe32d5fbd28a5c5dec35b37c4472290fc9a716b7
+    files:
+      - file: flood_monitor/county_monthly.csv
+        path: outputs/county_monthly.csv
+      - file: flood_monitor/rainfall.csv
+        path: outputs/raw/rainfall.csv
+      - file: flood_monitor/ndvi.csv
+        path: outputs/raw/ndvi.csv
+      - file: flood_monitor/flood.csv
+        path: outputs/raw/flood.csv
+      - file: flood_monitor/ssd_admin2_simplified.geojson
+        path: data/ssd_admin2_simplified.geojson

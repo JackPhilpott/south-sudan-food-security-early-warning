@@ -1,0 +1,29 @@
+# Environments and secrets
+.venv/
+.env
+.env.*
+*.json.key
+*service-account*.json
+*credentials*.json
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Local Claude Code settings
+.claude/settings.local.json
+# Raw downloads (the scripts in scripts/ fetch them again; data/manifest.csv pins their SHA-256)
+data/raw/
+# Intermediate tables (rebuilt by scripts/build_targets.py)
+data/interim/
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+# Notes for other local sessions (not part of the repo)
+handoff/
+_handoff/
