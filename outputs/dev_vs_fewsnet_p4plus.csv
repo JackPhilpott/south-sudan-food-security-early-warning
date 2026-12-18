@@ -42,3 +42,9 @@ gb_history,recall,0.574138,0.475873,0.683491,2000
 gb_history,precision,0.535370,0.453073,0.628320,2000
 gb_history,recall_minus_ml2,0.008621,-0.050007,0.082513,2000
 gb_history,recall_at_fixed_rate,0.410345,0.322976,0.484142,2000
+lr_history_nmme,average_precision,0.608582,0.521143,0.703023,2000
+lr_history_nmme,ap_minus_ml2,0.161837,0.096735,0.242159,2000
+lr_history_nmme,recall,0.586207,0.493079,0.686876,2000
+lr_history_nmme,precision,0.546624,0.471518,0.630724,2000
+lr_history_nmme,recall_minus_ml2,0.020690,-0.017737,0.075234,2000
+lr_history_nmme,recall_at_fixed_rate,0.410345,0.334365,0.495577,2000

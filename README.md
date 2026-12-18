@@ -37,8 +37,10 @@ Drawn by `scripts/run_development.py`.*
 5. **Score the development rounds** (`scripts/run_development.py`). Each round is scored by models
    trained only on the label rounds before it (expanding window). The models are two baselines,
    two logistic regressions and two small gradient-boosting models with the same inputs, whose
-   settings were fixed before their first run. There is also a leave-one-state-out check, and FEWS
-   NET's projection is the benchmark, at the same alert rate and on PR-AUC. The script writes the
+   settings were fixed before their first run. A third logistic regression adds NOAA's May
+   seasonal rainfall forecast, with a rule for keeping it fixed before its first run. There is
+   also a leave-one-state-out check, and FEWS NET's projection is the benchmark: at the same alert
+   rate, with the same budget in every round, and on PR-AUC. The script writes the
    tables in `outputs/`, the figures and [docs/development_results.md](docs/development_results.md).
 
 The target is a county in phase 1-3 at one FEWS NET round that is in phase 4+ at the next, four
@@ -69,6 +71,18 @@ of a model with no skill). Intervals are 90% bootstrap intervals over rounds.
   FEWS NET (-17.3 to -2.9). In the first, smallest training windows its forecasts stayed close to
   the low base rate, so it raised no flags in three of the first four rounds. It did catch 20.5% of
   October's entries.
+- **A seasonal rainfall forecast did not help: a negative result.** NOAA's May forecast of
+  June-September rainfall was added to the best model as one input, with a rule fixed before the
+  run: keep it only if PR-AUC does not fall and more of October's entries are caught. PR-AUC barely
+  moved (0.260), but October recall fell from 6.8% to 4.5% (2 of 44 entries), so the input is not
+  used. The model learned that a wetter forecast went with fewer entries; the May 2020 forecast was
+  wet, and October 2020 brought 13 entries among 48 at-risk counties.
+- **With the same budget in every round** (a secondary comparison, added after seeing the
+  gradient-boosting results), every forecast flags the top 19.4% of each round's at-risk counties,
+  FEWS NET's ranked by its projected phase. FEWS NET then catches 31.4% of the entries and the best model
+  32.3% (+0.9 points, -3.5 to +6.5); gradient boosting comes within 2.3 points (-7.5 to +2.5). This
+  takes away FEWS NET's own choice of how many counties to flag in each round, so it compares only
+  the ranking within rounds.
 
 All results, with checks by state, season, calibration and publication timing, are in
 [docs/development_results.md](docs/development_results.md).
@@ -88,7 +102,7 @@ Design documents:
 python -m venv .venv
 source .venv/Scripts/activate                        # Git Bash on Windows; .venv/bin/activate elsewhere
 pip install -r requirements.txt
-python scripts/download_all.py                       # 16 files, 68 MB, into data/raw/
+python scripts/download_all.py                       # 27 files, 91 MB, into data/raw/
 python scripts/build_targets.py                      # target panels and docs/base_rates.md
 python scripts/check_publication_dates.py            # outputs/fewsnet_publication_lags.csv
 python scripts/build_features.py                     # data/interim/features.csv
@@ -96,7 +110,7 @@ python scripts/run_development.py                    # development scores, figur
 pytest
 ```
 
-The four build steps after the download take about three and a half minutes on a laptop (212 s in the
+The four build steps after the download take about two and a half minutes on a laptop (149 s in the
 last full run).
 `docker build -t ssd-early-warning .` builds an image that runs the tests.
 
@@ -111,9 +125,10 @@ last full run).
 | [UCDP GED 26.1](https://ucdp.uu.se/downloads/) | conflict features | CC BY 4.0. Davies, Pettersson and Öberg (2026); Sundberg and Melander (2013); Hegre et al. (2020) |
 | [COD-PS South Sudan](https://data.humdata.org/dataset/cod-ps-ssd) (NBS and UNFPA, via HDX) | population | CC BY-IGO |
 | County tables of [south-sudan-flood-drought-monitor](https://github.com/JackPhilpott/south-sudan-flood-drought-monitor) v1.0 (CHIRPS, MODIS, Sentinel-1/2; COD-AB boundaries) | rainfall, vegetation and flood features; county codes and neighbours | ODbL 1.0 (boundaries CC BY-IGO) |
+| [NOAA CPC North American Multi-Model Ensemble (NMME)](https://www.cpc.ncep.noaa.gov/products/NMME/), the forecasts made in May as issued, 2016-2024 | the seasonal forecast experiment (not kept) | US public domain. Kirtman et al. (2014); the NMME project and data dissemination are supported by NOAA, NSF, NASA and DOE |
 
-Not used: ACLED (its terms are not an open licence) and IOM DTM (its HDX terms forbid derivative
-works). See the [data inventory](docs/data_inventory.md).
+Not used: ACLED (its terms are not an open licence), IOM DTM (its HDX terms forbid derivative
+works) and Copernicus C3S seasonal forecasts (they need an account). See the [data inventory](docs/data_inventory.md).
 
 **Limitations.**
 

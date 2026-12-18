@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from ssd_ews.download import download_source  # noqa: E402
 
-SOURCES = ["ipc", "fewsnet", "wfp_prices", "ucdp", "population", "flood_monitor"]
+SOURCES = ["ipc", "fewsnet", "wfp_prices", "ucdp", "population", "flood_monitor", "nmme"]
 
 if __name__ == "__main__":
     failed = []

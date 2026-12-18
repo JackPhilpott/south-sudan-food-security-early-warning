@@ -32,6 +32,11 @@ gb_history,recall,0.275510,0.132339,0.382052,2000,late Outlooks excluded
 gb_history,precision,0.254717,0.102031,0.400000,2000,late Outlooks excluded
 gb_history,brier,0.149251,0.117625,0.178358,2000,late Outlooks excluded
 gb_history,brier_skill,0.029026,-0.042399,0.082140,2000,late Outlooks excluded
+lr_history_nmme,average_precision,0.275334,0.180303,0.406964,2000,late Outlooks excluded
+lr_history_nmme,recall,0.346939,0.229461,0.424060,2000,late Outlooks excluded
+lr_history_nmme,precision,0.320755,0.181775,0.429825,2000,late Outlooks excluded
+lr_history_nmme,brier,0.146750,0.116708,0.176694,2000,late Outlooks excluded
+lr_history_nmme,brier_skill,0.045294,-0.071515,0.116002,2000,late Outlooks excluded
 ,rows,546.000000,508.000000,585.050000,2000,"late Outlooks excluded, vs FEWS NET"
 ,events,98.000000,69.000000,125.000000,2000,"late Outlooks excluded, vs FEWS NET"
 ml2,alerts,104.000000,71.000000,138.000000,2000,"late Outlooks excluded, vs FEWS NET"
@@ -69,6 +74,12 @@ gb_history,recall,0.265306,0.138453,0.383205,2000,"late Outlooks excluded, vs FE
 gb_history,precision,0.250000,0.111111,0.405674,2000,"late Outlooks excluded, vs FEWS NET"
 gb_history,recall_minus_ml2,-0.112245,-0.207819,-0.024361,2000,"late Outlooks excluded, vs FEWS NET"
 gb_history,recall_at_fixed_rate,0.275510,0.132339,0.382052,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history_nmme,average_precision,0.275334,0.180303,0.406964,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history_nmme,ap_minus_ml2,0.008372,-0.036979,0.097163,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history_nmme,recall,0.336735,0.215873,0.423429,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history_nmme,precision,0.317308,0.176397,0.438020,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history_nmme,recall_minus_ml2,-0.040816,-0.128454,0.047116,2000,"late Outlooks excluded, vs FEWS NET"
+lr_history_nmme,recall_at_fixed_rate,0.346939,0.229461,0.424060,2000,"late Outlooks excluded, vs FEWS NET"
 ,rows,319.000000,283.000000,351.000000,2000,only Outlooks known to be on time
 ,events,73.000000,65.000000,83.000000,2000,only Outlooks known to be on time
 ,event_rate,0.228840,0.195335,0.268852,2000,only Outlooks known to be on time
@@ -102,6 +113,11 @@ gb_history,recall,0.328767,0.250000,0.355556,2000,only Outlooks known to be on t
 gb_history,precision,0.387097,0.272727,0.451613,2000,only Outlooks known to be on time
 gb_history,brier,0.183052,0.161465,0.209734,2000,only Outlooks known to be on time
 gb_history,brier_skill,0.048594,0.017228,0.096226,2000,only Outlooks known to be on time
+lr_history_nmme,average_precision,0.358157,0.289223,0.463179,2000,only Outlooks known to be on time
+lr_history_nmme,recall,0.342466,0.242424,0.434783,2000,only Outlooks known to be on time
+lr_history_nmme,precision,0.403226,0.285714,0.507705,2000,only Outlooks known to be on time
+lr_history_nmme,brier,0.175597,0.149934,0.208978,2000,only Outlooks known to be on time
+lr_history_nmme,brier_skill,0.087341,0.025957,0.151498,2000,only Outlooks known to be on time
 ,rows,319.000000,283.000000,351.000000,2000,"only Outlooks known to be on time, vs FEWS NET"
 ,events,73.000000,65.000000,83.000000,2000,"only Outlooks known to be on time, vs FEWS NET"
 ml2,alerts,55.000000,35.000000,78.000000,2000,"only Outlooks known to be on time, vs FEWS NET"
@@ -139,6 +155,12 @@ gb_history,recall,0.287671,0.109291,0.394737,2000,"only Outlooks known to be on 
 gb_history,precision,0.381818,0.214286,0.449275,2000,"only Outlooks known to be on time, vs FEWS NET"
 gb_history,recall_minus_ml2,-0.068493,-0.157895,0.000000,2000,"only Outlooks known to be on time, vs FEWS NET"
 gb_history,recall_at_fixed_rate,0.328767,0.250000,0.355556,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history_nmme,average_precision,0.358157,0.289223,0.463179,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history_nmme,ap_minus_ml2,0.018255,-0.055093,0.149852,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history_nmme,recall,0.301370,0.156250,0.454545,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history_nmme,precision,0.400000,0.299706,0.517272,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history_nmme,recall_minus_ml2,-0.054795,-0.121622,0.074627,2000,"only Outlooks known to be on time, vs FEWS NET"
+lr_history_nmme,recall_at_fixed_rate,0.342466,0.242424,0.434783,2000,"only Outlooks known to be on time, vs FEWS NET"
 ,rows,312.000000,287.000000,338.000000,2000,"flooding, label rounds 2021-02 to 2022-10"
 ,events,56.000000,30.000000,86.000000,2000,"flooding, label rounds 2021-02 to 2022-10"
 ,event_rate,0.179487,0.098653,0.278047,2000,"flooding, label rounds 2021-02 to 2022-10"

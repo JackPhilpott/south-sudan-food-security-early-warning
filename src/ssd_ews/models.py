@@ -30,6 +30,9 @@ CORE = [
 HISTORY = [*CORE, "assistance_t", "p4_rounds_last6", "neigh_p4_share_t"]
 # ... and, for the 2019+ sensitivity check only, the largest new flooding of the last six months
 FLOOD = [*CORE, "flood_new_pct_6m_max"]
+# History plus the May seasonal forecast's June-September rainfall anomaly, used at the June round
+# only; fixed before its first run, with a rule for keeping it (docs/decisions.md, B15)
+NMME = [*HISTORY, "nmme_rain_anom_jun_sep"]
 L2_ALPHA = 1.0  # scikit-learn's default L2 strength (C = 1); not tuned
 
 # Gradient boosting, fixed before its first run (docs/decisions.md, B13); not tuned.
@@ -131,6 +134,7 @@ def make(name: str):
         "lr_core": lambda: Logistic(CORE),
         "lr_history": lambda: Logistic(HISTORY),
         "lr_flood": lambda: Logistic(FLOOD),
+        "lr_history_nmme": lambda: Logistic(NMME),
         "gb_core": lambda: GradientBoosting(CORE),
         "gb_history": lambda: GradientBoosting(HISTORY),
     }

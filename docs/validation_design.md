@@ -1,7 +1,7 @@
 # Validation design
 
 **Status: decided on 18 December 2026.** The decisions and their reasons are in
-[decisions.md](decisions.md) (D1-D15 for scope, B1-B13 for the build). The first development
+[decisions.md](decisions.md) (D1-D16 for scope, B1-B15 for the build). The first development
 results are in [development_results.md](development_results.md). The test rounds have not been
 scored.
 
@@ -74,6 +74,7 @@ so uncertainty comes from resampling **rounds**, not rows: a percentile bootstra
 | PR-AUC against FEWS NET | the same rows, with FEWS NET's projected phase as its score | the difference in PR-AUC, with its interval (D9, B11) |
 | Brier score and Brier skill score | accuracy of the probabilities | skill against the training base rate by label month |
 | Reliability | do predicted probabilities match observed frequencies | 5 bins of equal size, with calibration intercept and slope |
+| Recall with the same budget in every round (secondary) | each forecast, FEWS NET's included, flags the top 19.4% of every round's counties | added after the gradient-boosting results, so secondary; the pooled comparison stays primary (B14) |
 
 Results are also broken down by label month (February, June, October), because entries are
 seasonal, and by round.
@@ -88,6 +89,7 @@ seasonal, and by round.
 | Logistic regression, core | L2-regularised, six inputs: current phase, label month, the latest main-season rainfall, the 3-month NDVI anomaly, conflict deaths over 6 months, the 3-month sorghum price change | the simple statistical model any more complex model must beat (B5) |
 | Logistic regression, core + FEWS NET history | the core plus the "!" assistance mark, rounds in phase 4+ among the last six, and the share of neighbouring counties in phase 4+ | what FEWS NET's own classification at round *t* adds |
 | Gradient boosting, core and core + FEWS NET history | scikit-learn's HistGradientBoostingClassifier on the same two input sets: trees of depth 2, 100 trees at learning rate 0.05, at least 40 rows in every leaf, L2 penalty 5; fixed before its first run, not tuned | whether the model form, rather than the information, limits the logistic regression (D14, B13) |
+| Logistic regression, core + FEWS NET history + seasonal forecast | the history model plus one input: NOAA NMME's May forecast of June-September rainfall (multi-model mean anomaly), averaged over each county, used at the June round only | whether a seasonal forecast closes the October gap; fixed before its first run with a rule for keeping it (D16, B15) |
 | FEWS NET's own projection (ML2) | the phase FEWS NET projected at round *t* for round *t+1* | the expert benchmark, never an input to the main model (D10). Since February 2016: alert rate 19.4%, recall 46.9%, precision 39.6% |
 
 A hybrid model that uses FEWS NET's projection (D10) and explanations of individual forecasts

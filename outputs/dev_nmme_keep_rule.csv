@@ -1,0 +1,4 @@
+test,lr_history,lr_history_nmme,passed
+"PR-AUC on the 12 development rounds, not lower",0.258944,0.259535,True
+"October recall at the pooled 19.4% cut, higher",0.068182,0.045455,False
+keep the input: both pass,,,False

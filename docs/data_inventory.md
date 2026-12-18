@@ -17,6 +17,8 @@ not from catalogue pages.
 | IOM DTM mobility tracking | IDPs and returnees by location (baseline rounds); IDP totals by county (DTM API) | Location, payam, county | Rounds (about 2 a year) | Baseline rounds 2018-2025; API figures 2014-2025 | HDX download; the DTM API needs a key | IOM terms on HDX: non-commercial use only, **no redistribution or derivative works** | **Not downloaded**: licence, see below |
 | Flood monitor tables (this portfolio) | County-month rainfall (CHIRPS), NDVI (MODIS), open water and new water (Sentinel-1/2), with anomalies and flags | County (79, COD-AB) | Month | Rainfall 1991-2025, NDVI 2001-2025, open water 2019-2025 | GitHub, fixed commit of v1.0 (`fe32d5f`); no Earth Engine | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the outputs; CHIRPS public domain, MODIS unrestricted | Downloaded |
 | CHIRPS and MODIS directly | Rainfall and vegetation rasters | Grid | Pentad, 16 days | Any | Direct download or Earth Engine | Public domain / unrestricted | Not needed: the flood monitor's tables cover 1991/2001-2025 |
+| NOAA NMME seasonal forecasts (CPC) | Multi-model mean forecast of monthly rainfall anomalies for the coming months | Grid, 1° | Month, issued about the 8th | May forecasts as issued, 2016-2024 (GRIB 2016-2019, NetCDF 2018-2024) | CPC's public HTTPS archive, no account | US public domain; cite Kirtman et al. (2014) | Downloaded (D16, B15) |
+| Copernicus C3S seasonal forecasts | Multi-system seasonal forecasts, monthly | Grid, 1° | Month, published about the 13th (since March 2023, the 6th to 10th) | May forecasts as issued from 2018; May 2017 only pre-operational, 2016 only as hindcast | Climate Data Store account, API token, terms accepted by hand | CC BY 4.0, plus a licence for non-European models | Not used: needs an account (D16) |
 | Population: COD-PS | County population estimates (NBS and UNFPA) for 2022 and 2025 | County | Year | 2022, 2025 | HDX direct download | [CC BY-IGO](https://data.humdata.org/dataset/cod-ps-ssd) | Downloaded |
 | Population: WorldPop R2025A | Gridded population, constrained, 100 m and 1 km | Grid | Year | 2015-2030 | Direct download | [CC BY 4.0](https://data.humdata.org/dataset/worldpop-population-counts-2015-2030-ssd) | Not downloaded yet (needs zonal statistics; see below) |
 | County boundaries: COD-AB | The 79 counties and their codes | County | - | 2023 edition | Via the flood monitor's simplified copy | [CC BY-IGO](https://data.humdata.org/dataset/cod-ab-ssd) | Downloaded |
@@ -132,6 +134,25 @@ refugee and returnee data (CC BY-IGO), both on HDX; neither is downloaded.
   use MERIT Hydro, so any published table derived from the flood extent must also be ODbL 1.0, with
   attribution. The rainfall and NDVI tables derive from CHIRPS (public domain) and MODIS
   (unrestricted).
+
+### NMME seasonal forecasts
+
+- **Files:** CPC's multi-model ensemble mean of monthly precipitation-rate anomalies (mm/s, 1° grid)
+  from the forecasts made in May, in its `NMME/realtime_anom/ENSMEAN/` folders. The GRIB files cover
+  June to December and the NetCDF files May to April. The 2016 and 2017 forecasts exist only as
+  GRIB edition 1; NetCDF starts in May 2018. Every file is dated 6-9 May of its own year, so these
+  are the forecasts as issued.
+- **Read without new libraries:** NetCDF (classic format) with scipy, and GRIB with a small decoder
+  in `src/ssd_ews/nmme.py` that reads only CPC's layout and stops on anything else.
+- **The two formats differ in level.** In 2018 and 2019, where both exist, the GRIB county values
+  average about 0.19 mm a day less than the NetCDF ones, though they correlate at 0.92 and 0.99
+  across counties (`outputs/check_nmme_grib_vs_netcdf.csv`). The 2016 and 2017 values, from GRIB,
+  may be low by about as much. They enter only as training rows.
+- **Anomaly base:** the files don't state it. CPC's current climatology files, created in 2021, are
+  1992-2019 means, so the base may change between the 2020 and 2021 forecasts. CPC also changed the
+  member models in 2019 and 2021.
+- **Licence:** US public domain (NOAA National Weather Service). CPC asks users to cite Kirtman et
+  al. (2014) and to acknowledge NOAA, NSF, NASA and DOE ([data/README.md](../data/README.md)).
 
 ### Population
 

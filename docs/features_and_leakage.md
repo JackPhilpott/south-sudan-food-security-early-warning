@@ -49,6 +49,7 @@ October 2024 (28 rounds x 79 counties). Coverage by year is in
 | Prices (WFP) | `sorghum_logchg_3m`, `sorghum_logchg_12m` | log change of the retail sorghum price, median over the markets of the county's state that report both months, else over all markets (B4) |
 | | `sorghum_level`, `fx_logchg_3m` | which of the two medians was used; the national median change in the unofficial exchange rate (from October 2016) |
 | Population (COD-PS) | `log_pop`, `log_density` | 2025 estimate |
+| Seasonal forecast (NOAA NMME) | `nmme_rain_anom_jun_sep` | the May forecast's mean rainfall anomaly for June to September (multi-model mean, mm a day, months weighted by days), averaged over the county's 1° cells by overlap area; at the June round only, 0 at the others. The forecast is out by 9 May, so it counts as May data, inside the June round's cut-off (B15) |
 
 The models add the label month (two dummies) and log(1 + `deaths_6m`). Which features each model
 uses is in [validation_design.md](validation_design.md).

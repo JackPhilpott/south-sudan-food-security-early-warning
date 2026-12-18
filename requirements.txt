@@ -6,4 +6,5 @@ PyYAML==6.0.3
 pytest==9.2.0
 ruff==0.17.3
 scikit-learn==1.10.0
+scipy==1.18.1
 shapely==2.2.0

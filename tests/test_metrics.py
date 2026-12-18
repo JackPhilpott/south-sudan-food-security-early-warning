@@ -69,3 +69,17 @@ def test_bootstrap_resamples_whole_rounds_and_is_reproducible():
     # Whole rounds: a resample has 4, 5 or 6 rows (2+2, 3+2, 3+3), never a fraction of a round.
     assert a.loc["rows", "low"] >= 4 and a.loc["rows", "high"] <= 6
     assert a.loc["rate", "estimate"] == pytest.approx(0.6)
+
+
+def test_hits_per_round_gives_every_round_its_own_budget():
+    # Round a: 10 rows, k = 2, the top row is the only event. Round b: 5 rows, k = 1, three rows
+    # tie at the top and one of them is the event, so the flag is split pro rata: 1/3 of a hit.
+    y = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0] + [1, 0, 0, 0, 0]
+    score = [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0] + [0.05, 0.05, 0.05, 0.01, 0.0]
+    rounds = ["a"] * 10 + ["b"] * 5
+    t = M.hits_per_round(y, score, rounds, 0.2).set_index("round")
+    assert t.loc["a", "flags"] == 2 and t.loc["b", "flags"] == 1
+    assert t.loc["a", "hits"] == pytest.approx(1.0)
+    assert t.loc["b", "hits"] == pytest.approx(1 / 3)
+    # Pooled instead, round b's scores sit below round a's, so the top 3 of 15 rows are all in a.
+    assert M.at_alert_rate(y, score, 0.2)["hits"] == pytest.approx(1.0)

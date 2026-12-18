@@ -63,6 +63,26 @@ def at_k(y: Sequence[int], score: Sequence[float], k: int) -> dict[str, float]:
     }
 
 
+def hits_per_round(
+    y: Sequence[int], score: Sequence[float], rounds: Sequence[str], rate: float
+) -> pd.DataFrame:
+    """The same alert budget in every round (B14): each round flags the top `rate` share of its own
+    rows (k rounded to whole rows, a tie at the cut split pro rata). One row per round, in order:
+    round, rows, events, flags (k) and hits."""
+    d = pd.DataFrame(
+        {
+            "y": np.asarray(y, dtype=float),
+            "score": np.asarray(score, dtype=float),
+            "round": np.asarray(rounds),
+        }
+    )
+    out = []
+    for r, g in d.groupby("round", sort=True):
+        a = at_alert_rate(g["y"], g["score"], rate)
+        out.append({"round": r, "rows": len(g), "events": g["y"].sum(), "flags": a["k"], "hits": a["hits"]})
+    return pd.DataFrame(out)
+
+
 def average_precision(y: Sequence[int], score: Sequence[float]) -> float:
     y = np.asarray(y)
     return float(average_precision_score(y, score)) if 0 < y.sum() < len(y) else np.nan

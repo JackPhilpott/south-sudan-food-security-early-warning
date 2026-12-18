@@ -24,3 +24,8 @@ bin,rows,events,mean_predicted,observed,model
 3,137,27,0.119006,0.197080,gb_history
 4,137,30,0.162908,0.218978,gb_history
 5,137,36,0.282117,0.262774,gb_history
+1,137,10,0.024888,0.072993,lr_history_nmme
+2,137,30,0.062727,0.218978,lr_history_nmme
+3,137,27,0.128399,0.197080,lr_history_nmme
+4,137,23,0.191274,0.167883,lr_history_nmme
+5,137,40,0.368318,0.291971,lr_history_nmme

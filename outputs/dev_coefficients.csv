@@ -16,3 +16,14 @@ lr_history,sorghum_logchg_3m,0.089512,1.000000
 lr_history,assistance_t,-0.082581,1.000000
 lr_history,p4_rounds_last6,0.367010,1.000000
 lr_history,neigh_p4_share_t,0.092664,1.000000
+lr_history_nmme,phase_t,0.880550,1.000000
+lr_history_nmme,month_feb,0.030577,1.000000
+lr_history_nmme,month_jun,0.004365,1.000000
+lr_history_nmme,rain_season_pct,0.123586,0.833333
+lr_history_nmme,ndvi_anom_3m,0.106479,1.000000
+lr_history_nmme,log_deaths_6m,0.057855,1.000000
+lr_history_nmme,sorghum_logchg_3m,0.108865,1.000000
+lr_history_nmme,assistance_t,-0.080167,0.916667
+lr_history_nmme,p4_rounds_last6,0.370009,1.000000
+lr_history_nmme,neigh_p4_share_t,0.094898,1.000000
+lr_history_nmme,nmme_rain_anom_jun_sep,-0.181577,1.000000

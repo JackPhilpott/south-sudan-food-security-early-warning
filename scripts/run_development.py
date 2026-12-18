@@ -1,4 +1,4 @@
-"""Score the naive baselines and logistic regression on the development rounds only.
+"""Score the naive baselines, logistic regression and gradient boosting on the development rounds only.
 
 Inputs, from the earlier scripts (see the README's quick start):
     outputs/targets_fewsnet.csv, data/interim/fewsnet_county_phases.csv   build_targets.py
@@ -35,9 +35,20 @@ FIG = OUT / "figures"
 ALERT_RATE = 0.194  # FEWS NET's ML2 alert rate since February 2016 (outputs/benchmark_fewsnet_ml2.csv)
 N_BOOT = 2000
 LATE_OUT, ON_TIME_ONLY = "late Outlooks excluded", "only Outlooks known to be on time"
-ENTERED = ["month_rate", "seasonal", "lr_core", "lr_history", "gb_core", "gb_history"]
-P4PLUS = ["month_rate", "persistence", "seasonal", "lr_core", "lr_history", "gb_core", "gb_history"]
-LOSO = ["lr_core", "lr_history", "gb_core", "gb_history"]
+NMME_BASE, NMME_MODEL = "lr_history", "lr_history_nmme"  # the keep rule compares these two (B15)
+ENTERED = ["month_rate", "seasonal", "lr_core", "lr_history", "gb_core", "gb_history", NMME_MODEL]
+P4PLUS = [
+    "month_rate",
+    "persistence",
+    "seasonal",
+    "lr_core",
+    "lr_history",
+    "gb_core",
+    "gb_history",
+    NMME_MODEL,
+]
+LOSO = ["lr_core", "lr_history", "gb_core", "gb_history", NMME_MODEL]
+LR_MODELS = ["lr_core", "lr_history", NMME_MODEL]  # coefficients
 FOCUS = ["lr_history", "gb_history"]  # the models in the tables by month, round and state
 FLOOD_FIRST_LABEL, FLOOD_FIRST_SCORED = "2020-02", "2021-02"  # open water starts in 2019
 KEEP = [
@@ -59,6 +70,7 @@ NAMES = {
     "lr_flood": "Logistic regression, core + flooding",
     "gb_core": "Gradient boosting, core",
     "gb_history": "Gradient boosting, core + FEWS NET history",
+    NMME_MODEL: "Logistic regression, core + FEWS NET history + seasonal forecast",
     "ml2": "FEWS NET projection (ML2)",
 }
 SHORT = {"lr_history": "LR + history", "gb_history": "GB + history"}
@@ -217,6 +229,61 @@ def by_month(pred: pd.DataFrame, names: list[str]) -> pd.DataFrame:
     return t.drop(columns="label_month")
 
 
+def round_budget(pred: pd.DataFrame, names: list[str], rate: float = ALERT_RATE) -> pd.DataFrame:
+    """B14: hits in each scored round when every forecast flags the top `rate` share of that round's
+    rows. FEWS NET's projection is ranked by its projected phase (B11); ties split pro rata."""
+    if pred["ml2_phase"].isna().any():
+        sys.exit("FEWS NET's projection is missing for some scored rows")
+    t = None
+    for n, score in [*((n, n) for n in names), ("ml2", "ml2_phase")]:
+        h = metrics.hits_per_round(pred["y"], pred[score], pred["label_round"], rate)
+        if t is None:
+            t = h[["round", "rows", "events", "flags"]].rename(columns={"round": "label_round"})
+        t[f"{n}_hits"] = h["hits"].to_numpy()
+    return t
+
+
+def round_budget_stat(names: list[str]):
+    """Recall and precision over the rounds of a round_budget table. The bootstrap draws its rows,
+    one per round, so a round drawn twice counts twice."""
+
+    def stat(t: pd.DataFrame) -> dict[str, float]:
+        events, flags = float(t["events"].sum()), float(t["flags"].sum())
+        out = {"rounds": float(len(t)), "rows": float(t["rows"].sum()), "events": events, "flags": flags}
+        for n in ["ml2", *names]:
+            out[f"{n}|recall"] = t[f"{n}_hits"].sum() / events
+            out[f"{n}|precision"] = t[f"{n}_hits"].sum() / flags
+        for n in names:
+            out[f"{n}|recall_minus_ml2"] = out[f"{n}|recall"] - out["ml2|recall"]
+        return out
+
+    return stat
+
+
+def keep_rule(pred: pd.DataFrame) -> pd.DataFrame:
+    """B15's rule, applied once: keep the seasonal forecast only if the history model's PR-AUC does
+    not fall (compared unrounded) and its October recall at the pooled 19.4% cut rises."""
+    ap = {n: metrics.average_precision(pred["y"], pred[n]) for n in (NMME_BASE, NMME_MODEL)}
+    october = by_month(pred, [NMME_BASE, NMME_MODEL]).set_index("month").loc["October"]
+    rec = {n: float(october[f"{n}_recall"]) for n in (NMME_BASE, NMME_MODEL)}
+    rows = [
+        {
+            "test": "PR-AUC on the 12 development rounds, not lower",
+            NMME_BASE: ap[NMME_BASE],
+            NMME_MODEL: ap[NMME_MODEL],
+            "passed": ap[NMME_MODEL] >= ap[NMME_BASE],
+        },
+        {
+            "test": "October recall at the pooled 19.4% cut, higher",
+            NMME_BASE: rec[NMME_BASE],
+            NMME_MODEL: rec[NMME_MODEL],
+            "passed": rec[NMME_MODEL] > rec[NMME_BASE],
+        },
+    ]
+    rows.append({"test": "keep the input: both pass", "passed": all(r["passed"] for r in rows)})
+    return pd.DataFrame(rows, columns=["test", NMME_BASE, NMME_MODEL, "passed"])
+
+
 def leave_state_out(
     pred: pd.DataFrame, loso: pd.DataFrame, names: list[str]
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -262,7 +329,7 @@ def coefficients(dev: pd.DataFrame, coefs: list[pd.Series]) -> pd.DataFrame:
     has the same sign across the expanding windows."""
     windows = pd.DataFrame(coefs)
     rows = []
-    for n in ["lr_core", "lr_history"]:
+    for n in LR_MODELS:
         full = models.make(n).fit(dev, dev["y"]).coefficients()
         w = windows[windows.index.str.startswith(f"{n}|")][full.index]
         same = (np.sign(w) == np.sign(full)).mean()
@@ -474,6 +541,7 @@ FEATURES = {
     "assistance_t": '"!" assistance mark at the forecast round',
     "p4_rounds_last6": "Rounds in phase 4+ among the last six",
     "neigh_p4_share_t": "Share of neighbouring counties in phase 4+",
+    "nmme_rain_anom_jun_sep": "Seasonal forecast: June-September rain anomaly (June round only)",
 }
 
 
@@ -540,6 +608,10 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
     se = pd.read_csv(OUT / "dev_sensitivity.csv")
     s4 = pd.read_csv(OUT / "dev_scores_p4plus.csv")
     v4 = pd.read_csv(OUT / "dev_vs_fewsnet_p4plus.csv")
+    rb = pd.read_csv(OUT / "dev_round_budget.csv")
+    kr = pd.read_csv(OUT / "dev_nmme_keep_rule.csv")
+    ny = pd.read_csv(OUT / "nmme_by_year.csv")
+    nc = pd.read_csv(OUT / "check_nmme_grib_vs_netcdf.csv")
     names = ENTERED[1:]
 
     rows, events = int(_val(s, "", "rows")), int(_val(s, "", "events"))
@@ -678,7 +750,7 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
     coef_rows = []
     for f, label in FEATURES.items():
         cells = [label]
-        for n in ["lr_core", "lr_history"]:
+        for n in LR_MODELS:
             c = co[(co["model"] == n) & (co["feature"] == f)]
             cells += (
                 ["", ""]
@@ -686,7 +758,69 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
                 else [f"{c['coefficient'].iat[0]:+.2f}", _pct(c["same_sign_share"].iat[0])]
             )
         coef_rows.append(cells)
-    coefs = _table(["Input", "LR core", "same sign", "LR + history", "same sign"], coef_rows)
+    coefs = _table(
+        [
+            "Input",
+            "LR core",
+            "same sign",
+            "LR + history",
+            "same sign",
+            "LR + history + forecast",
+            "same sign",
+        ],
+        coef_rows,
+    )
+    budget = _table(
+        ["Model", "Recall", "Precision", "Difference from FEWS NET, points"],
+        [
+            [
+                NAMES[n],
+                _ci(rb, n, "recall", _pct),
+                _pct(_val(rb, n, "precision")),
+                _ci(rb, n, "recall_minus_ml2", _pts),
+            ]
+            for n in ENTERED
+        ]
+        + [
+            [
+                NAMES["ml2"] + ", ranked by projected phase",
+                _ci(rb, "ml2", "recall", _pct),
+                _pct(_val(rb, "ml2", "precision")),
+                "",
+            ]
+        ],
+    )
+    kept = bool(kr["passed"].iloc[-1])
+    rule = _table(
+        ["Test", SHORT[NMME_BASE], "+ seasonal forecast", "Passed"],
+        [
+            [
+                r["test"],
+                "" if pd.isna(r[NMME_BASE]) else (_num if "PR-AUC" in r["test"] else _pct)(r[NMME_BASE]),
+                "" if pd.isna(r[NMME_MODEL]) else (_num if "PR-AUC" in r["test"] else _pct)(r[NMME_MODEL]),
+                "yes" if r["passed"] else "no",
+            ]
+            for _, r in kr.iterrows()
+        ],
+    )
+    nmme_years = _table(
+        ["May forecast", "Read from", "County mean, mm a day", "Lowest county", "Highest county"],
+        [
+            [
+                str(int(r["year"])),
+                r["format"],
+                f"{r['mean_mm_day']:+.2f}",
+                f"{r['min_mm_day']:+.2f}",
+                f"{r['max_mm_day']:+.2f}",
+            ]
+            for _, r in ny.iterrows()
+        ],
+    )
+    formats = "; ".join(
+        f"{int(r['year'])}: GRIB {r['mean_grib']:+.2f} against NetCDF {r['mean_netcdf']:+.2f} mm a day on "
+        f"average, correlation {r['correlation']:.2f} across counties"
+        for _, r in nc.iterrows()
+    )
 
     def timing_table(check: str) -> str:
         t, vs = se[se["check"] == check], se[se["check"] == f"{check}, vs FEWS NET"]
@@ -771,7 +905,9 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         "**What was scored.** The 12 development label rounds from February 2019 to October 2022, each by",
         "models trained on the label rounds from February 2016 up to its forecast round (expanding window).",
         "The models are naive baselines, two logistic regressions and two small gradient-boosted tree",
-        "models with the same inputs, whose settings were fixed before their first run (B13).",
+        "models with the same inputs, whose settings were fixed before their first run (B13). A third",
+        "logistic regression adds a seasonal rainfall forecast, fixed before its first run together with",
+        "a rule for keeping it (B15).",
         "The test rounds, February 2023 to October 2024, have not been scored. Intervals in parentheses are",
         "90% bootstrap intervals over rounds (2,000 resamples). PR-AUC is average precision; a model with",
         "no skill scores the event rate. Brier skill is against the training base rate by label month.",
@@ -801,6 +937,36 @@ def write_page(dest: Path, pred: pd.DataFrame) -> None:
         "between phases, so the comparison at the same number of flags above is the fairer one.",
         "",
         vs_ap,
+        "",
+        "## The same alert budget in every round",
+        "",
+        "A secondary comparison, added after the gradient-boosting results (B14). In every scored round,",
+        "each forecast flags the top 19.4% of that round's at-risk counties "
+        f"({int(_val(rb, '', 'flags'))} flags over the {int(_val(rb, '', 'rounds'))} rounds). FEWS NET's",
+        "projection is ranked by its projected phase, and a tie at the cut is split pro rata. The pooled",
+        "comparison above stays primary.",
+        "",
+        budget,
+        "",
+        "## Seasonal rainfall forecast",
+        "",
+        "One input, fixed before its first run together with a rule for keeping it (B15): NOAA NMME's",
+        "May forecast of June-September rainfall (the multi-model mean anomaly, in mm a day), averaged",
+        "over each county. Only the forecast made at the June round uses it; that forecast predicts the",
+        "October round. It is added to the logistic regression with FEWS NET history, and nothing else",
+        "changes.",
+        "",
+        rule,
+        "",
+        "**Kept.** Both tests pass, so the input stays in the model."
+        if kept
+        else "**Not kept: a negative result.** The model with the forecast is reported in the tables here, "
+        "but the input is not used.",
+        "",
+        nmme_years,
+        "",
+        "CPC published the forecast as GRIB until 2019 and as NetCDF from 2018. Where both exist, the",
+        f"NetCDF values are used. {formats}.",
         "",
         "## By season",
         "",
@@ -920,6 +1086,13 @@ def main() -> int:
     names = ENTERED[1:]
     write(long_form(metrics.bootstrap_rounds(pred, score_stat(ENTERED), n=N_BOOT)), "dev_scores.csv")
     write(long_form(metrics.bootstrap_rounds(pred, ml2_stat(names), n=N_BOOT)), "dev_vs_fewsnet.csv")
+    budget = round_budget(pred, ENTERED)
+    write(budget, "dev_round_budget_by_round.csv")
+    write(
+        long_form(metrics.bootstrap_rounds(budget, round_budget_stat(ENTERED), n=N_BOOT)),
+        "dev_round_budget.csv",
+    )
+    write(keep_rule(pred), "dev_nmme_keep_rule.csv")
     write(by_month(pred, names), "dev_by_month.csv")
     rounds_t = at_pooled_cut(pred, names, "label_round")
     write(rounds_t, "dev_by_round.csv")

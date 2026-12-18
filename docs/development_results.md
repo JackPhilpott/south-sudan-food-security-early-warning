@@ -6,7 +6,9 @@ The decisions behind every choice here are in [decisions.md](decisions.md).
 **What was scored.** The 12 development label rounds from February 2019 to October 2022, each by
 models trained on the label rounds from February 2016 up to its forecast round (expanding window).
 The models are naive baselines, two logistic regressions and two small gradient-boosted tree
-models with the same inputs, whose settings were fixed before their first run (B13).
+models with the same inputs, whose settings were fixed before their first run (B13). A third
+logistic regression adds a seasonal rainfall forecast, fixed before its first run together with
+a rule for keeping it (B15).
 The test rounds, February 2023 to October 2024, have not been scored. Intervals in parentheses are
 90% bootstrap intervals over rounds (2,000 resamples). PR-AUC is average precision; a model with
 no skill scores the event rate. Brier skill is against the training base rate by label month.
@@ -24,6 +26,7 @@ at the next round (19.0%, the no-skill PR-AUC).
 | Logistic regression, core + FEWS NET history | 0.259 (0.188 to 0.354) | 29.2% (22.1% to 39.7%) | 28.6% | 0.157 | 0.035 (-0.049 to 0.094) |
 | Gradient boosting, core | 0.201 (0.147 to 0.285) | 20.4% (10.8% to 28.0%) | 19.9% | 0.159 | 0.026 (-0.003 to 0.050) |
 | Gradient boosting, core + FEWS NET history | 0.236 (0.185 to 0.325) | 26.7% (15.8% to 34.6%) | 26.1% | 0.157 | 0.036 (-0.018 to 0.073) |
+| Logistic regression, core + FEWS NET history + seasonal forecast | 0.260 (0.189 to 0.361) | 30.0% (21.3% to 39.6%) | 29.3% | 0.158 | 0.032 (-0.051 to 0.092) |
 
 ![Precision against recall for logistic regression and gradient boosting, each with the seasonal baseline and FEWS NET's own projection as one point](../outputs/figures/dev_precision_recall.png)
 
@@ -40,6 +43,7 @@ Each model here flags its 140 highest-risk rows.
 | Logistic regression, core + FEWS NET history | 33.1% (22.8% to 41.8%) | -3.8 (-11.4 to +3.7) | 30.7% | 29.2% |
 | Gradient boosting, core | 22.3% (13.4% to 29.1%) | -14.6 (-25.2 to -7.1) | 20.7% | 20.4% |
 | Gradient boosting, core + FEWS NET history | 28.5% (17.6% to 36.9%) | -8.5 (-17.3 to -2.9) | 26.4% | 26.7% |
+| Logistic regression, core + FEWS NET history + seasonal forecast | 32.3% (21.6% to 41.6%) | -4.6 (-11.8 to +3.4) | 30.0% | 30.0% |
 | FEWS NET projection (ML2) | 36.9% (26.0% to 48.0%) |  | 34.3% |  |
 
 On PR-AUC, FEWS NET's projected phase is its score: counties projected in phase 4+ come first,
@@ -53,7 +57,57 @@ between phases, so the comparison at the same number of flags above is the faire
 | Logistic regression, core + FEWS NET history | 0.259 (0.188 to 0.354) | -0.003 (-0.038 to +0.063) |
 | Gradient boosting, core | 0.201 (0.147 to 0.285) | -0.061 (-0.090 to -0.017) |
 | Gradient boosting, core + FEWS NET history | 0.236 (0.185 to 0.325) | -0.026 (-0.050 to +0.025) |
+| Logistic regression, core + FEWS NET history + seasonal forecast | 0.260 (0.189 to 0.361) | -0.002 (-0.038 to +0.071) |
 | FEWS NET projection (ML2) | 0.262 (0.185 to 0.338) |  |
+
+## The same alert budget in every round
+
+A secondary comparison, added after the gradient-boosting results (B14). In every scored round,
+each forecast flags the top 19.4% of that round's at-risk counties (132 flags over the 12 rounds). FEWS NET's
+projection is ranked by its projected phase, and a tie at the cut is split pro rata. The pooled
+comparison above stays primary.
+
+| Model | Recall | Precision | Difference from FEWS NET, points |
+| :- | -: | -: | -: |
+| Base rate by month | 19.3% (19.1% to 19.5%) | 19.0% | -12.1 (-17.5 to -6.8) |
+| Seasonal transition rate | 22.6% (21.1% to 24.4%) | 22.3% | -8.8 (-14.1 to -3.5) |
+| Logistic regression, core | 22.3% (18.3% to 27.7%) | 22.0% | -9.1 (-14.7 to -2.5) |
+| Logistic regression, core + FEWS NET history | 32.3% (25.0% to 39.5%) | 31.8% | +0.9 (-3.5 to +6.5) |
+| Gradient boosting, core | 23.8% (17.9% to 30.2%) | 23.4% | -7.7 (-15.0 to +0.2) |
+| Gradient boosting, core + FEWS NET history | 29.1% (22.3% to 36.3%) | 28.7% | -2.3 (-7.5 to +2.5) |
+| Logistic regression, core + FEWS NET history + seasonal forecast | 33.1% (26.8% to 39.6%) | 32.6% | +1.6 (-2.3 to +6.9) |
+| FEWS NET projection (ML2), ranked by projected phase | 31.4% (26.1% to 36.7%) | 31.0% |  |
+
+## Seasonal rainfall forecast
+
+One input, fixed before its first run together with a rule for keeping it (B15): NOAA NMME's
+May forecast of June-September rainfall (the multi-model mean anomaly, in mm a day), averaged
+over each county. Only the forecast made at the June round uses it; that forecast predicts the
+October round. It is added to the logistic regression with FEWS NET history, and nothing else
+changes.
+
+| Test | LR + history | + seasonal forecast | Passed |
+| :- | -: | -: | -: |
+| PR-AUC on the 12 development rounds, not lower | 0.259 | 0.260 | yes |
+| October recall at the pooled 19.4% cut, higher | 6.8% | 4.5% | no |
+| keep the input: both pass |  |  | no |
+
+**Not kept: a negative result.** The model with the forecast is reported in the tables here, but the input is not used.
+
+| May forecast | Read from | County mean, mm a day | Lowest county | Highest county |
+| :- | -: | -: | -: | -: |
+| 2016 | GRIB | +0.68 | -0.23 | +1.59 |
+| 2017 | GRIB | -0.15 | -0.64 | +0.20 |
+| 2018 | NetCDF | +0.32 | +0.04 | +0.64 |
+| 2019 | NetCDF | +0.49 | +0.11 | +1.22 |
+| 2020 | NetCDF | +0.68 | +0.22 | +1.24 |
+| 2021 | NetCDF | +0.36 | -0.04 | +0.87 |
+| 2022 | NetCDF | +0.44 | -0.26 | +1.19 |
+| 2023 | NetCDF | -0.15 | -0.82 | +0.38 |
+| 2024 | NetCDF | +0.71 | +0.15 | +1.79 |
+
+CPC published the forecast as GRIB until 2019 and as NetCDF from 2018. Where both exist, the
+NetCDF values are used. 2018: GRIB +0.13 against NetCDF +0.32 mm a day on average, correlation 0.92 across counties; 2019: GRIB +0.29 against NetCDF +0.49 mm a day on average, correlation 0.99 across counties.
 
 ## By season
 
@@ -98,6 +152,8 @@ uses each model's top 19.4% of all scored rows; the table by state shows the two
 | Gradient boosting, core | leave one state out | 0.191 | 17.8% | 17.4% |
 | Gradient boosting, core + FEWS NET history | time split | 0.236 | 26.7% | 26.1% |
 | Gradient boosting, core + FEWS NET history | leave one state out | 0.224 | 24.6% | 24.1% |
+| Logistic regression, core + FEWS NET history + seasonal forecast | time split | 0.260 | 30.0% | 29.3% |
+| Logistic regression, core + FEWS NET history + seasonal forecast | leave one state out | 0.251 | 30.0% | 29.3% |
 
 | State | Rows | Entries | LR + history: time split | left out | GB + history: time split | left out |
 | :- | -: | -: | -: | -: | -: | -: |
@@ -124,6 +180,7 @@ their spread is right, below 1 if too extreme. Bins: five of equal size, by fore
 | Logistic regression, core + FEWS NET history | +0.25 | 0.40 | 2.9% / 5.1% | 6.9% / 25.5% | 13.0% / 18.2% | 19.3% / 16.1% | 37.0% / 29.9% |
 | Gradient boosting, core | +0.48 | 0.50 | 5.3% / 5.8% | 10.0% / 23.4% | 11.9% / 27.7% | 15.0% / 16.8% | 22.2% / 21.2% |
 | Gradient boosting, core + FEWS NET history | +0.40 | 0.51 | 4.8% / 5.1% | 8.3% / 21.9% | 11.9% / 19.7% | 16.3% / 21.9% | 28.2% / 26.3% |
+| Logistic regression, core + FEWS NET history + seasonal forecast | +0.28 | 0.38 | 2.5% / 7.3% | 6.3% / 21.9% | 12.8% / 19.7% | 19.1% / 16.8% | 36.8% / 29.2% |
 
 ![Mean forecast against observed share in five bins, for logistic regression and gradient boosting](../outputs/figures/dev_reliability.png)
 
@@ -143,6 +200,7 @@ Late rounds dropped (546 rows and 98 entries left):
 | Logistic regression, core + FEWS NET history | 0.275 (0.182 to 0.399) | 34.7% (24.0% to 42.7%) | 34.7% | -3.1 (-12.5 to +5.3) |
 | Gradient boosting, core | 0.208 (0.145 to 0.322) | 21.9% (10.7% to 32.6%) | 21.4% | -16.3 (-29.2 to -5.7) |
 | Gradient boosting, core + FEWS NET history | 0.238 (0.181 to 0.372) | 27.6% (13.2% to 38.2%) | 26.5% | -11.2 (-20.8 to -2.4) |
+| Logistic regression, core + FEWS NET history + seasonal forecast | 0.275 (0.180 to 0.407) | 34.7% (22.9% to 42.4%) | 33.7% | -4.1 (-12.8 to +4.7) |
 | FEWS NET projection (ML2) |  |  | 37.8% (23.2% to 50.6%) |  |
 
 Only the rounds known to be on time (319 rows and 73 entries):
@@ -154,6 +212,7 @@ Only the rounds known to be on time (319 rows and 73 entries):
 | Logistic regression, core + FEWS NET history | 0.359 (0.294 to 0.454) | 35.6% (25.4% to 43.6%) | 31.5% | -4.1 (-12.0 to +7.1) |
 | Gradient boosting, core | 0.279 (0.214 to 0.341) | 20.5% (11.1% to 28.3%) | 15.1% | -20.5 (-29.4 to -5.7) |
 | Gradient boosting, core + FEWS NET history | 0.344 (0.281 to 0.394) | 32.9% (25.0% to 35.6%) | 28.8% | -6.8 (-15.8 to +0.0) |
+| Logistic regression, core + FEWS NET history + seasonal forecast | 0.358 (0.289 to 0.463) | 34.2% (24.2% to 43.5%) | 30.1% | -5.5 (-12.2 to +7.5) |
 | FEWS NET projection (ML2) |  |  | 35.6% (16.4% to 52.7%) |  |
 
 **Flooding.** The flood data start in 2019, so both models here are trained on label rounds
@@ -170,18 +229,19 @@ Fitted on every development row (February 2016 to October 2022), per standard de
 input, on the log-odds scale. "Same sign" is the share of the 12 expanding windows whose
 coefficient has the same sign.
 
-| Input | LR core | same sign | LR + history | same sign |
-| :- | -: | -: | -: | -: |
-| Phase at the forecast round | +1.04 | 100.0% | +0.88 | 100.0% |
-| Label round in February | +0.19 | 100.0% | +0.15 | 100.0% |
-| Label round in June | +0.13 | 100.0% | +0.12 | 100.0% |
-| Latest main-season rainfall, % of normal | +0.12 | 100.0% | +0.09 | 66.7% |
-| NDVI anomaly, last 3 months | +0.12 | 100.0% | +0.10 | 100.0% |
-| Conflict deaths, last 6 months (log 1 + x) | +0.04 | 100.0% | +0.06 | 100.0% |
-| Sorghum price change, last 3 months (log) | +0.07 | 100.0% | +0.09 | 100.0% |
-| "!" assistance mark at the forecast round |  |  | -0.08 | 100.0% |
-| Rounds in phase 4+ among the last six |  |  | +0.37 | 100.0% |
-| Share of neighbouring counties in phase 4+ |  |  | +0.09 | 100.0% |
+| Input | LR core | same sign | LR + history | same sign | LR + history + forecast | same sign |
+| :- | -: | -: | -: | -: | -: | -: |
+| Phase at the forecast round | +1.04 | 100.0% | +0.88 | 100.0% | +0.88 | 100.0% |
+| Label round in February | +0.19 | 100.0% | +0.15 | 100.0% | +0.03 | 100.0% |
+| Label round in June | +0.13 | 100.0% | +0.12 | 100.0% | +0.00 | 100.0% |
+| Latest main-season rainfall, % of normal | +0.12 | 100.0% | +0.09 | 66.7% | +0.12 | 83.3% |
+| NDVI anomaly, last 3 months | +0.12 | 100.0% | +0.10 | 100.0% | +0.11 | 100.0% |
+| Conflict deaths, last 6 months (log 1 + x) | +0.04 | 100.0% | +0.06 | 100.0% | +0.06 | 100.0% |
+| Sorghum price change, last 3 months (log) | +0.07 | 100.0% | +0.09 | 100.0% | +0.11 | 100.0% |
+| "!" assistance mark at the forecast round |  |  | -0.08 | 100.0% | -0.08 | 91.7% |
+| Rounds in phase 4+ among the last six |  |  | +0.37 | 100.0% | +0.37 | 100.0% |
+| Share of neighbouring counties in phase 4+ |  |  | +0.09 | 100.0% | +0.09 | 100.0% |
+| Seasonal forecast: June-September rain anomaly (June round only) |  |  |  |  | -0.18 | 100.0% |
 
 ## Secondary target: phase 4+ at the next round
 
@@ -197,4 +257,5 @@ FEWS NET flagged 311 (32.8%).
 | Logistic regression, core + FEWS NET history | 0.612 (0.520 to 0.706) | +0.165 (+0.097 to +0.245) | 0.176 | 0.235 (0.125 to 0.336) | 59.0% (49.6% to 68.6%) | +2.4 (-2.3 to +7.9) |
 | Gradient boosting, core | 0.576 (0.473 to 0.683) | +0.129 (+0.053 to +0.216) | 0.183 | 0.206 (0.122 to 0.287) | 57.9% (48.0% to 68.4%) | +1.4 (-4.9 to +8.8) |
 | Gradient boosting, core + FEWS NET history | 0.585 (0.475 to 0.704) | +0.138 (+0.059 to +0.234) | 0.179 | 0.223 (0.112 to 0.317) | 57.4% (47.6% to 68.3%) | +0.9 (-5.0 to +8.3) |
+| Logistic regression, core + FEWS NET history + seasonal forecast | 0.609 (0.521 to 0.703) | +0.162 (+0.097 to +0.242) | 0.178 | 0.227 (0.122 to 0.327) | 58.6% (49.3% to 68.7%) | +2.1 (-1.8 to +7.5) |
 | FEWS NET projection (ML2) | 0.447 (0.376 to 0.517) |  |  |  | 56.6% (46.9% to 65.7%) |  |

@@ -28,8 +28,9 @@ HDX's "last modified" date.
 | `download_ucdp.py` | `ucdp/ged261-csv.zip` | Uppsala Conflict Data Program. CC BY 4.0 |
 | `download_population.py` | `population/ssd_2024_population_estimates_data.xlsx`, `population/ssd_admpop_adm2_2022_v2.csv` | South Sudan NBS and UNFPA (COD-PS), via HDX. CC BY-IGO |
 | `download_flood_monitor.py` | `flood_monitor/county_monthly.csv`, `rainfall.csv`, `ndvi.csv`, `flood.csv`, `ssd_admin2_simplified.geojson` | south-sudan-flood-drought-monitor v1.0, commit `fe32d5f`. Outputs ODbL 1.0; boundaries from OCHA COD-AB, CC BY-IGO |
+| `download_nmme.py` | `nmme/prate.<year>050800.ENSMEAN.ensmean.anom.1x1.grb` (2016-2019), `nmme/NMME.prate.<year>05.ENSMEAN.anom.nc` (2018-2024) | NOAA Climate Prediction Center, North American Multi-Model Ensemble (NMME): the May forecasts as issued, multi-model mean of monthly rainfall anomalies. US public domain. CPC asks users to cite Kirtman et al. (2014), [doi:10.1175/BAMS-D-12-00050.1](https://doi.org/10.1175/BAMS-D-12-00050.1), and to note that the NMME project and data dissemination are supported by NOAA, NSF, NASA and DOE, with the help of NCEP, IRI and NCAR personnel in maintaining the archive |
 
-`scripts/download_all.py` runs all six. See [docs/data_inventory.md](../docs/data_inventory.md)
+`scripts/download_all.py` runs all seven. See [docs/data_inventory.md](../docs/data_inventory.md)
 for what each source covers and its gaps.
 
 ## FEWS NET publication dates

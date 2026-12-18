@@ -255,3 +255,66 @@ exception to the project's rule that open data are downloaded by script. Agreed 
 - *Why:* the first training window has 53 entries, and development 183 in all. Shallow, heavily
   shrunk trees can still find a threshold or an interaction that logistic regression cannot,
   without the freedom to memorise individual rounds.
+
+## 18 December 2026: decisions on the gradient-boosting results
+
+**D16. A seasonal rainfall forecast is tried before the final model is chosen.** It comes from NOAA's
+North American Multi-Model Ensemble (NMME), from the public archive of NOAA's Climate Prediction
+Center (CPC): no account, the May forecasts as issued for 2016-2024, US public domain. Copernicus C3S
+is not used: it needs an account, and its May forecasts as issued start in 2018. The forecast is one
+input with a rule for keeping it, both fixed before its first run (B15). The final model is chosen
+on development after that run.
+- *Why:* October is where the models fall furthest behind FEWS NET: logistic regression with FEWS
+  NET's history catches 6.8% of October's entries, FEWS NET 20.5%. October's outcome depends on the
+  June-September rains, and at the June round only a seasonal forecast can see them.
+
+**B14. A second comparison: the same alert budget in every round.** Added on 18 December 2026,
+after seeing the gradient-boosting results.
+- **Why it was added:** at the pooled cut (B7), gradient boosting flagged no county in February 2019,
+  June 2019 and February 2020: its forecasts there were below a cut set on all rounds together.
+  Within each round it ranked counties about as well as logistic regression. A budget per round
+  compares the forecasts on that ranking alone. Because it was added after seeing results, it is
+  secondary: the pooled comparison stays primary (B7, D12).
+- **Rule:** in every scored round, each model flags the top 19.4% of that round's at-risk counties
+  (rounded to whole counties). A tie at the cut is split pro rata, as in B7. FEWS NET's projection
+  flags the same number in each round, ranked by its projected phase as in B11 (phase 5, then 4,
+  then 3 and below), with ties split pro rata. Every forecast, FEWS NET's included, then has the
+  same budget in every round.
+- **Reported:** recall and precision over the 12 scored rounds, and each model's recall minus FEWS
+  NET's under the same rule, with 90% intervals over rounds (B7). Primary target only: at-risk
+  counties are those not yet in phase 4+ at the forecast round.
+
+**B15. The seasonal forecast input and the rule for keeping it, fixed before its first run** (D16).
+- **Data:** CPC's NMME multi-model ensemble mean of monthly precipitation-rate anomalies, from the
+  forecasts made in May, as issued (files dated 6-9 May of their year). NetCDF files exist for
+  2018-2024. For 2016 and 2017 only GRIB files exist, so those two years come from GRIB. Both
+  formats exist for 2018 and 2019: there the NetCDF values are used, and the two formats' county
+  values are compared and reported.
+- **Input** `nmme_rain_anom_jun_sep`: the forecast's mean rainfall anomaly for June to September, in
+  mm a day, with each month weighted by its number of days. Each county gets the average of the 1°
+  grid cells it overlaps, weighted by overlap area; a cell's area shrinks with the cosine of its
+  latitude.
+- **June round only:** the input carries the forecast made at the June round, which predicts the
+  October round. It is 0 at the February and October rounds, which use no seasonal forecast. The
+  May forecast counts as May data: it is out by 9 May, before the June round's cut-off at the end
+  of May (B1).
+- **Model** `lr_history_nmme`: logistic regression with core + FEWS NET history (B5), plus this one
+  input, with the same settings. Nothing else changes. Gradient boosting does not get the input.
+- **Keep rule,** applied once, on the 12 development rounds. The input is kept only if both hold:
+  1. the PR-AUC of `lr_history_nmme` is not lower than that of `lr_history`, compared unrounded;
+  2. October recall rises: the share of October's entries caught at the pooled 19.4% cut (each
+     model's own cut, as in the table by month) is higher than `lr_history`'s (3 of 44, 6.8%).
+
+  Otherwise it is reported as a negative result and not used. Either way, the model is reported in
+  full, like the others: the FEWS NET comparison, the same budget per round (B14), leaving one
+  state out, the timing checks, calibration and the secondary target.
+- **Known before the run:**
+  - CPC changed the member models in 2019 and 2021.
+  - The files don't state the anomaly base period. CPC's current climatology files, created in
+    2021, are 1992-2019 means, so the base may change between the 2020 and 2021 forecasts.
+  - GRIB values are packed in steps of 1e-6 mm/s (0.09 mm a day per cell and month).
+  - Development has four October rounds (44 entries), so only a large effect would show.
+- **Inspected before writing this:** only the files' layout (months, units, grid). No forecast
+  values were compared with outcomes.
+- *Why:* one input, one season and one rule, all fixed before the run, so the result cannot be
+  tuned to the development rounds.

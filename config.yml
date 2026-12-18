@@ -76,3 +76,34 @@ sources:
         path: outputs/raw/flood.csv
       - file: flood_monitor/ssd_admin2_simplified.geojson
         path: data/ssd_admin2_simplified.geojson
+
+  nmme:
+    # NOAA CPC North American Multi-Model Ensemble (NMME): the forecasts made in May, as issued,
+    # multi-model ensemble mean of monthly precipitation-rate anomalies (mm/s, global 1° grid).
+    # NetCDF from 2018; before that only GRIB edition 1, also kept for 2018-2019 to compare the
+    # two formats (docs/decisions.md, B15). US public domain (NOAA National Weather Service). CPC
+    # asks users to cite Kirtman et al. (2014) and acknowledge NOAA, NSF, NASA and DOE; see
+    # data/README.md. No account needed.
+    files:
+      - file: nmme/prate.2016050800.ENSMEAN.ensmean.anom.1x1.grb
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2016050800/prate.2016050800.ENSMEAN.ensmean.anom.1x1.grb
+      - file: nmme/prate.2017050800.ENSMEAN.ensmean.anom.1x1.grb
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2017050800/prate.2017050800.ENSMEAN.ensmean.anom.1x1.grb
+      - file: nmme/prate.2018050800.ENSMEAN.ensmean.anom.1x1.grb
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2018050800/prate.2018050800.ENSMEAN.ensmean.anom.1x1.grb
+      - file: nmme/prate.2019050800.ENSMEAN.ensmean.anom.1x1.grb
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2019050800/prate.2019050800.ENSMEAN.ensmean.anom.1x1.grb
+      - file: nmme/NMME.prate.201805.ENSMEAN.anom.nc
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2018050800/NMME.prate.201805.ENSMEAN.anom.nc
+      - file: nmme/NMME.prate.201905.ENSMEAN.anom.nc
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2019050800/NMME.prate.201905.ENSMEAN.anom.nc
+      - file: nmme/NMME.prate.202005.ENSMEAN.anom.nc
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2020050800/NMME.prate.202005.ENSMEAN.anom.nc
+      - file: nmme/NMME.prate.202105.ENSMEAN.anom.nc
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2021050800/NMME.prate.202105.ENSMEAN.anom.nc
+      - file: nmme/NMME.prate.202205.ENSMEAN.anom.nc
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2022050800/NMME.prate.202205.ENSMEAN.anom.nc
+      - file: nmme/NMME.prate.202305.ENSMEAN.anom.nc
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2023050800/NMME.prate.202305.ENSMEAN.anom.nc
+      - file: nmme/NMME.prate.202405.ENSMEAN.anom.nc
+        url: https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom/ENSMEAN/2024050800/NMME.prate.202405.ENSMEAN.anom.nc

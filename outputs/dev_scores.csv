@@ -32,3 +32,8 @@ gb_history,recall,0.266667,0.157874,0.345536,2000
 gb_history,precision,0.260652,0.133333,0.365079,2000
 gb_history,brier,0.156955,0.123241,0.194307,2000
 gb_history,brier_skill,0.036091,-0.017562,0.073297,2000
+lr_history_nmme,average_precision,0.259535,0.188730,0.360997,2000
+lr_history_nmme,recall,0.300000,0.213107,0.396057,2000
+lr_history_nmme,precision,0.293233,0.190840,0.394366,2000
+lr_history_nmme,brier,0.157559,0.123585,0.197673,2000
+lr_history_nmme,brier_skill,0.032379,-0.051245,0.092329,2000
