@@ -540,3 +540,15 @@ left the README: they were subsets of the generated tables in `docs/test_results
 folded under details. The June 2024 line gives the model's count at both budgets (2 of 6 flags at
 the tables' pooled 19.4%, 3 of 10 at FEWS NET's 71), because the tables use the first and the case
 study the second. The static figures are committed in `docs/visuals/figures/`, each under 300 KB.
+
+**B21. The one-page brief** (`brief/brief.qmd`, rendered to `brief/brief.pdf`). 19 December 2026.
+A4, Quarto with Typst: the title, the June 2024 frame of the map, the strips of the 62 entries, five
+bullets (the question, the fair fight, the result, the June 2024 lesson, what's next) and the links.
+Every number is the test tables' at FEWS NET's 71-flag budget, the budget the case study uses; the
+rounded figures ("one at-risk county in five", "−38 to +17", "33 points") round the tables' 20.5%,
+−38.0 to +16.7 and −33.3. The two figures are frames of `docs/visuals/figure.html`, taken 640 px
+wide so that the labels print at a readable size (`figure.html` gained a `w` parameter for the
+frame's width), and copied into `brief/figures/` because Typst reads files only inside the
+document's own folder. The rendered PDF is committed (148 KB) because the brief is meant to be sent
+as a file; `brief/.quarto/` is build output and ignored. The links use the repository's expected
+GitHub address and the website's, as B19 does.

@@ -1,0 +1,54 @@
+---
+# A one-page brief (A4). The header is written below so that it stays compact; the figures are
+# frames of the repo's own visuals (docs/visuals/figure.html, 640 px wide for print).
+format:
+  typst:
+    papersize: a4
+    margin:
+      x: 1.5cm
+      y: 1.2cm
+    fontsize: 10.5pt
+---
+
+```{=typst}
+#set par(justify: false, leading: 0.58em)
+#set list(spacing: 0.75em, indent: 0em, body-indent: 0.5em)
+#let note(body) = text(size: 8.6pt, fill: luma(80), body)
+
+#text(size: 21pt, weight: 700)[Can open data see a food crisis coming?]
+#v(-0.2em)
+#text(size: 11.5pt)[A South Sudan backtest against FEWS NET's own projections. Six rounds, February 2023 to October 2024: a historical backtest, not a current forecast.]
+#v(-0.1em)
+#note[Jack Philpott · 19 December 2026 · one-page brief]
+#v(0.9em)
+
+#grid(
+  columns: (1.08fr, 1fr),
+  column-gutter: 1.3em,
+  [
+    #image("figures/map_2024-06_light.png", width: 100%)
+    #note[*The June 2024 round, the model's worst.* Fill: the model's chance that an at-risk county is in phase 4 or worse at the next round. Hatching: FEWS NET projected phase 4+. Dot: the county entered. Both flag 71 of the 303 test rows.]
+    #v(0.7em)
+    #image("figures/strips_light.png", width: 100%)
+    #note[*The 62 entries of the six test rounds*, filled where each forecast caught them with 71 flags: the model 28, FEWS NET's own projection 35.]
+  ],
+  [
+    - *The question.* FEWS NET classifies South Sudan's 79 counties every four months. Each round, about one at-risk county in five tips into Emergency (IPC phase 4 or worse) by the next. Can open data (rainfall, vegetation, flooding, conflict, prices) plus FEWS NET's own history of a county flag them a round ahead, as well as FEWS NET's experts do?
+    - *A fair fight.* Logistic regression, its settings fixed before the first run; data cut the month before each forecast round; the forecast dated a month after it, when FEWS NET's Outlook is normally out. Twelve development rounds chose the model; the design and code were then hashed (SHA-256) and the six test rounds scored once. Both forecasts flag 71 of the 303 county-rounds, FEWS NET's own number.
+    - *The result.* The model caught 28 of the 62 entries (45.2%), FEWS NET 35 (56.5%): 11.3 points fewer, with a 90% interval over the six rounds of −38 to +17. Its ranking was a little better (PR-AUC 0.443 against 0.376) and its probabilities honest: when it said 45%, 43% happened. Its best round, February 2023, rests on an Outlook that came out late; without it the gap is 33 points.
+    - *The June 2024 lesson.* Twenty counties tipped into Emergency; FEWS NET flagged 16 of them, the model 3. The analysts had named the drivers in February: nearly 600,000 people arriving from Sudan's war, La Niña floods ahead, conflict before the elections. No open input carried the first, and a seasonal forecast had been tried and rejected by a rule written before the run. Open data sees the slow drivers; the fast ones need people.
+    - *What's next.* Upstream water levels (Lake Victoria altimetry) as an input; displacement data, with permission; a hybrid that takes FEWS NET's projection as one input. Otherwise modelling is closed: the test was scored once and stands.
+  ],
+)
+
+#v(0.6em)
+#line(length: 100%, stroke: 0.4pt + luma(170))
+#note[
+  *Links.* Code, decision log and every table: #link("https://github.com/JackPhilpott/south-sudan-food-security-early-warning")[github.com/JackPhilpott/south-sudan-food-security-early-warning].
+  The case study with the map playing through all six rounds: #link("https://jackphilpott.github.io")[jackphilpott.github.io].
+  What the analysts knew: FEWS NET, East Africa Food Security Outlook, February 2024, #link("https://fews.net/east-africa/food-security-outlook/february-2024-0")[fews.net].
+  Data: FEWS NET (classifications, projections), IPC via HDX, WFP prices, UCDP GED, COD-PS, CHIRPS, MODIS, Sentinel; licences in the repository.
+  Boundaries: OCHA COD-AB, simplified; names and boundaries do not imply official endorsement by the United Nations; the final status of Abyei is not determined.
+  Built with AI-assisted development, reviewed and tested by me.
+]
+```

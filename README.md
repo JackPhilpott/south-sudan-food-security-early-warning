@@ -43,7 +43,8 @@ rounds; the pages in [docs/visuals/](docs/visuals/) are the same visuals on thei
 
 Every table, interval and check: [docs/test_results.md](docs/test_results.md) (the one-time test
 run) and [docs/development_results.md](docs/development_results.md) (the 12 development rounds).
-Every choice, with its date and reason: [docs/decisions.md](docs/decisions.md).
+Every choice, with its date and reason: [docs/decisions.md](docs/decisions.md). The whole
+story on one A4 page: [brief/brief.pdf](brief/brief.pdf).
 
 ## How it works
 
@@ -201,7 +202,8 @@ one of them for static figures (`figure.html`). Each is a small JavaScript modul
 (`python -m http.server`) and open `docs/visuals/map.html`; all of them show the historical
 backtest and nothing else. The case study renders with `quarto render case_study/index.qmd`
 (Quarto 1.4 or later; the closeread extension is included) and opens from the same server at
-`case_study/index.html`.
+`case_study/index.html`. The one-page brief renders with `quarto render brief/brief.qmd` (Quarto
+with Typst); its two figures are frames of `figure.html` at 640 px, copied into `brief/figures/`.
 
 ## Data sources, licences and limitations
 

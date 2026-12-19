@@ -23,6 +23,7 @@
   import { params } from "./common.js";
   const root = document.getElementById("viz");
   const viz = params.get("viz") || "map";
+  if (params.get("w")) root.style.width = `${+params.get("w")}px`; // a narrower frame makes the labels larger in print
   if (viz === "map") {
     const { mountMap } = await import("./map.js");
     await mountMap(root, { base: "./", round: params.get("round") || "2024-06", controls: false, source: false });
