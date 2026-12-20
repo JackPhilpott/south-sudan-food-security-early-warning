@@ -77,8 +77,10 @@ function initPage() {
     "keydown",
     (e) => {
       if ((e.key !== "ArrowRight" && e.key !== "ArrowLeft") || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-      if (e.target.closest?.("input, select, textarea, button, [contenteditable]")) return;
+      // Stop closeread's own handler first, so that an arrow key on a slider or button moves only
+      // that control and not the story (B23). Stopping propagation leaves the control's default action.
       e.stopPropagation();
+      if (e.target.closest?.("input, select, textarea, button, [contenteditable]")) return;
       const triggers = [...document.querySelectorAll(".cr-section .trigger")];
       if (!triggers.length) return;
       const mid = window.innerHeight / 2;

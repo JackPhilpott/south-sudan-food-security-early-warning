@@ -40,6 +40,23 @@ figure.cs-hero figcaption { margin-top: 0.6rem; font-size: 0.95rem; color: var(-
 .cr-section .narrative-col .trigger .narrative.story-step a { font-weight: 600; }
 .cr-section .narrative-col .trigger .narrative.story-step > :last-child { margin-bottom: 0; }
 .cr-section .sticky-col-stack > .sticky { width: 100%; height: 100%; margin: 0; }
+/* closeread fades the inactive panels to opacity 0 but leaves them stacked over the active one, so
+   they would still catch every click and keep their controls in the Tab order (B23). An inactive
+   panel takes no pointer, and once its fade has ended it is hidden, so its controls leave the Tab
+   order; the active panel shows at once. The transition list repeats closeread's so that the fade
+   itself is unchanged. */
+body .cr-section .sticky-col .sticky-col-stack > .sticky {
+  visibility: visible;
+  transition: opacity linear 0.5s, visibility 0s linear 0s, color 0.7s linear, transform 1s ease-in-out, transform-origin 1s ease-in-out;
+}
+body .cr-section .sticky-col .sticky-col-stack > .sticky:not(.cr-active) {
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity linear 0.5s, visibility 0s linear 0.5s, color 0.7s linear, transform 1s ease-in-out, transform-origin 1s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  body .cr-section .sticky-col .sticky-col-stack > .sticky { transition: none; }
+}
 .stage {
   box-sizing: border-box;
   height: 100%;

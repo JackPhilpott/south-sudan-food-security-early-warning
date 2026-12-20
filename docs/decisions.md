@@ -567,3 +567,22 @@ the next step is publication, and a CI badge was added at the top (it shows once
 public). The house-style copies now all match the site's commit `48226ce`; the one change since
 `10e9319` is a dark-mode rule for the site's flood dashboard frame, which this repo does not use.
 The frozen files, models, features and test results are untouched.
+
+**B23. The story's panels no longer block the controls or the arrow keys.** 20 December 2026, from
+the coordinator's test of the page in the website. Two bugs in `case_study/`. First, closeread
+stacks the sticky panels and fades the inactive ones to opacity 0, but they stayed on top and caught
+every click and touch, so the budget slider (step 3) and the redraw buttons (step 7) could not be
+used with a mouse or a finger; their controls also stayed in the Tab order. Fix in
+`case_study.css`: an inactive panel gets `pointer-events: none` and `visibility: hidden`, the
+latter delayed by closeread's 0.5 s fade so that the fade is unchanged, with `transition: none`
+under reduced motion. Second, the page's own arrow-key handler returned early for form controls
+without stopping the event, so closeread's handler moved the story: five presses on the slider took
+the budget from 71 to 76 and the page from step 3 to step 5. Fix in `case_study.js`: stop the
+event's propagation before that early return; the control's default action is unaffected. Checked
+in headless Edge at 1280 px with a mouse and 390 px with touch emulation, before and after: the
+drag now moves the budget from 71 to 273 and the precision-recall dots follow; the three redraw
+buttons add 2, then 50, then clear to the 4 base paths; five arrow presses change the budget and
+leave the scroll position and the active step unchanged; a control in a hidden panel refuses focus;
+sampled every 60 ms, the old panel's opacity falls from 1 to 0 over 0.5 s before it hides. One
+residual: in the half-second of the fade the old panel's controls can still take focus from the
+keyboard. Screenshots in `_handoff/project-a/2026-12-20_bugfix/`. Nothing else changed.
