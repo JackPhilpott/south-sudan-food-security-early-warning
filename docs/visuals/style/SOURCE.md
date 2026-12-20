@@ -1,13 +1,17 @@
 # Where these files come from
 
 `jp-viz.css` and `jp-viz.js` are verbatim copies of the shared house style for charts and maps on
-jackphilpott.github.io, taken from that site's repository (`styles/viz/`) on 18 December 2026,
-before the style was committed there. They are copied rather than linked so that this repo stands
-on its own; when the site's copy changes, re-copy it here. Do not edit them here.
+jackphilpott.github.io, taken from that site's repository (`styles/viz/`): `jp-viz.js` on 18
+December 2026, before the style was committed there, and `jp-viz.css` on 20 December 2026 from
+the site's commit `10e9319` (the water ramp re-spaced so that water-4 reaches 3:1 on the light
+page; the vegetation ramp's greener side turned blue-green for colour-blind readers). They are
+copied rather than linked so that this repo stands on its own; when the site's copy changes,
+re-copy it here. Do not edit them here.
 
 `theme.scss` and `theme-dark.scss` are verbatim copies of the site's Quarto theme (its `styles/`
-folder), taken on 18 December 2026 for the case-study page in `case_study/`, which renders with
-the same theme as the site so that it can move there unchanged. The same rule applies: re-copy,
+folder), taken for the case-study page in `case_study/`, which renders with the same theme as
+the site so that it can move there unchanged: `theme-dark.scss` on 18 December 2026 and
+`theme.scss` on 20 December 2026 from the same commit `10e9319`. The same rule applies: re-copy,
 never edit. `viz-modules.css` (the visuals' own styles, scoped to the modules), `pages.css` (the
 standalone pages' layout) and `theme.js` (their light/dark switch) are this repo's own.
 

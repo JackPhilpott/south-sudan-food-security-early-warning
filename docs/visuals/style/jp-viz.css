@@ -24,11 +24,11 @@ body {
   --viz-highlight: var(--viz-cat-2);
   /* sequential: water (light to dark = less to more) */
   --viz-water-1: #daeef3;
-  --viz-water-2: #b3dae6;
-  --viz-water-3: #86c4d9;
-  --viz-water-4: #59a9c7;
-  --viz-water-5: #278ab0;
-  --viz-water-6: #046990;
+  --viz-water-2: #a4d3e2;
+  --viz-water-3: #70b6d0;
+  --viz-water-4: #4198bb;
+  --viz-water-5: #1c7ea4;
+  --viz-water-6: #036389;
   --viz-water-7: #01496b;
   /* diverging: rainfall (dry 1 ... 4 normal ... 7 wet) */
   --viz-rain-1: #895522;
@@ -43,9 +43,9 @@ body {
   --viz-veg-2: #c17e3e;
   --viz-veg-3: #ddb689;
   --viz-veg-4: #e1e3e1;
-  --viz-veg-5: #a8ca96;
-  --viz-veg-6: #66a159;
-  --viz-veg-7: #357339;
+  --viz-veg-5: #80cfc5;
+  --viz-veg-6: #00a699;
+  --viz-veg-7: #00766b;
   --viz-font: "Source Sans 3", "Source Sans Pro", "Segoe UI", Roboto, Arial, sans-serif;
   --viz-font-head: "Archivo", "Arial Narrow", Arial, sans-serif;
   --viz-font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -85,9 +85,9 @@ body.quarto-dark {
   --viz-veg-2: #c28246;
   --viz-veg-3: #8c5c3a;
   --viz-veg-4: #3b3e3b;
-  --viz-veg-5: #467748;
-  --viz-veg-6: #69a45c;
-  --viz-veg-7: #9fce85;
+  --viz-veg-5: #087a70;
+  --viz-veg-6: #00a99c;
+  --viz-veg-7: #5cd5c7;
 }
 
 /* ---- shared pieces ---- */

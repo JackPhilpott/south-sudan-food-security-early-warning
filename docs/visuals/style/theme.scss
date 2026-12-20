@@ -218,6 +218,8 @@ a { text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 .quarto-title .subtitle { color: var(--jp-muted); font-size: 1.1rem; }
 .figure, figure { margin-block: 1.6rem; }
 .figure-caption, figcaption { color: var(--jp-muted); font-size: 0.9rem; }
+// Quarto greys every <summary> (#6c757d), which is 3.4:1 on the dark background
+details > summary { color: var(--jp-fg); }
 .figure img, figure img { border: 1px solid var(--jp-rule); border-radius: 4px; }
 
 .callout-synthetic {
@@ -273,6 +275,26 @@ th { font-family: var(--jp-mono); font-size: 0.74rem; letter-spacing: 0.06em; te
 .map-embed.dashboard-embed iframe { height: 1120px; }
 .map-embed.webmap-embed iframe { height: min(720px, 85vh); }
 @media (max-width: 575.98px) { .map-embed iframe, .map-embed.dashboard-embed iframe, .map-embed.webmap-embed iframe { height: min(640px, 80vh); } }
+
+// Before/after image comparison (work/valencia-2024-flood-mapping.qmd): the "before" image sits on
+// top, clipped to the left of --pos; a range input under the images is the keyboard control.
+.ab-compare { max-width: 30rem; margin: 1.8rem auto; }
+.ab-frame { position: relative; aspect-ratio: 800 / 1103; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+.ab-compare .ab-frame img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: none; border-radius: 0; }
+.ab-compare .ab-before { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+// white with a dark edge, so the line shows against both dark and bright radar (3:1 or more either way)
+.ab-divider { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6); pointer-events: none; }
+.ab-tag {
+  position: absolute; top: 0.4rem; margin: 0; padding: 0.1rem 0.45rem;
+  font-family: var(--jp-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--jp-fg); background: var(--jp-surface); border: 1px solid var(--jp-rule); border-radius: 3px;
+  pointer-events: none;
+}
+.ab-tag-before { left: 0.4rem; }
+.ab-tag-after { right: 0.4rem; }
+.ab-control { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.5rem; }
+.ab-control label { font-family: var(--jp-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--jp-muted); white-space: nowrap; }
+.ab-control input { flex: 1; min-width: 0; height: 2.75rem; accent-color: var(--jp-accent); cursor: pointer; }
 
 .repo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
 @media (max-width: 760px) { .repo-list { grid-template-columns: 1fr; } }
@@ -367,6 +389,7 @@ th { font-family: var(--jp-mono); font-size: 0.74rem; letter-spacing: 0.06em; te
 .quarto-listing .quarto-grid-item.card:hover { border-color: var(--jp-accent); }
 .quarto-listing .quarto-grid-item .card-img-top { border-bottom: 1px solid var(--jp-rule); background: var(--jp-accent-soft); }
 .quarto-listing .quarto-grid-item .card-img-top img { object-fit: cover; object-position: top left; width: 100%; }
+.quarto-listing .quarto-grid-item h2.card-title { margin: 0 0 0.5rem; }
 .quarto-listing .quarto-grid-item .card-title { font-family: var(--jp-head); font-stretch: 87.5%; font-weight: 650; font-size: 1.05rem; line-height: 1.3; color: var(--jp-fg); }
 .quarto-listing .quarto-grid-item .card-text { font-size: 0.93rem; color: var(--jp-muted); }
 .quarto-listing .quarto-grid-item .listing-categories .listing-category,
