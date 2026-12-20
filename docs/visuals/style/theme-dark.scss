@@ -11,3 +11,6 @@ $jp-rule: #24393F;
 $jp-on-accent: #0E181C;
 
 /*-- scss:rules --*/
+
+// The flood dashboard paints its own dark page; until it has loaded, its frame matches the dark site.
+.map-embed.dashboard-embed iframe { background: #0E181C; }

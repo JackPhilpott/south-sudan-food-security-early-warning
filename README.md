@@ -1,8 +1,10 @@
 # South Sudan food-insecurity early warning
 
-**Status: work in progress.** The development rounds and the test rounds (February 2023 to October
-2024) are scored; the test was scored once, against a frozen design. The case-study page is a
-draft. This repo is private and local.
+[![CI](https://github.com/JackPhilpott/south-sudan-food-security-early-warning/actions/workflows/ci.yml/badge.svg)](https://github.com/JackPhilpott/south-sudan-food-security-early-warning/actions/workflows/ci.yml)
+
+**Status.** The development rounds and the test rounds (February 2023 to October 2024) are scored;
+the test was scored once, against a frozen design, and modelling is closed. The case-study page is
+a draft that will move to [jackphilpott.github.io](https://jackphilpott.github.io).
 
 Which South Sudan counties will slide into a food-security emergency next? Every few months the
 Integrated Food Security Phase Classification (IPC) and the Famine Early Warning Systems Network

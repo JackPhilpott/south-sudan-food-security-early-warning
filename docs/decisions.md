@@ -552,3 +552,18 @@ frame's width), and copied into `brief/figures/` because Typst reads files only 
 document's own folder. The rendered PDF is committed (148 KB) because the brief is meant to be sent
 as a file; `brief/.quarto/` is build output and ignored. The links use the repository's expected
 GitHub address and the website's, as B19 does.
+
+## 20 December 2026: publication-readiness pass
+
+**B22. Ready to publish, nothing else changed.** 20 December 2026, from Jack's publication-prep
+brief. The pass checked the licence (MIT, as the other repos), the data-licence and attribution
+table (every source in `data/manifest.csv` has a row in the README, `data/README.md` and the case
+study), gitleaks over the whole history (no leaks), work paths and local user names in every file
+and commit (none), the author and committer of every commit (the noreply address), file sizes
+(largest 361 KB), every link in the README, case study and brief (37 distinct; six only resolve
+after publication), and the CI workflow (ruff, ruff format and pytest, as on the other repos). Two
+wording changes: the README's status paragraph no longer calls the repo private and local, since
+the next step is publication, and a CI badge was added at the top (it shows once the repo is
+public). The house-style copies now all match the site's commit `48226ce`; the one change since
+`10e9319` is a dark-mode rule for the site's flood dashboard frame, which this repo does not use.
+The frozen files, models, features and test results are untouched.
